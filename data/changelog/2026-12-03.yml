@@ -17,3 +17,9 @@ entries:
     type: import
     summary: Published the 2026-09-01 to 2027-08-31 statewide limits and Lake Fork waterbody rules after source cross-check against TPWD.
     status: published
+  - id: 2026-12-03-tx-toledo-bend-publish
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Published eleven Toledo Bend waterbody rule sets (black bass, common carp, catfish, crappie, alligator gar, sunfish, trout, white bass, striped bass) after source cross-check against the TPWD waterbody page.
+    status: published

@@ -27,11 +27,11 @@ A set may be `published` only when all of the following are true:
 | --- | --- |
 | State | TX |
 | Season | 2026-09-01 to 2027-08-31 |
-| Published sets | 28 (16 statewide + 12 Lake Fork) |
+| Published sets | 39 (16 statewide + 12 Lake Fork + 11 Toledo Bend) |
 | Verified | 2026-12-03, `source-crosscheck` |
-| Record | `docs/verification/2026-12-03-tx.md` |
-| Waterbodies with local rules | 1 (Lake Fork) |
-| Index-only waterbodies | 103 (statewide fallback) |
+| Records | `docs/verification/2026-12-03-tx.md`, `docs/verification/2026-12-03-tx-toledo-bend.md` |
+| Waterbodies with local rules | 2 (Lake Fork, Toledo Bend) |
+| Index-only waterbodies | 102 (statewide fallback) |
 
 ## Procedure
 
