@@ -1,0 +1,32 @@
+{
+  "name": "fishing-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Normalized, sourced US fishing regulations data. TX first.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx src/cli.ts validate",
+    "build": "tsx src/cli.ts build",
+    "fetch:tx": "tsx src/cli.ts fetch --state tx",
+    "parse:tx": "tsx src/cli.ts parse --state tx --write",
+    "refresh": "tsx src/cli.ts refresh --state tx --write",
+    "diff": "tsx src/cli.ts diff"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "yaml": "^2.6.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,491 @@
+state: TX
+snapshot:
+  url: https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits
+  fetched_at: 2026-12-03T08:00:37.884Z
+  sha256: 1fbc6dc6c2fc25c124656fb6fd9dfcef010a0e60fa8427075d6f9c08a0ad492f
+sets:
+  - id: tx-statewide-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass."
+            locator: Largemouth bass > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: 14 inches"
+            locator: Largemouth bass > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass."
+            locator: Smallmouth bass > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: 14 inches"
+            locator: Smallmouth bass > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-spotted-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass."
+            locator: Spotted, Guadalupe & Alabama bass > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: Spotted, Guadalupe & Alabama bass > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    aliases:
+      - Palmetto
+      - Sunshine bass
+    variants:
+      - id: tx-statewide-striped-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        size:
+          min: 18
+          unit: in
+        notes: "Possession Limit Exception: Lake Texoma"
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 in any combination"
+            locator: Striped & Hybrid Striped bass > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: 18 inches"
+            locator: Striped & Hybrid Striped bass > dl
+          - field_path: variants[0].notes
+            quote: "Possession Limit Exception: Lake Texoma"
+            locator: Striped & Hybrid Striped bass > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-white-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 25"
+            locator: White bass > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: 10 inches"
+            locator: White bass > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-yellow-bass
+    species_id: yellow-bass
+    species_group: temperate_bass
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-yellow-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: No limit"
+            locator: Yellow bass > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: Yellow bass > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-catfish-channel:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+          note: in any combination - only 10 can be 20 inches or greater in length
+          combination_key: channel_catfish
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 25 (in any combination - only 10 can be 20 inches or greater in length)"
+            locator: "Catfish: Channel, blue, their hybrids & subspecies > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: No Limit"
+            locator: "Catfish: Channel, blue, their hybrids & subspecies > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+        size:
+          min: 18
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5"
+            locator: "Catfish: Flathead > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: 18 inches"
+            locator: "Catfish: Flathead > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-crappie:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+          note: in any combination
+          combination_key: crappie
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 25 (in any combination)"
+            locator: "Crappie: White, black, their hybrids & subspecies > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: 10 inches"
+            locator: "Crappie: White, black, their hybrids & subspecies > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-gar-alligator:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 1
+        size:
+          min: null
+          unit: in
+        reporting: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department using the “Texas Hunt & Fish” mobile app, or online in a web browser.
+        notes: "Possession Limit Exception: Falcon Reservoir; Restrictions for Spawning Gar: Certain areas may be temporarily closed to fishing when optimum spawning conditions occur.; Release Restrictions: Gar may not be released back into the water after being taken with lawful archery equipment."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 1"
+            locator: "Gar: Alligator > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: "Gar: Alligator > dl"
+          - field_path: variants[0].notes
+            quote: "Possession Limit Exception: Falcon Reservoir; Restrictions for Spawning Gar: Certain areas may be temporarily closed to fishing when optimum spawning conditions occur.; Release Restrictions: Gar may not be released back into the water after being taken with lawful archery equipment."
+            locator: "Gar: Alligator > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-paddlefish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          note: No harvest allowed
+        evidence:
+          - field_path: variants[0]
+            quote: No harvest allowed
+            locator: Paddlefish > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saugeye:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          note: only 2 can be less than 16 inches in length
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 (only 2 can be less than 16 inches in length)"
+            locator: Saugeye > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: Saugeye > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-shad:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit; however, a person who collects shad for personal use and transports those fish from a public water body in a container or containers that total 30 gallons or more in volume will be required to get a Permit to Possess or Sell Nongame Fish Taken from Public Fresh Water.
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: No limit; however, a person who collects shad for personal use and transports those fish from a public water body in a container or containers that total 30 gallons or more in volume will be required to get a Permit to Possess or Sell Nongame Fish Taken from Public Fresh Water."
+            locator: "Shad: Gizzard & threadfin > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: "Shad: Gizzard & threadfin > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-sunfish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: No limit"
+            locator: "Sunfish: various including bluegill, redear, green, warmouth & longear > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: "Sunfish: various including bluegill, redear, green, warmouth & longear > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-trout:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: trout
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 in any combination"
+            locator: "Trout: Rainbow & brown > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: "Trout: Rainbow & brown > dl"
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract
+  - id: tx-statewide-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-walleye:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          note: only 2 can be less than 16 inches in length
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5 (only 2 can be less than 16 inches in length)"
+            locator: Walleye > dl
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: Walleye > dl
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: auto-extract

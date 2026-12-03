@@ -1,0 +1,18 @@
+Data notice
+===========
+
+This repository contains normalized factual data (species, size limits, bag limits,
+seasons, waterbody identifiers) extracted from official state publications, together
+with short verbatim quotations used as evidence and links to the original sources.
+
+Official publications, page text, images, illustrations and agency marks remain the
+property of the respective agencies. This repository does not redistribute whole
+official pages or PDFs, does not use agency logos, and does not imply endorsement.
+
+Texas data source: Texas Parks and Wildlife Department (TPWD), Outdoor Annual.
+  https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/
+
+The data is provided for informational purposes only and is not legal advice.
+Always verify against the current official publication before relying on a limit.
+
+If you are an agency and want a correction or removal, open an issue.

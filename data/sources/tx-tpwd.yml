@@ -1,0 +1,13 @@
+sources:
+  - id: tx-tpwd-freshwater-bag-length-limits
+    publisher: Texas Parks and Wildlife Department
+    url: https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits
+    title: Freshwater Bag and Length Limits
+  - id: tx-tpwd-freshwater-exceptions
+    publisher: Texas Parks and Wildlife Department
+    url: https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/freshwater-fishing-laws-and-exceptions/
+    title: Exceptions to Freshwater Harvest Regulations
+  - id: tx-tpwd-waterbody
+    publisher: Texas Parks and Wildlife Department
+    url_pattern: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water={water_id}
+    title: Fishing Regulations by Waterbody

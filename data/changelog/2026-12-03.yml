@@ -1,0 +1,13 @@
+entries:
+  - id: 2026-12-03-tx-initial-import
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Initial draft import of TX statewide freshwater limits, the exceptions index, and Lake Fork waterbody rules.
+    status: draft
+  - id: 2026-12-03-tx-lake-fork-curation
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Curated Lake Fork black bass slot, seasonal crappie variants, and species-specific bag and length rules from the TPWD waterbody page.
+    status: draft

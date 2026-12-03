@@ -1,0 +1,390 @@
+waterbody:
+  id: tx-lake-fork
+  state: TX
+  name: Lake Fork
+  official_water_id: "0433"
+  type: reservoir
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0433
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0433
+  fetched_at: 2026-12-03T07:56:00.583Z
+  sha256: 6d73c4adee85465adc5eb97504cc71ce3aeea304ff6704fbb1ebe6e470dcbd6e
+sets:
+  - id: tx-lake-fork-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          slot_min: 16
+          slot_max: 24
+          unit: in
+        notes: Bass 16 inches and less or 24 inches or greater in length may be retained. Only one largemouth bass 24 inches or greater may be retained each day.
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth bass, length limit is a 16–24” slot. Bass 16 inches and less or 24 inches or greater in length may be retained.
+            locator: Lake Fork > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Lake Fork > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Only one largemouth bass 24 inches or greater may be retained each day.
+            locator: Lake Fork > Black bass > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: "For smallmouth bass (if present), minimum length limit = 14 inches."
+            locator: Lake Fork > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Lake Fork > Black bass > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-spotted-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit on Alabama, Guadalupe, and spotted bass (if present).
+            locator: Lake Fork > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Lake Fork > Black bass > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-catfish-channel:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          note: Only 10 can be 20 inches or greater in length.
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Lake Fork > Catfish > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+        size:
+          min: 18
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+            locator: Lake Fork > Catfish > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-crappie:winter
+        conditions:
+          date_window: 12-01..02-last
+        bag:
+          daily: 25
+          combination_key: crappie
+          must_retain: true
+        size:
+          min: null
+          unit: in
+        notes: All crappie caught must be retained.
+        evidence:
+          - field_path: variants[0]
+            quote: For black and white crappie caught from December 1 through the last day of February, there is no minimum length limit and all crappie caught must be retained.
+            locator: Lake Fork > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Year-round daily bag limit is 25 crappie in any combination.
+            locator: Lake Fork > Crappie > dd
+      - id: tx-lake-fork-crappie:spring-fall
+        conditions:
+          date_window: 03-01..11-last
+        bag:
+          daily: 25
+          combination_key: crappie
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[1].size
+            quote: From March through November, minimum length is 10 inches.
+            locator: Lake Fork > Crappie > dd
+          - field_path: variants[1].bag.daily
+            quote: Year-round daily bag limit is 25 crappie in any combination.
+            locator: Lake Fork > Crappie > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-gar-alligator:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 1
+        size:
+          min: null
+          unit: in
+        reporting: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size. No bag limits on other species of gar.
+            locator: Lake Fork > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Lake Fork > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Lake Fork > Gar > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-sunfish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Lake Fork > Sunfish > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-trout:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: trout
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Lake Fork > Trout > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-white-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Lake Fork > White bass > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    aliases:
+      - Hybrid striped bass
+    variants:
+      - id: tx-lake-fork-striped-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        size:
+          min: 18
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Lake Fork > Striped bass and their Hybrids > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation
+  - id: tx-lake-fork-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-fork
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-fork-carp:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Lake Fork > Carp > dd
+    status: draft
+    verified:
+      at: 2026-12-03
+      by: manual-curation

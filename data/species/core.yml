@@ -1,0 +1,88 @@
+species:
+  - id: largemouth-bass
+    common: Largemouth Bass
+    scientific: Micropterus salmoides
+    group: black_bass
+  - id: smallmouth-bass
+    common: Smallmouth Bass
+    scientific: Micropterus dolomieu
+    group: black_bass
+  - id: spotted-bass
+    common: Spotted Bass
+    scientific: Micropterus punctulatus
+    aliases: [Guadalupe bass, Alabama bass]
+    group: black_bass
+  - id: guadalupe-bass
+    common: Guadalupe Bass
+    scientific: Micropterus treculii
+    group: black_bass
+  - id: alabama-bass
+    common: Alabama Bass
+    scientific: Micropterus henshalli
+    group: black_bass
+  - id: striped-bass
+    common: Striped Bass
+    scientific: Morone saxatilis
+    aliases: [Palmetto bass, Sunshine bass]
+    group: temperate_bass
+  - id: hybrid-striped-bass
+    common: Hybrid Striped Bass
+    scientific: Morone saxatilis x M. chrysops
+    group: temperate_bass
+  - id: white-bass
+    common: White Bass
+    scientific: Morone chrysops
+    group: temperate_bass
+  - id: yellow-bass
+    common: Yellow Bass
+    scientific: Morone mississippiensis
+    group: temperate_bass
+  - id: catfish-channel
+    common: Channel Catfish
+    scientific: Ictalurus punctatus
+    aliases: [Blue catfish]
+    group: catfish
+  - id: catfish-blue
+    common: Blue Catfish
+    scientific: Ictalurus furcatus
+    group: catfish
+  - id: catfish-flathead
+    common: Flathead Catfish
+    scientific: Pylodictis olivaris
+    group: catfish
+  - id: crappie
+    common: Crappie
+    scientific: Pomoxis spp.
+    aliases: [Black crappie, White crappie]
+    group: crappie
+  - id: trout
+    common: Trout
+    scientific: Oncorhynchus mykiss / Salmo trutta
+    aliases: [Rainbow trout, Brown trout]
+    group: trout
+  - id: walleye
+    common: Walleye
+    scientific: Sander vitreus
+    group: walleye
+  - id: saugeye
+    common: Saugeye
+    scientific: Sander vitreus x S. canadensis
+    group: saugeye
+  - id: gar-alligator
+    common: Alligator Gar
+    scientific: Atractosteus spatula
+    group: gar
+  - id: paddlefish
+    common: Paddlefish
+    scientific: Polyodon spathula
+    group: paddlefish
+  - id: shad
+    common: Shad
+    scientific: Dorosoma cepedianum / D. petenense
+    aliases: [Gizzard shad, Threadfin shad]
+    group: shad
+  - id: sunfish
+    common: Sunfish
+    scientific: Lepomis spp.
+    aliases: [Bluegill, Redear, Warmouth]
+    group: sunfish

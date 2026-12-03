@@ -1,0 +1,12 @@
+code: TX
+name: Texas
+agency: Texas Parks and Wildlife Department
+agency_url: https://tpwd.texas.gov
+effective:
+  from: "2026-09-01"
+  to: "2027-08-31"
+possession_multiplier: 2
+source_ids:
+  - tx-tpwd-freshwater-bag-length-limits
+  - tx-tpwd-freshwater-exceptions
+  - tx-tpwd-waterbody

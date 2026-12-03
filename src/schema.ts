@@ -1,0 +1,328 @@
+import { z } from "zod";
+
+export const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD");
+
+export const stateCode = z.string().regex(/^[A-Z]{2}$/, "expected a 2-letter state code");
+
+export const UNIT = ["in", "cm"] as const;
+export const unit = z.enum(UNIT);
+
+export const SCOPE = ["statewide", "waterbody"] as const;
+export const scope = z.enum(SCOPE);
+
+export const STATUS = ["draft", "published"] as const;
+export const status = z.enum(STATUS);
+
+export const WATER_TYPE = [
+  "reservoir",
+  "lake",
+  "river",
+  "creek",
+  "pond",
+  "coastal",
+  "community",
+  "unknown",
+] as const;
+export const waterType = z.enum(WATER_TYPE);
+
+export const SPECIES_GROUP = [
+  "black_bass",
+  "temperate_bass",
+  "catfish",
+  "crappie",
+  "trout",
+  "walleye",
+  "saugeye",
+  "gar",
+  "sunfish",
+  "shad",
+  "paddlefish",
+  "other",
+] as const;
+export const speciesGroup = z.enum(SPECIES_GROUP);
+
+export const dateWindow = z
+  .string()
+  .refine(
+    (v) =>
+      v === "year_round" ||
+      /^(0[1-9]|1[0-2])-([0-2]\d|3[01])\.\.(0[1-9]|1[0-2])-(([0-2]\d|3[01])|last)$/.test(v),
+    "expected 'year_round' or 'MM-DD..MM-DD' / 'MM-DD..MM-last'",
+  );
+
+export const effectiveSchema = z
+  .object({
+    from: isoDate,
+    to: isoDate,
+  })
+  .strict()
+  .refine((v) => v.from <= v.to, { message: "effective.from must be <= effective.to" });
+
+export const snapshotSchema = z
+  .object({
+    url: z.string().url(),
+    fetched_at: z.string().datetime(),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  })
+  .strict();
+
+export const sourceSchema = z
+  .object({
+    id: z.string().min(1),
+    publisher: z.string().min(1),
+    url: z.string().url().optional(),
+    url_pattern: z.string().min(1).optional(),
+    title: z.string().optional(),
+    fetched_at: z.string().datetime().optional(),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (!v.url && !v.url_pattern) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "source needs url or url_pattern" });
+    }
+    if (v.url_pattern && !v.url_pattern.includes("{water_id}")) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "url_pattern must contain {water_id}",
+      });
+    }
+  });
+
+export const evidenceSchema = z
+  .object({
+    field_path: z.string().min(1),
+    quote: z.string().min(1),
+    locator: z.string().min(1),
+  })
+  .strict();
+
+export const sizeSchema = z
+  .object({
+    min: z.number().min(0).max(100).nullable().optional(),
+    max: z.number().min(0).max(100).nullable().optional(),
+    slot_min: z.number().min(0).max(100).nullable().optional(),
+    slot_max: z.number().min(0).max(100).nullable().optional(),
+    unit,
+    note: z.string().optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    const hasSlot = v.slot_min != null || v.slot_max != null;
+    const hasMinMax = v.min != null || v.max != null;
+    if (hasSlot && hasMinMax) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "size cannot mix slot_* with min/max",
+      });
+    }
+    if (v.slot_min != null && v.slot_max != null && v.slot_min >= v.slot_max) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "slot_min must be < slot_max" });
+    }
+    if (v.min != null && v.max != null && v.min >= v.max) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "min must be < max" });
+    }
+  });
+
+export const bagSchema = z
+  .object({
+    daily: z.number().int().min(0).max(1000).nullable().optional(),
+    possession: z.number().int().min(0).max(2000).nullable().optional(),
+    combination_key: z.string().min(1).optional(),
+    must_retain: z.boolean().optional(),
+    possession_exception: z.boolean().optional(),
+    note: z.string().optional(),
+  })
+  .strict();
+
+export const conditionsSchema = z
+  .object({
+    date_window: dateWindow.optional(),
+    gear: z.string().optional(),
+    bait: z.string().optional(),
+    angler_type: z.string().optional(),
+    note: z.string().optional(),
+  })
+  .strict();
+
+export const seasonSchema = z
+  .object({
+    type: z.string().min(1),
+    dates: z.string().min(1),
+  })
+  .strict();
+
+export const variantSchema = z
+  .object({
+    id: z.string().min(1),
+    conditions: conditionsSchema,
+    size: sizeSchema.optional(),
+    bag: bagSchema.optional(),
+    season: seasonSchema.optional(),
+    reporting: z.string().nullable().optional(),
+    notes: z.string().optional(),
+    evidence: z.array(evidenceSchema).optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (!v.size && !v.bag && !v.season && !v.reporting && !v.notes) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "variant must carry at least one rule field",
+      });
+    }
+  });
+
+export const pageSchema = z
+  .object({
+    slug: z.string().min(1),
+    aliases: z.array(z.string()).optional(),
+    page_value_score: z.number().min(0).max(100).optional(),
+  })
+  .strict();
+
+export const regulationSetSchema = z
+  .object({
+    id: z.string().min(1),
+    state: stateCode,
+    scope,
+    waterbody_id: z.string().min(1).optional(),
+    water_type: waterType.optional(),
+    species_id: z.string().min(1).optional(),
+    species_group: speciesGroup.optional(),
+    effective: effectiveSchema,
+    status,
+    source_id: z.string().min(1),
+    verified: z
+      .object({ at: isoDate, by: z.string().min(1) })
+      .strict()
+      .optional(),
+    variants: z.array(variantSchema).min(1),
+    aliases: z.array(z.string()).optional(),
+    page: pageSchema.optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (v.scope === "statewide" && v.waterbody_id) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "statewide set cannot have waterbody_id" });
+    }
+    if (v.scope === "waterbody" && !v.waterbody_id) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "waterbody set needs waterbody_id" });
+    }
+    if (!v.species_id && !v.species_group) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "set needs species_id or species_group" });
+    }
+  });
+
+export const waterbodyMetaSchema = z
+  .object({
+    id: z.string().min(1),
+    state: stateCode,
+    name: z.string().min(1),
+    official_water_id: z.string().min(1),
+    type: waterType,
+    url: z.string().url(),
+    county: z.string().optional(),
+    aliases: z.array(z.string()).optional(),
+  })
+  .strict();
+
+export const speciesSchema = z
+  .object({
+    id: z.string().min(1),
+    common: z.string().min(1),
+    scientific: z.string().optional(),
+    aliases: z.array(z.string()).optional(),
+    group: speciesGroup,
+  })
+  .strict();
+
+export const stateSchema = z
+  .object({
+    code: stateCode,
+    name: z.string().min(1),
+    agency: z.string().min(1),
+    agency_url: z.string().url(),
+    effective: effectiveSchema,
+    possession_multiplier: z.number().int().min(1).max(10).optional(),
+    source_ids: z.array(z.string()).optional(),
+  })
+  .strict();
+
+export const stateFileSchema = stateSchema;
+
+export const statewideFileSchema = z
+  .object({
+    state: stateCode,
+    snapshot: snapshotSchema.optional(),
+    sets: z.array(regulationSetSchema),
+  })
+  .strict();
+
+export const waterbodyIndexFileSchema = z
+  .object({
+    state: stateCode,
+    waterbodies: z.array(waterbodyMetaSchema),
+  })
+  .strict();
+
+export const waterbodyFileSchema = z
+  .object({
+    waterbody: waterbodyMetaSchema,
+    snapshot: snapshotSchema.optional(),
+    sets: z.array(regulationSetSchema),
+  })
+  .strict();
+
+export const sourcesFileSchema = z
+  .object({
+    sources: z.array(sourceSchema),
+  })
+  .strict();
+
+export const speciesFileSchema = z
+  .object({
+    species: z.array(speciesSchema),
+  })
+  .strict();
+
+export const changelogEntrySchema = z
+  .object({
+    id: z.string().min(1),
+    date: isoDate,
+    state: stateCode.optional(),
+    type: z.enum(["import", "correction", "rule-change", "structure"]),
+    summary: z.string().min(1),
+    status,
+  })
+  .strict();
+
+export const changelogFileSchema = z
+  .object({
+    entries: z.array(changelogEntrySchema),
+  })
+  .strict();
+
+export type Unit = z.infer<typeof unit>;
+export type Scope = z.infer<typeof scope>;
+export type Status = z.infer<typeof status>;
+export type WaterType = z.infer<typeof waterType>;
+export type SpeciesGroup = z.infer<typeof speciesGroup>;
+export type Effective = z.infer<typeof effectiveSchema>;
+export type Snapshot = z.infer<typeof snapshotSchema>;
+export type Source = z.infer<typeof sourceSchema>;
+export type Evidence = z.infer<typeof evidenceSchema>;
+export type Size = z.infer<typeof sizeSchema>;
+export type Bag = z.infer<typeof bagSchema>;
+export type Conditions = z.infer<typeof conditionsSchema>;
+export type Variant = z.infer<typeof variantSchema>;
+export type RegulationSet = z.infer<typeof regulationSetSchema>;
+export type WaterbodyMeta = z.infer<typeof waterbodyMetaSchema>;
+export type Species = z.infer<typeof speciesSchema>;
+export type State = z.infer<typeof stateSchema>;
+export type ChangelogEntry = z.infer<typeof changelogEntrySchema>;
+export type StatewideFile = z.infer<typeof statewideFileSchema>;
+export type WaterbodyIndexFile = z.infer<typeof waterbodyIndexFileSchema>;
+export type WaterbodyFile = z.infer<typeof waterbodyFileSchema>;
