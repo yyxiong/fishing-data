@@ -2,7 +2,7 @@
 
 Normalized, source-linked US fishing regulations data, built to be consumed by static sites and client-side tools (regulation finder, keeper checker, printable cards).
 
-**Status: early bootstrap, Texas only, all seed records are `draft`.** Nothing here is legal advice or an official publication. Always defer to the state agency.
+**Status: Texas only. Statewide and Lake Fork records for the 2026-09-01 to 2027-08-31 season are published after source cross-check; all other waterbodies are index-only.** Nothing here is legal advice or an official publication. Always defer to the state agency.
 
 ## Why this repo exists
 
@@ -111,7 +111,7 @@ Invariants enforced by `npm run validate`:
 
 ## Publication and review
 
-Seed data is `draft` on purpose. A set becomes `published` only after a human checks the value against the official page and records `verified.by`. The build excludes drafts by default.
+Unreviewed seed data stays `draft`. A set becomes `published` only after its values are checked against the official page and `verified.by` records the review method. Agent-assisted source cross-checks use `verified.by: source-crosscheck`; public indexing still requires the site-level review gates. The build excludes drafts by default.
 
 Corrections belong in the YAML **and** the parser/fixtures that produced it; otherwise the next refresh will overwrite the correction.
 

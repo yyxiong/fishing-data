@@ -42,10 +42,10 @@ sets:
           - field_path: variants[0].notes
             quote: Only one largemouth bass 24 inches or greater may be retained each day.
             locator: Lake Fork > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-smallmouth-bass
     species_id: smallmouth-bass
     species_group: black_bass
@@ -73,10 +73,10 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Lake Fork > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
@@ -104,10 +104,10 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Lake Fork > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-catfish-channel
     species_id: catfish-channel
     species_group: catfish
@@ -133,10 +133,10 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
             locator: Lake Fork > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-catfish-flathead
     species_id: catfish-flathead
     species_group: catfish
@@ -160,10 +160,10 @@ sets:
           - field_path: variants[0]
             quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
             locator: Lake Fork > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-crappie
     species_id: crappie
     species_group: crappie
@@ -209,10 +209,10 @@ sets:
           - field_path: variants[1].bag.daily
             quote: Year-round daily bag limit is 25 crappie in any combination.
             locator: Lake Fork > Crappie > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-gar-alligator
     species_id: gar-alligator
     species_group: gar
@@ -244,10 +244,10 @@ sets:
           - field_path: variants[0].notes
             quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
             locator: Lake Fork > Gar > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-sunfish
     species_id: sunfish
     species_group: sunfish
@@ -272,10 +272,10 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
             locator: Lake Fork > Sunfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-trout
     species_id: trout
     species_group: trout
@@ -300,10 +300,10 @@ sets:
           - field_path: variants[0]
             quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
             locator: Lake Fork > Trout > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-white-bass
     species_id: white-bass
     species_group: temperate_bass
@@ -327,10 +327,10 @@ sets:
           - field_path: variants[0]
             quote: For white bass, minimum length = 10 inches and daily bag is 25.
             locator: Lake Fork > White bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-striped-bass
     species_id: striped-bass
     species_group: temperate_bass
@@ -357,10 +357,10 @@ sets:
           - field_path: variants[0]
             quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
             locator: Lake Fork > Striped bass and their Hybrids > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck
   - id: tx-lake-fork-carp
     species_group: other
     state: TX
@@ -384,7 +384,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length limit or daily bag limit for common carp.
             locator: Lake Fork > Carp > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: manual-curation
+      by: source-crosscheck

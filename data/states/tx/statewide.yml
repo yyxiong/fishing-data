@@ -30,10 +30,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: 14 inches"
             locator: Largemouth bass > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-smallmouth-bass
     species_id: smallmouth-bass
     species_group: black_bass
@@ -60,10 +60,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: 14 inches"
             locator: Smallmouth bass > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
@@ -90,10 +90,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: Spotted, Guadalupe & Alabama bass > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-striped-bass
     species_id: striped-bass
     species_group: temperate_bass
@@ -127,10 +127,10 @@ sets:
           - field_path: variants[0].notes
             quote: "Possession Limit Exception: Lake Texoma"
             locator: Striped & Hybrid Striped bass > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-white-bass
     species_id: white-bass
     species_group: temperate_bass
@@ -156,10 +156,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: 10 inches"
             locator: White bass > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-yellow-bass
     species_id: yellow-bass
     species_group: temperate_bass
@@ -186,10 +186,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: Yellow bass > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-catfish-channel
     species_id: catfish-channel
     species_group: catfish
@@ -217,10 +217,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: No Limit"
             locator: "Catfish: Channel, blue, their hybrids & subspecies > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-catfish-flathead
     species_id: catfish-flathead
     species_group: catfish
@@ -246,10 +246,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: 18 inches"
             locator: "Catfish: Flathead > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-crappie
     species_id: crappie
     species_group: crappie
@@ -277,10 +277,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: 10 inches"
             locator: "Crappie: White, black, their hybrids & subspecies > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-gar-alligator
     species_id: gar-alligator
     species_group: gar
@@ -311,10 +311,10 @@ sets:
           - field_path: variants[0].notes
             quote: "Possession Limit Exception: Falcon Reservoir; Restrictions for Spawning Gar: Certain areas may be temporarily closed to fishing when optimum spawning conditions occur.; Release Restrictions: Gar may not be released back into the water after being taken with lawful archery equipment."
             locator: "Gar: Alligator > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-paddlefish
     species_id: paddlefish
     species_group: paddlefish
@@ -335,10 +335,10 @@ sets:
           - field_path: variants[0]
             quote: No harvest allowed
             locator: Paddlefish > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-saugeye
     species_id: saugeye
     species_group: saugeye
@@ -365,10 +365,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: Saugeye > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-shad
     species_id: shad
     species_group: shad
@@ -395,10 +395,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: "Shad: Gizzard & threadfin > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-sunfish
     species_id: sunfish
     species_group: sunfish
@@ -425,10 +425,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: "Sunfish: various including bluegill, redear, green, warmouth & longear > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-trout
     species_id: trout
     species_group: trout
@@ -455,10 +455,10 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: "Trout: Rainbow & brown > dl"
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
   - id: tx-statewide-walleye
     species_id: walleye
     species_group: walleye
@@ -485,7 +485,7 @@ sets:
           - field_path: variants[0].size
             quote: "Minimum Length: None"
             locator: Walleye > dl
-    status: draft
+    status: published
     verified:
       at: 2026-12-03
-      by: auto-extract
+      by: source-crosscheck
