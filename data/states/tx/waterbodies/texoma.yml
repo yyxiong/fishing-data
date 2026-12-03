@@ -1,0 +1,503 @@
+waterbody:
+  id: tx-texoma
+  state: TX
+  name: Texoma
+  official_water_id: "0723"
+  type: reservoir
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723
+  fetched_at: 2026-12-03T10:22:16.901Z
+  sha256: cdd1d350e100bf5c01c49ad64d3bb6d7a6ccbd3a8b8e3191cab8e073db529561
+sets:
+  - id: tx-texoma-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Texoma > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Texoma > Black bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Texoma > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Texoma > Black bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-spotted-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Texoma > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Texoma > Black bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-carp:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Texoma > Carp > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-catfish-channel:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 15
+          combination_key: channel_catfish
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For blue and channel catfish, no minimum length; combined daily bag limit = 15 fish.
+            locator: Texoma > Catfish > dd
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, no minimum length; combined daily bag limit = 15 fish.
+            locator: Texoma > Catfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-catfish-blue
+    species_id: catfish-blue
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-catfish-blue:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 15
+          combination_key: channel_catfish
+          note: Only 1 blue catfish 30 inches or greater in length may be retained each day.
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For blue and channel catfish, no minimum length; combined daily bag limit = 15 fish. Only 1 blue catfish 30 inches or greater in length may be retained each day.
+            locator: Texoma > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: Only 1 blue catfish 30 inches or greater in length may be retained each day.
+            locator: Texoma > Catfish > dd
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, no minimum length; combined daily bag limit = 15 fish.
+            locator: Texoma > Catfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, no minimum length limit; daily bag = 5.
+            locator: Texoma > Catfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-crappie:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 37
+          possession: 50
+          combination_key: crappie
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For black and white crappie, minimum length limit = 10 inches and daily bag limit = 37 in any combination. Possession limit = 50 crappie.
+            locator: Texoma > Crappie > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-gar-alligator:may-closure
+        conditions:
+          date_window: 05-01..05-last
+        bag:
+          daily: 0
+        size:
+          min: null
+          unit: in
+        notes: During May, no person shall take alligator gar from, or possess alligator gar while on, the Red River (including Lake Texoma) and all tributaries that drain directly or indirectly to the Red River on the Texas/Oklahoma border.
+        evidence:
+          - field_path: variants[0]
+            quote: During May, no person shall take alligator gar from, or possess alligator gar while on, the Red River (including Lake Texoma) and all tributaries that drain directly or indirectly to the Red River on the Texas/Oklahoma border in Cooke, Grayson, Fannin, Lamar, Red River, and Bowie counties.
+            locator: Texoma > Gar > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-sunfish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Texoma > Sunfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-trout:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: trout
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Texoma > Trout > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-walleye:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: walleye_saugeye
+          note: Only two of the 5-fish daily bag can be under 16 inches in length.
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: No minimum length, but only two of the 5-fish daily bag can be under 16 inches in length.
+            locator: Texoma > Walleye and saugeye > dd
+          - field_path: variants[0].bag.note
+            quote: No minimum length, but only two of the 5-fish daily bag can be under 16 inches in length.
+            locator: Texoma > Walleye and saugeye > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-saugeye:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: walleye_saugeye
+          note: Only two of the 5-fish daily bag can be under 16 inches in length.
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: No minimum length, but only two of the 5-fish daily bag can be under 16 inches in length.
+            locator: Texoma > Walleye and saugeye > dd
+          - field_path: variants[0].bag.note
+            quote: No minimum length, but only two of the 5-fish daily bag can be under 16 inches in length.
+            locator: Texoma > Walleye and saugeye > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-white-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, no MLL and daily bag = 25.
+            locator: Texoma > White bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-striped-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 10
+          possession: 20
+          combination_key: striped_bass
+          note: Only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+        size:
+          min: null
+          unit: in
+        notes: Culling of striped bass and hybrid striped bass is prohibited.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For striped bass and hybrid striped bass, no MLL, daily bag = 10 and possession limit = 20, and only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+            locator: Texoma > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.note
+            quote: Only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+            locator: Texoma > Striped bass and their Hybrids > dd
+          - field_path: variants[0].notes
+            quote: Culling of striped bass and hybrid striped bass is prohibited.
+            locator: Texoma > Striped bass and their Hybrids > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-hybrid-striped-bass
+    species_id: hybrid-striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-hybrid-striped-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 10
+          possession: 20
+          combination_key: striped_bass
+          note: Only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+        size:
+          min: null
+          unit: in
+        notes: Culling of striped bass and hybrid striped bass is prohibited.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For striped bass and hybrid striped bass, no MLL, daily bag = 10 and possession limit = 20, and only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+            locator: Texoma > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.note
+            quote: Only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+            locator: Texoma > Striped bass and their Hybrids > dd
+          - field_path: variants[0].notes
+            quote: Culling of striped bass and hybrid striped bass is prohibited.
+            locator: Texoma > Striped bass and their Hybrids > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck

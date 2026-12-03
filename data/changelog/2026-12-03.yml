@@ -17,6 +17,24 @@ entries:
     type: import
     summary: Published the 2026-09-01 to 2027-08-31 statewide limits and Lake Fork waterbody rules after source cross-check against TPWD.
     status: published
+  - id: 2026-12-03-tx-texoma-publish
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Published sixteen Texoma waterbody rule sets, including the May alligator gar closure, walleye/saugeye 16-inch sublimit, crappie possession limit, and 10-fish striped bass bag, after source cross-check against the TPWD waterbody page.
+    status: published
+  - id: 2026-12-03-tx-conroe-publish
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Published thirteen Conroe waterbody rule sets, including the 16-inch largemouth minimum and catfish size sublimits, after source cross-check against the TPWD waterbody page.
+    status: published
+  - id: 2026-12-03-tx-sam-rayburn-publish
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Published twelve Sam Rayburn waterbody rule sets (black bass, common carp, catfish, crappie, alligator gar, sunfish, trout, white bass, striped and hybrid striped bass) after source cross-check against the TPWD waterbody page.
+    status: published
   - id: 2026-12-03-tx-toledo-bend-publish
     date: "2026-12-03"
     state: TX

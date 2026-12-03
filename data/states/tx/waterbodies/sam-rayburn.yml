@@ -1,0 +1,367 @@
+waterbody:
+  id: tx-sam-rayburn
+  state: TX
+  name: Sam Rayburn
+  official_water_id: "0640"
+  type: reservoir
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0640
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0640
+  fetched_at: 2026-12-03T10:21:30.130Z
+  sha256: c16540fbf8dac8e72e0a7aa766fc2c34b3b3d1c472758c06612ecd692489b18d
+sets:
+  - id: tx-sam-rayburn-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Sam Rayburn > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Sam Rayburn > Black bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: 14
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Sam Rayburn > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Sam Rayburn > Black bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-spotted-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: black_bass
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Sam Rayburn > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Sam Rayburn > Black bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-carp:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Sam Rayburn > Carp > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-catfish-channel:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 50
+          possession: 50
+          combination_key: channel_catfish
+          note: No more than 5 may be 30 inches or greater in length.
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+            locator: Sam Rayburn > Catfish > dd
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+            locator: Sam Rayburn > Catfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-crappie:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+          combination_key: crappie
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination.
+            locator: Sam Rayburn > Crappie > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-gar-alligator:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 1
+        size:
+          min: null
+          unit: in
+        reporting: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size. No bag limits on other species of gar.
+            locator: Sam Rayburn > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Sam Rayburn > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Sam Rayburn > Gar > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-sunfish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: null
+          note: No limit
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Sam Rayburn > Sunfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-trout:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: trout
+        size:
+          min: null
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Sam Rayburn > Trout > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-white-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 25
+        size:
+          min: 10
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Sam Rayburn > White bass > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-striped-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        size:
+          min: 18
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Sam Rayburn > Striped bass and their Hybrids > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-sam-rayburn-hybrid-striped-bass
+    species_id: hybrid-striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-sam-rayburn
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-sam-rayburn-hybrid-striped-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        size:
+          min: 18
+          unit: in
+        evidence:
+          - field_path: variants[0]
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Sam Rayburn > Striped bass and their Hybrids > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
