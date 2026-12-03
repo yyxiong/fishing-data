@@ -1,0 +1,138 @@
+# Publishing runbook
+
+How a regulation set moves from `draft` to `published`, and how to keep it that way.
+
+## Gate
+
+A set may be `published` only when all of the following are true:
+
+1. The values were compared field by field against the official source page.
+2. Every variant carries at least one evidence quote with a locator.
+3. `verified.at` is the review date and `verified.by` names the method.
+4. A changelog entry records the publication.
+5. `npm run validate` reports no errors.
+6. The owner has asked for publication. Public indexing is a separate site-level gate; publishing here does not authorize search indexing.
+
+`verified.by` conventions:
+
+| Value | Meaning |
+| --- | --- |
+| `source-crosscheck` | Agent-assisted comparison against the official page, recorded in `docs/verification/` |
+| `manual-curation` | Human curation without a recorded full comparison |
+| `auto-extract` | Machine extraction only; never publish on this label alone |
+
+## Current baseline
+
+| Item | Value |
+| --- | --- |
+| State | TX |
+| Season | 2026-09-01 to 2027-08-31 |
+| Published sets | 28 (16 statewide + 12 Lake Fork) |
+| Verified | 2026-12-03, `source-crosscheck` |
+| Record | `docs/verification/2026-12-03-tx.md` |
+| Waterbodies with local rules | 1 (Lake Fork) |
+| Index-only waterbodies | 103 (statewide fallback) |
+
+## Procedure
+
+Work from the repo root. Do not skip the diff review.
+
+```bash
+# 0. Snapshot or re-check the official pages
+npx tsx src/cli.ts fetch --state tx
+npx tsx src/cli.ts fetch --state tx --water 0433
+
+# 1. Parse as a dry run and read every warning
+npx tsx src/cli.ts parse --state tx
+npx tsx src/cli.ts parse --state tx --water 0433
+
+# 2. Compare against the last committed data
+npx tsx src/cli.ts diff --base /path/to/previous/data
+
+# 3. Edit YAML so each set is correct and publishes
+#    status: published
+#    verified:
+#      at: YYYY-MM-DD
+#      by: source-crosscheck
+#    and confirm each variant's evidence quote and locator
+
+# 4. Record the review
+#    docs/verification/<date>-<state>.md  (see docs/verification/README.md)
+
+# 5. Add a changelog entry with status: published
+
+# 6. Validate and build
+npm run typecheck
+npm test
+npm run validate
+npm run build          # published sets only; drafts are omitted
+```
+
+Then sync into the site and run the site checks:
+
+```bash
+cd ../creelwise
+npm run sync:data:published
+npm run verify
+```
+
+Keep `PUBLIC_INDEXABLE=false` until the site policy and brand gates pass, even when the data is published.
+
+## Refresh will revert publication state
+
+`npm run refresh` runs fetch, parse with `--write`, validate, and build. The parsers write **every** set as `status: "draft"` with `verified.by: "auto-extract"`:
+
+- `src/parse/statewide.ts` — statewide sets
+- `src/parse/waterbody.ts` — waterbody proposals
+
+For a curated waterbody file that already exists, parse writes a proposal under `raw/<state>/parsed/waterbodies/` instead of overwriting the curated YAML. But `statewide.yml` **is** overwritten, so a refresh silently returns the published baseline to draft. The manual `refresh-tx` workflow commits that change.
+
+Until a preservation guard exists:
+
+- Do not run `npm run refresh` or dispatch `refresh-tx` while published sets exist.
+- Prefer `fetch` + `parse` dry runs, review the warnings, and edit YAML by hand.
+- If a refresh is unavoidable, capture current `status`/`verified` values first, restore them after parsing, and review `git diff` before committing.
+
+## Rollback
+
+Publication is a normal commit, so roll back with git:
+
+```bash
+git revert <publication-commit>
+npm run validate && npm run build
+cd ../creelwise && npm run sync:data:published && npm run verify
+```
+
+If only one set is wrong, set it back to `draft`, remove `verified`, add a `correction` changelog entry, and rebuild. Do not delete evidence from other sets.
+
+## Correcting a published value
+
+Corrections must land in the YAML **and** in the parser or fixture that produced it. Otherwise the next refresh reintroduces the old value. Add a changelog entry of type `correction`, and update the verification record or add a new one.
+
+## Adding a waterbody
+
+1. Confirm the waterbody is in `data/states/<code>/waterbodies/index.yml`; add it from the official exceptions list if missing.
+2. `npx tsx src/cli.ts fetch --state tx --water <official-id>`
+3. `npx tsx src/cli.ts parse --state tx --water <official-id>` and review warnings.
+4. Run with `--write`. If the curated file does not exist, parse creates it as draft; if it exists, the proposal goes to `raw/`.
+5. Curate numeric fields, add evidence quotes and locators, and set `scope: waterbody` with the correct `waterbody_id`.
+6. Publish with a verification record and changelog entry.
+
+## CI
+
+- `validate.yml` runs typecheck, tests, validate, and build on every push and pull request. It does not publish.
+- `refresh.yml` is manual-dispatch only and commits data changes. Treat it as unsafe against a published baseline until the refresh guard lands.
+
+## Changelog
+
+One file per day: `data/changelog/YYYY-MM-DD.yml`.
+
+```yaml
+entries:
+  - id: 2026-12-03-tx-published-baseline
+    date: "2026-12-03"
+    state: TX
+    type: import          # import | correction | rule-change | structure
+    summary: One sentence a reader can understand.
+    status: published     # draft while the change is unverified
+```

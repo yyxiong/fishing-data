@@ -14,13 +14,17 @@ Fishing rules are conditional: the same species has different size and bag limit
 data/
   states/tx/
     state.yml                 # state meta, effective window, possession multiplier
-    statewide.yml             # statewide limits (generated from TPWD, draft)
+    statewide.yml             # statewide limits (generated from TPWD, published after cross-check)
     waterbodies/
       index.yml               # official water ids from the exceptions list
-      lake-fork.yml           # waterbody rules (curated draft)
+      lake-fork.yml           # waterbody rules (curated, published after cross-check)
   species/                    # species catalog (common name, scientific name, aliases)
   sources/                    # official source registry
   changelog/                  # user-facing change entries
+docs/
+  data-model.md               # field reference and validation rules
+  publishing.md               # publication runbook, refresh hazard, rollback
+  verification/               # per-review verification records + template
 src/
   schema.ts                   # zod schemas (the data contract)
   load.ts                     # YAML -> typed dataset
@@ -53,6 +57,8 @@ npm run build
 ```
 
 `npm run refresh` runs fetch, parse (`--write`), validate and build in one pass. The manual workflow `.github/workflows/refresh.yml` does the same in CI and commits `data/` only.
+
+**Do not run `refresh` against a published baseline.** Parsers write every set as `draft` with `verified.by: auto-extract`, so a refresh reverts publication state. See [`docs/publishing.md`](docs/publishing.md) for the current workaround.
 
 Fetch and parse a single waterbody (the page `<h1>` supplies the name; `--name` overrides it):
 
@@ -91,6 +97,13 @@ discover -> fetch (polite, identified UA, rate limited)
 - **Waterbody prose** is captured into `draft` records with verbatim evidence; numeric fields are curated manually after review. Seasonal windows are detected and flagged, never silently collapsed.
 - **Fail closed**: validation errors block `npm run build`; a drop in statewide set count aborts `parse` unless `--allow-structural-change` is passed. Upstream structure changes surface as warnings and must be reviewed before publishing.
 
+## Documentation
+
+- [`docs/data-model.md`](docs/data-model.md) — YAML/JSON field reference, date-window and size semantics, validation rules.
+- [`docs/publishing.md`](docs/publishing.md) — publication gate, step-by-step runbook, refresh hazard, rollback.
+- [`docs/verification/`](docs/verification/) — review records and the template for future ones.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — local setup, change workflow, PR checklist.
+
 ## Data model
 
 `src/schema.ts` is the single contract:
@@ -124,8 +137,8 @@ Raw HTML/PDF is never committed. `raw/` holds snapshots locally/CI only; the pub
 1. Register sources in `data/sources/`.
 2. Add `data/states/<code>/state.yml`.
 3. Add or extend a parser under `src/parse/`; add a fixture and tests.
-4. Fetch, parse with `--write`, review the diff, then publish manually.
-5. Add a changelog entry under `data/changelog/`.
+4. Fetch, parse with `--write`, review the diff, then publish manually per [`docs/publishing.md`](docs/publishing.md).
+5. Add a changelog entry and a verification record.
 
 ## License
 

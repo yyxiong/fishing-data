@@ -1,0 +1,128 @@
+# Data model
+
+Reference for the YAML files under `data/`. `src/schema.ts` is the executable contract; this document explains the intent behind each field and the rules that `npm run validate` enforces.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `data/states/<code>/state.yml` | State meta: agency, effective window, possession multiplier, source ids |
+| `data/states/<code>/statewide.yml` | Statewide regulation sets + source snapshot |
+| `data/states/<code>/waterbodies/index.yml` | Official waterbody ids from the exceptions list (index-only entries) |
+| `data/states/<code>/waterbodies/<slug>.yml` | Curated waterbody regulation sets + source snapshot |
+| `data/species/core.yml` | Species catalog: id, common name, scientific name, aliases, group |
+| `data/sources/<id>.yml` | Source registry: publisher, URL or URL pattern, snapshot hash |
+| `data/changelog/YYYY-MM-DD.yml` | User-facing changelog entries |
+
+## RegulationSet
+
+A set is one species (or group) x scope x effective window. Units of publication and of the keeper checker are the **variant**, not the set.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `id` | yes | Globally unique, stable. Convention: `tx-<water-or-statewide>-<species>` |
+| `state` | yes | Two-letter code; must exist in `data/states/` |
+| `scope` | yes | `statewide` or `waterbody` |
+| `waterbody_id` | waterbody only | Must match a waterbody entry and belong to the same state |
+| `water_type` | no | Mirrors waterbody meta; mismatch is a warning |
+| `species_id` | one of species | Must exist in the species catalog |
+| `species_group` | one of group | Used when the source states a group rule (e.g. "all black bass") |
+| `effective.from` / `.to` | yes | ISO `YYYY-MM-DD`, inclusive, `from <= to` |
+| `status` | yes | `draft` or `published` |
+| `source_id` | yes | Must exist in the source registry |
+| `verified.at` / `.by` | published | Required for `published`; `by` records the review method |
+| `variants` | yes | At least one |
+| `aliases` | no | Extra species names this set covers (e.g. "Hybrid striped bass") |
+| `page` | no | Site page hints: slug, aliases, `page_value_score` |
+
+A set must define at least one of `species_id` or `species_group`. A `statewide` set must not have `waterbody_id`; a `waterbody` set must have one.
+
+## RuleVariant
+
+| Field | Notes |
+| --- | --- |
+| `id` | Unique inside the set. Convention: `<set-id>:default` or `<set-id>:<season>` |
+| `conditions.date_window` | `year_round`, `MM-DD..MM-DD`, or `MM-DD..MM-last` |
+| `conditions.gear` / `.bait` / `.angler_type` | Captured for future use; **not evaluated** by the keeper checker yet |
+| `size` | See size semantics below |
+| `bag` | See bag semantics below |
+| `season` | Free-form type + dates, for display when a date window is not modeled |
+| `reporting` | Reporting or retention obligation text |
+| `notes` | Source-derived caveats that do not fit a numeric field |
+| `evidence` | `field_path` + verbatim `quote` + `locator`; at least one per variant when published |
+
+A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `notes`.
+
+### Date windows
+
+- `year_round` matches any date.
+- `MM-DD..MM-DD` matches by month and day; the year is ignored.
+- `MM-DD..MM-last` is an inclusive window ending on the last day of the end month.
+- If the start sorts after the end, the window wraps the year boundary (e.g. `12-01..02-last`).
+- Seasonal rules are modeled as multiple variants on one set, not duplicated sets. The keeper evaluates every variant and uses the ones whose window matches the selected date.
+
+### Size semantics
+
+- `min` / `max`: one-sided bounds, inclusive. A fish exactly at the bound is retainable.
+- `slot_min` / `slot_max`: a protected slot. The **interior** (`slot_min < length < slot_max`) must be released; both boundaries are retainable.
+- `slot_*` and `min`/`max` are mutually exclusive.
+- `unit` is `in` or `cm`; `note` carries source caveats (e.g. "only one fish 24 in or larger").
+
+### Bag semantics
+
+- `daily`: integer or null. `0` means harvest is closed. `null` means no numeric daily limit is listed.
+- `possession`: explicit possession limit when the source states one.
+- `combination_key`: marks limits shared across species (e.g. `black_bass`). Display and review only; the checker does not sum mixed catches.
+- `must_retain`: all caught fish in this window must be kept.
+- `possession_exception`: permits `possession < daily` when the source explicitly allows it.
+- `note`: verbatim caveats such as "only 10 may be 20 inches or larger".
+
+When `possession` is omitted, the site derives `daily x state.possession_multiplier` (default multiplier 2). These are display values, not a substitute for a source-stated possession limit.
+
+## Evidence
+
+Every published variant needs evidence:
+
+- `field_path` points at the field the quote supports, using the YAML index path (e.g. `variants[0].size`).
+- `quote` is a short verbatim passage from the official page, not a paraphrase.
+- `locator` names the page section and element so a reviewer can find the passage again.
+
+## Validation rules
+
+Errors block `npm run build`. Warnings are reported but do not block.
+
+| Check | Level |
+| --- | --- |
+| Duplicate set id across files | error |
+| Unknown state, source, species, or waterbody | error |
+| Waterbody belongs to a different state than the set | error |
+| Waterbody `water_type` differs from meta | warning |
+| Waterbody missing from the state exceptions index | warning |
+| Effective window outside the state window | warning |
+| Duplicate variant id within a set | error |
+| `possession < daily` without `possession_exception` | error |
+| Published variant without evidence | error |
+| Draft variant without evidence | warning |
+| Published set without `verified` | error |
+| Draft set without `verified` | warning |
+| Unknown id in `state.source_ids` | error |
+| Duplicate `official_water_id` in an index | error |
+| Duplicate waterbody name in an index | warning |
+| Size mixes `slot_*` with `min`/`max` | schema error |
+| `slot_min >= slot_max` or `min >= max` | schema error |
+| Malformed `date_window` or `effective` | schema error |
+| Source without `url`/`url_pattern`, or pattern without `{water_id}` | schema error |
+
+## Built JSON
+
+`npm run build` writes deterministic JSON to `dist/data/` (published sets only unless `--include-draft`):
+
+| File | Shape |
+| --- | --- |
+| `index.json` | `schema_version`, `counts` (states, species, sources, sets, waterbodies), per-state summary (codes, name, agency, effective, counts, published), `files` |
+| `states/<code>.json` | `schema_version`, `state`, `species`, `sources`, `statewide` sets, `waterbodies[]` (`waterbody` meta + `sets`) |
+| `changelog.json` | `schema_version`, `entries` |
+
+`counts.sets` counts visible regulation sets. Each state's `published` counts published sets across statewide and waterbody files.
+
+The site consumes this JSON only; it never reads YAML or fetches agency pages at runtime.
