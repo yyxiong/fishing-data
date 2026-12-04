@@ -67,7 +67,7 @@ Read every warning. Do not use `--write` until the section model and numeric val
 npm run verify:data
 ```
 
-The bundled verifier checks every included set's evidence quote against the raw snapshot selected by its `source_id`, and compares each YAML snapshot hash with the raw file. `verify:data` runs it with `--include-draft`, so both published and draft sets are gated; a draft cannot be committed without evidence quotes. Add `--include-draft` when running `verify:evidence` directly.
+The bundled verifier checks every included set's evidence quote against the raw snapshot selected by its `source_id`, and compares each YAML snapshot hash with the raw file. It also extracts numeric claims from quotes (minimum/maximum length, slot bounds, daily bag, possession) and fails when neither the cited variant nor another variant in the same file has that value. `verify:data` runs it with `--include-draft`, so both published and draft sets are gated; a draft cannot be committed without evidence quotes. Add `--include-draft` when running `verify:evidence` directly.
 
 ```sh
 npm run verify:evidence -- --strict-snapshot
@@ -110,7 +110,8 @@ Do not commit, push, merge, or deploy unless the owner explicitly requests it.
 | Script | Purpose |
 | --- | --- |
 | `scripts/show-source-sections.ts` | Print waterbody `<dt>/<dd>` sections with source URL and snapshot hash |
-| `scripts/verify-evidence.ts` | Fail if a published evidence quote is absent from the source snapshot; warn on snapshot-hash drift |
+| `scripts/verify-evidence.ts` | Fail if a published evidence quote is absent from the source snapshot or a quoted limit has no matching field; warn on snapshot-hash drift |
+| `scripts/numeric-claims.ts` | Pure claim extraction/comparison used by the verifier and its unit tests |
 | `npm run audit:coverage` | Read-only index-only coverage audit and template clustering |
 
 The verifier maps `tx-tpwd-waterbody` to the waterbody snapshot and `tx-tpwd-freshwater-bag-length-limits` to the statewide snapshot. Add a mapping if a new source id is introduced.

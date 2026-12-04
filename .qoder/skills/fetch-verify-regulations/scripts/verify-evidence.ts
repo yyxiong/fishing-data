@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import * as cheerio from "cheerio";
 import { parse as parseYaml } from "yaml";
+import { auditNumericClaims, type NumericVariant } from "./numeric-claims";
 
 interface Evidence {
   field_path?: string;
@@ -10,7 +11,7 @@ interface Evidence {
   locator?: string;
 }
 
-interface Variant {
+interface Variant extends NumericVariant {
   id?: string;
   evidence?: Evidence[];
 }
@@ -96,6 +97,8 @@ let publishedSets = 0;
 let draftSets = 0;
 let quotesChecked = 0;
 let quotesMissing = 0;
+let numericClaimsChecked = 0;
+let numericClaimsUnexplained = 0;
 
 const textCache = new Map<string, string>();
 
@@ -134,6 +137,7 @@ function checkSets(
   sets: RegulationSet[],
   rawForSource: (sourceId: string | undefined) => string | undefined,
 ): void {
+  const fileVariants = sets.flatMap((entry) => entry.variants ?? []);
   for (const set of sets) {
     if (set.status === "published") publishedSets += 1;
     else if (set.status === "draft") {
@@ -179,6 +183,15 @@ function checkSets(
         quotesMissing += 1;
         failures.push(
           `${label} > ${set.id ?? "<set>"} > ${variant.id ?? "<variant>"} > ${evidence.field_path ?? "<field>"}: quote not found in ${path.relative(ROOT, rawFile)}\n    quote: ${quote.slice(0, 180)}${quote.length > 180 ? "…" : ""}`,
+        );
+        continue;
+      }
+      const numeric = auditNumericClaims(variant, quote, fileVariants);
+      numericClaimsChecked += numeric.checked;
+      for (const claim of numeric.unexplained) {
+        numericClaimsUnexplained += 1;
+        failures.push(
+          `${label} > ${set.id ?? "<set>"} > ${variant.id ?? "<variant>"} > ${evidence.field_path ?? "<field>"}: quote claims ${claim.label} ${claim.value}, but no ${claim.field} field in this file has that value\n    quote: ${quote.slice(0, 180)}${quote.length > 180 ? "…" : ""}`,
         );
       }
     }
@@ -242,7 +255,7 @@ function main(): void {
       console.error(`error: …and ${failures.length - 25} more`);
     }
     console.error(
-      `\nFAIL: ${failures.length} issue(s); ${quotesMissing} missing quote(s) across ${quotesChecked} checked.`,
+      `\nFAIL: ${failures.length} issue(s); ${quotesMissing} missing quote(s) across ${quotesChecked} checked; ${numericClaimsUnexplained} unexplained numeric claim(s) across ${numericClaimsChecked} checked.`,
     );
     process.exit(1);
   }
@@ -251,7 +264,7 @@ function main(): void {
     ? `${publishedSets} published + ${draftSets} draft sets`
     : `${publishedSets} published sets`;
   console.log(
-    `OK: ${filesChecked} files, ${statusSummary}, ${quotesChecked} evidence quotes found in current raw snapshots.`,
+    `OK: ${filesChecked} files, ${statusSummary}, ${quotesChecked} evidence quotes found in current raw snapshots, ${numericClaimsChecked} numeric claims consistent with fields.`,
   );
   if (warnings.length > 0) {
     console.log(

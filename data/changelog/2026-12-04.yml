@@ -1,4 +1,22 @@
 entries:
+  - id: 2026-12-04-tx-effective-fail-closed
+    date: "2026-12-04"
+    state: TX
+    type: structure
+    summary: The keeper now fails closed when the selected date falls outside a matched rule's effective period instead of returning a decision with a warning, so an expired record is never carried forward as current. No regulation sets or limits changed.
+    status: published
+  - id: 2026-12-04-tx-curated-coverage-gaps
+    date: "2026-12-04"
+    state: TX
+    type: correction
+    summary: Closed gaps found by the curated coverage audit — added the Caddo flathead catfish rule (18 in minimum, 10 daily/possession), added red drum to Community Fishing Lakes under the published all-species note, and extended the Sabine River and Toledo Bend striped bass sets to cover hybrid striped bass. Also fixed the parser so unlabeled sibling source blocks are merged rather than treated as zones.
+    status: published
+  - id: 2026-12-04-tx-release-obligations
+    date: "2026-12-04"
+    state: TX
+    type: structure
+    summary: The keeper now derives a release obligation from the matched rule and explains it in the result — undersized, inside a protected slot, at or over an exclusive maximum, or catch-and-release-only. No regulation sets, limits, or evidence changed.
+    status: published
   - id: 2026-12-04-tx-notices-overlay
     date: "2026-12-04"
     state: TX

@@ -29,7 +29,7 @@ const HELP = `fishing-data CLI
 
 Usage:
   tsx src/cli.ts fetch --state tx [--water 0433] [--name "Lake Fork"] [--data DIR]
-  tsx src/cli.ts parse --state tx [--water 0433] [--name "Lake Fork"] [--write] [--allow-structural-change] [--data DIR]
+  tsx src/cli.ts parse --state tx [--water 0433] [--name "Lake Fork"] [--write] [--allow-warnings] [--allow-structural-change] [--data DIR]
   tsx src/cli.ts validate [--data DIR]
   tsx src/cli.ts build [--include-draft] [--out DIR] [--data DIR]
   tsx src/cli.ts diff --base DIR [--fail-on-change] [--data DIR]
@@ -261,6 +261,17 @@ async function cmdParse(values: CliValues): Promise<void> {
     return;
   }
 
+  const parseWarnings = [
+    ...statewide.warnings,
+    ...exceptions.warnings,
+    ...(waterbodyOutput?.warnings ?? []),
+  ];
+  if (parseWarnings.length > 0 && !values.allowWarnings) {
+    throw new Error(
+      `parse emitted ${parseWarnings.length} warning(s); review every warning before writing, then rerun with --allow-warnings only if each is benign`,
+    );
+  }
+
   writeYaml(path.join(stateDir(code), "statewide.yml"), {
     state: code,
     snapshot: statewideSnapshot,
@@ -352,6 +363,7 @@ interface CliValues {
   base?: string;
   failOnChange: boolean;
   allowStructuralChange: boolean;
+  allowWarnings: boolean;
   help: boolean;
 }
 
@@ -369,6 +381,7 @@ function parseCli(): { command?: string; values: CliValues } {
       base: { type: "string" },
       "fail-on-change": { type: "boolean", default: false },
       "allow-structural-change": { type: "boolean", default: false },
+      "allow-warnings": { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
   });
@@ -386,6 +399,7 @@ function parseCli(): { command?: string; values: CliValues } {
       base: values.base as string | undefined,
       failOnChange: values["fail-on-change"] as boolean,
       allowStructuralChange: values["allow-structural-change"] as boolean,
+      allowWarnings: values["allow-warnings"] as boolean,
       help: values.help as boolean,
     },
   };

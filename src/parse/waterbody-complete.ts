@@ -1,4 +1,5 @@
 import * as cheerio from "cheerio";
+import type { AnyNode } from "domhandler";
 import type {
   Bag,
   Conditions,
@@ -195,16 +196,29 @@ export function parseWaterbodyComplete(
       if (node.is("dd")) dds.push(node);
       node = node.next();
     }
-    dds.forEach((dd, index) => {
-      const paragraphs = dd
+    const paragraphsOf = (dd: cheerio.Cheerio<AnyNode>): string[] =>
+      dd
         .find("p")
         .map((__, p) => cleanText($(p).text()))
         .get()
         .filter(Boolean);
-      const prose = paragraphs.length ? paragraphs.join(" ") : cleanText(dd.text());
+    const labelOf = (dd: cheerio.Cheerio<AnyNode>): string | undefined =>
+      cleanText(dd.children("strong").first().text()) || undefined;
+    const hasLabels = dds.some((dd) => Boolean(labelOf(dd)));
+    // Unlabeled sibling <dd> zones (e.g. separate channel/flathead paragraphs)
+    // are one prose block, not distinct zones; only <strong> labels mark zones.
+    const groups =
+      dds.length > 1 && !hasLabels
+        ? [{ dds, label: undefined as string | undefined }]
+        : dds.map((dd) => ({ dds: [dd], label: labelOf(dd) }));
+    groups.forEach((group, index) => {
+      const paragraphs = group.dds.flatMap(paragraphsOf);
+      const prose = paragraphs.length
+        ? paragraphs.join(" ")
+        : group.dds.map((dd) => cleanText(dd.text())).filter(Boolean).join(" ");
       if (!prose) return;
-      const zoneLabel = cleanText(dd.children("strong").first().text()) || undefined;
-      const zoned = dds.length > 1;
+      const zoneLabel = group.label;
+      const zoned = groups.length > 1;
       const headingLabel = heading.replace(/:$/, "");
       sections.push({
         heading,
@@ -530,8 +544,8 @@ function parseBlackBass(
 
   const daily = numberMatch(
     prose,
-    /daily bag limit for all black bass species is (\d+) in any combination/i,
-  ) ?? numberMatch(prose, /daily bag for all black bass species is (\d+) in any combination/i);
+    /daily bag(?: limit)? for all black bass species is (\d+)(?: bass)? in any combination/i,
+  ) ?? numberMatch(prose, /daily bag for all black bass species is (\d+)(?: bass)? in any combination/i);
   const possession = numberMatch(prose, /possession limit = (\d+)/i);
   if (daily === undefined) {
     warnings.push(`${ctx.waterbodyId} > ${section.heading}: no black bass daily bag parsed`);
@@ -721,6 +735,7 @@ function parseCatfish(
   const flatheadIndex = prose.search(/For flathead catfish/i);
   const channelText = flatheadIndex >= 0 ? prose.slice(0, flatheadIndex) : prose;
   const flatheadText = flatheadIndex >= 0 ? prose.slice(flatheadIndex) : "";
+  const channelEligible = /(?:blue|channel)/i.test(channelText) && /catfish/i.test(channelText);
 
   const channelMin = /no minimum length/i.test(channelText)
     ? null
@@ -737,7 +752,7 @@ function parseCatfish(
     : undefined;
   const channelNote = catfishSubNote(channelText);
 
-  if (channelDaily === undefined) {
+  if (channelEligible && channelDaily === undefined) {
     warnings.push(`${ctx.waterbodyId} > ${section.heading}: no channel/blue catfish bag parsed`);
   }
 
@@ -751,28 +766,30 @@ function parseCatfish(
     sentenceWith(channelText, /\d+\s*\(in any combination/i) ??
     channelSizeQuote;
 
-  pushSet(ctx, sets, usedKeys, warnings, {
-    key: "catfish-channel",
-    species_id: "catfish-channel",
-    species_group: "catfish",
-    covers_species_ids: ["catfish-blue"],
-    variants: [
-      {
-        conditions: yearRound(),
-        size: sizeMin(channelMin),
-        bag: baseBag(channelDaily ?? null, {
-          combination_key: "channel_catfish",
-          ...(channelPossession !== undefined ? { possession: channelPossession } : {}),
-          ...(channelNote ? { note: channelNote } : {}),
-        }),
-        evidence: dedupeEvidence([
-          ...evidenceOf("variants[0].size", channelSizeQuote, locator),
-          ...evidenceOf("variants[0].bag.daily", channelBagQuote, locator),
-          ...(channelNote ? evidenceOf("variants[0].bag.note", channelNote, locator) : []),
-        ]),
-      },
-    ],
-  });
+  if (channelEligible) {
+    pushSet(ctx, sets, usedKeys, warnings, {
+      key: "catfish-channel",
+      species_id: "catfish-channel",
+      species_group: "catfish",
+      covers_species_ids: ["catfish-blue"],
+      variants: [
+        {
+          conditions: yearRound(),
+          size: sizeMin(channelMin),
+          bag: baseBag(channelDaily ?? null, {
+            combination_key: "channel_catfish",
+            ...(channelPossession !== undefined ? { possession: channelPossession } : {}),
+            ...(channelNote ? { note: channelNote } : {}),
+          }),
+          evidence: dedupeEvidence([
+            ...evidenceOf("variants[0].size", channelSizeQuote, locator),
+            ...evidenceOf("variants[0].bag.daily", channelBagQuote, locator),
+            ...(channelNote ? evidenceOf("variants[0].bag.note", channelNote, locator) : []),
+          ]),
+        },
+      ],
+    });
+  }
 
   if (flatheadText) {
     const flatheadMin = /no minimum length/i.test(flatheadText)
@@ -946,9 +963,6 @@ function parseGar(
         },
       ],
     });
-    warnings.push(
-      `${ctx.waterbodyId} > ${section.heading}: May closure modeled as a zoned rule; verify the geographic scope and the rule outside May`,
-    );
     return;
   }
 

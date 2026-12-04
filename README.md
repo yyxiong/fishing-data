@@ -2,7 +2,7 @@
 
 Normalized, source-linked US fishing regulations data, built to be consumed by static sites and client-side tools (regulation finder, keeper checker, printable cards).
 
-**Status: Texas only. 1,338 records are published for the 2026-09-01 to 2027-08-31 season: 16 statewide sets plus 1,322 local sets across 101 waterbodies (ten originally curated waters plus 91 standalone waterbodies promoted after a full evidence and keeper review on 2026-12-04). The Southeast Texas group page and the two State Parks pages remain index-only, and any species not covered by a published statewide or local set keeps failing closed.** Nothing here is legal advice or an official publication. Always defer to the state agency.
+**Status: Texas only. 1,340 records are published for the 2026-09-01 to 2027-08-31 season: 16 statewide sets plus 1,324 local sets across 101 waterbodies (ten originally curated waters plus 91 standalone waterbodies promoted after a full evidence and keeper review on 2026-12-04). The Southeast Texas group page and the two State Parks pages remain index-only, and any species not covered by a published statewide or local set keeps failing closed.** Nothing here is legal advice or an official publication. Always defer to the state agency.
 
 ## Why this repo exists
 
@@ -66,7 +66,9 @@ npm run source:sections -- --water 0128
 npm run verify:data
 ```
 
-`verify:data` runs schema validation plus the snapshot/evidence checker; the evidence gate includes both published and draft sets, so a new draft cannot enter the repository without source quotes. See [`docs/fetch-verify-methodology.md`](docs/fetch-verify-methodology.md) and the project skill at [`.qoder/skills/fetch-verify-regulations/`](.qoder/skills/fetch-verify-regulations/SKILL.md).
+`verify:data` runs schema validation plus the snapshot/evidence checker; the evidence gate includes both published and draft sets, so a new draft cannot enter the repository without source quotes, and quoted minimum/maximum/slot/bag/possession numbers must match a field in the same file. See [`docs/fetch-verify-methodology.md`](docs/fetch-verify-methodology.md) and the project skill at [`.qoder/skills/fetch-verify-regulations/`](.qoder/skills/fetch-verify-regulations/SKILL.md).
+
+`parse --write` refuses to persist when the parser emits warnings; review each warning, then pass `--allow-warnings` only when it is benign.
 
 Audit the remaining index-only waterbodies before curating them:
 
@@ -75,6 +77,14 @@ npm run audit:coverage -- --state tx --fetch --report docs/verification/2026-12-
 ```
 
 The audit is read-only. It fetches official waterbody pages into gitignored `raw/`, groups sections by rule fingerprint, compares numeric/flag signatures with the statewide page, and writes a Markdown report plus JSON detail under `raw/`. It does not publish data. See [`docs/verification/2026-12-04-tx-coverage-audit.md`](docs/verification/2026-12-04-tx-coverage-audit.md).
+
+Re-parse every curated waterbody and compare its authored species with the source sections:
+
+```bash
+npm run audit:curated
+```
+
+The curated mode exits non-zero on parser warnings, unrecognized headings, or source species missing from YAML.
 
 Generate complete draft proposals for every index-only waterbody in one pass:
 

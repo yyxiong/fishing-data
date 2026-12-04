@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   auditHtml,
+  compareSpecies,
   numericTokens,
   pageType,
   sectionCategory,
   sectionFingerprint,
+  speciesIds,
 } from "../src/audit/coverage";
 import type { WaterbodyMeta } from "../src/schema";
 
@@ -83,6 +85,22 @@ describe("coverage audit", () => {
     expect(blackBass.extra_numbers).toEqual([21]);
     expect(blackBass.local_flags).toContain("slot");
     expect(blackBass.local_flags).toContain("sublimit");
+  });
+
+  it("collects and compares authored versus parsed species coverage", () => {
+    const authored = speciesIds([
+      { species_id: "largemouth-bass" },
+      { species_id: "catfish-channel", covers_species_ids: ["catfish-blue"] },
+    ]);
+    expect(authored).toEqual(["catfish-blue", "catfish-channel", "largemouth-bass"]);
+
+    expect(
+      compareSpecies(["largemouth-bass"], ["crappie", "largemouth-bass"]),
+    ).toEqual({ missing: ["crappie"], extra: [] });
+    expect(compareSpecies(["crappie", "largemouth-bass"], ["largemouth-bass"])).toEqual({
+      missing: [],
+      extra: ["crappie"],
+    });
   });
 
   it("produces stable fingerprints", () => {

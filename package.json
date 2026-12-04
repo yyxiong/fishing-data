@@ -21,7 +21,8 @@
     "source:sections": "tsx .qoder/skills/fetch-verify-regulations/scripts/show-source-sections.ts",
     "verify:evidence": "tsx .qoder/skills/fetch-verify-regulations/scripts/verify-evidence.ts --include-draft",
     "verify:data": "npm run validate && npm run verify:evidence",
-    "audit:coverage": "tsx src/audit/cli.ts"
+    "audit:coverage": "tsx src/audit/cli.ts",
+    "audit:curated": "tsx src/audit/cli.ts --curated"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

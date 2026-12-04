@@ -11,13 +11,14 @@ import {
 const HELP = `coverage audit
 
 Usage:
-  tsx src/audit/cli.ts --state tx [--fetch] [--refresh] [--limit N] [--json FILE] [--report FILE]
+  tsx src/audit/cli.ts --state tx [--curated] [--fetch] [--refresh] [--limit N] [--json FILE] [--report FILE]
 
 Options:
   --state     Two-letter state code (default: tx)
+  --curated   Audit curated waterbodies instead of index-only ones; reports parser warnings and source-vs-YAML species gaps
   --fetch     Fetch missing raw waterbody snapshots
   --refresh   Re-fetch every audited snapshot
-  --limit     Audit only the first N index-only waterbodies
+  --limit     Audit only the first N selected waterbodies
   --json      JSON detail output (default: raw/audit/<state>-coverage.json)
   --report    Optional Markdown report path
 `;
@@ -26,6 +27,7 @@ async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       state: { type: "string", default: "tx" },
+      curated: { type: "boolean", default: false },
       fetch: { type: "boolean", default: false },
       refresh: { type: "boolean", default: false },
       limit: { type: "string" },
@@ -48,6 +50,7 @@ async function main(): Promise<void> {
 
   const audit = await auditCoverage({
     state,
+    curated: values.curated,
     fetchMissing: values.fetch || values.refresh,
     refresh: values.refresh,
     limit,
@@ -66,6 +69,16 @@ async function main(): Promise<void> {
 
   if (audit.summary.errors > 0) {
     console.error(`warning: ${audit.summary.errors} page(s) could not be audited`);
+    process.exitCode = 1;
+  }
+  if (
+    values.curated &&
+    (audit.summary.curated_with_warnings > 0 ||
+      audit.summary.curated_with_missing_species > 0)
+  ) {
+    console.error(
+      `warning: ${audit.summary.curated_with_warnings} waterbody(ies) with parser warnings, ${audit.summary.curated_with_missing_species} with source species missing from YAML`,
+    );
     process.exitCode = 1;
   }
 }

@@ -128,6 +128,30 @@ sets:
       locator: Caddo > Catfish > dd
   status: published
   verified: *id002
+- id: tx-caddo-catfish-flathead
+  species_id: catfish-flathead
+  species_group: catfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-caddo
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-caddo-catfish-flathead:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 10
+      possession: 10
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.
+      locator: Caddo > Catfish > dd
+  status: published
+  verified: *id002
 - id: tx-caddo-crappie
   species_id: crappie
   species_group: crappie

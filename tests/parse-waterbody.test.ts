@@ -224,6 +224,34 @@ describe("parseWaterbody", () => {
     expect(result.sets[2].variants[0].bag?.daily).toBe(1);
   });
 
+  it("merges unlabeled sibling dd blocks into one section instead of inventing zones", () => {
+    const result = parseWaterbody(
+      page(`
+        <dt>Catfish</dt>
+        <dd><p>For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination.</p></dd>
+        <dd><p>For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.</p></dd>
+      `),
+      ctx,
+    );
+
+    expect(result.sets.map((set) => set.id)).toEqual([
+      "tx-test-lake-catfish-channel",
+      "tx-test-lake-catfish-flathead",
+    ]);
+    expect(result.sets[0].zone).toBeUndefined();
+    expect(result.sets[1].zone).toBeUndefined();
+    expect(result.sets[0].variants[0].bag).toMatchObject({
+      daily: 50,
+      possession: 50,
+      combination_key: "channel_catfish",
+    });
+    expect(result.sets[1].variants[0]).toMatchObject({
+      size: { min: 18, unit: "in" },
+      bag: { daily: 10, possession: 10 },
+    });
+    expect(result.warnings).toEqual([]);
+  });
+
   it("models a labeled May alligator gar closure beside the year-round rule", () => {
     const result = parseWaterbody(
       page(`

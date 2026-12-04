@@ -27,9 +27,9 @@ A set may be `published` only when all of the following are true:
 | --- | --- |
 | State | TX |
 | Season | 2026-09-01 to 2027-08-31 |
-| Published sets | 1,338 (16 statewide + 1,322 local across 101 waterbodies) |
+| Published sets | 1,340 (16 statewide + 1,324 local across 101 waterbodies) |
 | Verified | 2026-12-03 statewide/curated baseline; 2026-12-04 batch waterbody promotion, both `source-crosscheck` |
-| Records | `docs/verification/2026-12-03-tx*.md` and `docs/verification/2026-12-04-tx-batch-waterbodies*.md` |
+| Records | `docs/verification/2026-12-03-tx*.md`, `docs/verification/2026-12-04-tx-batch-waterbodies*.md`, and `docs/verification/2026-12-04-tx-curated-coverage-gaps.md` |
 | Waterbodies with local rules | 101 |
 | Index-only waterbodies | 3 (Southeast Texas group, State Parks, Sections of Rivers within State Parks) |
 

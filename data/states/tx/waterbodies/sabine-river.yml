@@ -304,6 +304,8 @@ sets:
 - id: tx-sabine-river-striped-bass
   species_id: striped-bass
   species_group: temperate_bass
+  covers_species_ids:
+  - hybrid-striped-bass
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river

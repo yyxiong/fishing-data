@@ -4,9 +4,10 @@ import { fetchText } from "../fetch/client";
 import { exists, readText, readYamlRaw, writeJson, writeText } from "../io";
 import { loadDataset, type Dataset } from "../load";
 import { rawStateDir } from "../paths";
-import type { Snapshot, WaterbodyMeta } from "../schema";
+import type { RegulationSet, Snapshot, WaterbodyMeta } from "../schema";
 import { sha256 } from "../util";
 import { cleanText } from "../parse/text";
+import { parseWaterbody } from "../parse/waterbody";
 
 export interface CoverageAuditOptions {
   state: string;
@@ -14,6 +15,7 @@ export interface CoverageAuditOptions {
   refresh?: boolean;
   limit?: number;
   dataDir?: string;
+  curated?: boolean;
 }
 
 interface RawMeta extends Snapshot {
@@ -61,6 +63,11 @@ export interface WaterbodyAudit {
   no_baseline_sections: string[];
   unique_fingerprints: number;
   section_templates: SectionTemplate[];
+  parse_warnings?: string[];
+  authored_species?: string[];
+  parsed_species?: string[];
+  missing_species?: string[];
+  extra_species?: string[];
   error?: string;
 }
 
@@ -76,7 +83,9 @@ export interface CoverageAudit {
   state: string;
   generated_at: string;
   summary: {
+    mode: "index-only" | "curated";
     index_only: number;
+    selected: number;
     audited: number;
     waterbodies: number;
     group_pages: number;
@@ -89,6 +98,8 @@ export interface CoverageAudit {
     no_baseline_sections: number;
     unrecognized_sections: number;
     unique_templates: number;
+    curated_with_warnings: number;
+    curated_with_missing_species: number;
   };
   waterbodies: WaterbodyAudit[];
   templates: TemplateCluster[];
@@ -113,6 +124,7 @@ const KNOWN_CATEGORIES = new Set([
   "shad",
   "gear",
   "catch_release",
+  "community",
 ]);
 
 const BASELINE_CATEGORIES = new Set([
@@ -198,6 +210,7 @@ export function sectionCategory(heading: string): string {
   if (/shad\b/.test(text)) return "shad";
   if (/gear restriction/.test(text)) return "gear";
   if (/catch and release/.test(text)) return "catch_release";
+  if (/^community fishing lake/.test(text)) return "community";
   return "other";
 }
 
@@ -449,15 +462,49 @@ function indexOnlyWaterbodies(ds: Dataset, state: string): WaterbodyMeta[] {
   return index.filter((meta) => !ds.waterbodyFiles.has(meta.id));
 }
 
+function curatedWaterbodies(ds: Dataset, state: string): WaterbodyMeta[] {
+  return [...ds.waterbodyFiles.values()]
+    .map((file) => file.waterbody)
+    .filter((waterbody) => waterbody.state === state)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function speciesIds(
+  sets: Array<Pick<RegulationSet, "species_id" | "covers_species_ids">>,
+): string[] {
+  return [
+    ...new Set(
+      sets
+        .flatMap((set) => [set.species_id, ...(set.covers_species_ids ?? [])])
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ].sort();
+}
+
+export function compareSpecies(
+  authored: string[],
+  parsed: string[],
+): { missing: string[]; extra: string[] } {
+  const authoredSet = new Set(authored);
+  const parsedSet = new Set(parsed);
+  return {
+    missing: parsed.filter((id) => !authoredSet.has(id)),
+    extra: authored.filter((id) => !parsedSet.has(id)),
+  };
+}
+
 export async function auditCoverage(options: CoverageAuditOptions): Promise<CoverageAudit> {
   const state = options.state.toUpperCase();
   const ds = loadDataset(options.dataDir);
   const baselineHtml = readText(path.join(rawStateDir(state), "statewide.html"));
   const baseline = extractStatewideBaseline(baselineHtml);
-  const metaList = indexOnlyWaterbodies(ds, state).slice(0, options.limit);
+  const mode = options.curated ? "curated" : "index-only";
+  const metaList = (
+    options.curated ? curatedWaterbodies(ds, state) : indexOnlyWaterbodies(ds, state)
+  ).slice(0, options.limit);
   const waterbodies: WaterbodyAudit[] = [];
 
-  console.log(`auditing ${metaList.length} index-only ${state} waterbodies`);
+  console.log(`auditing ${metaList.length} ${mode} ${state} waterbodies`);
   for (const [index, meta] of metaList.entries()) {
     let raw = options.refresh
       ? ({ error: "refresh requested" } as const)
@@ -510,21 +557,49 @@ export async function auditCoverage(options: CoverageAuditOptions): Promise<Cove
 
     const audit = auditHtml(meta, raw.body, baseline);
     audit.snapshot = raw.snapshot;
+    if (options.curated) {
+      const file = ds.waterbodyFiles.get(meta.id);
+      const stateInfo = ds.states.get(state);
+      if (file && stateInfo) {
+        const parsed = parseWaterbody(raw.body, {
+          state,
+          sourceId: file.sets[0]?.source_id ?? "tx-tpwd-waterbody",
+          effective: stateInfo.effective,
+          url: meta.url,
+          waterbodyId: meta.id,
+          officialWaterId: meta.official_water_id,
+          verifiedAt: raw.snapshot.fetched_at.slice(0, 10),
+          waterbodyName: meta.name,
+        });
+        const authored = speciesIds(file.sets);
+        const parsedIds = speciesIds(parsed.sets);
+        const coverage = compareSpecies(authored, parsedIds);
+        audit.parse_warnings = parsed.warnings;
+        audit.authored_species = authored;
+        audit.parsed_species = parsedIds;
+        audit.missing_species = coverage.missing;
+        audit.extra_species = coverage.extra;
+      }
+    }
     waterbodies.push(audit);
     if ((index + 1) % 10 === 0) console.log(`  ${index + 1}/${metaList.length}`);
   }
 
   const templates = buildTemplates(waterbodies);
   const audited = waterbodies.filter((waterbody) => !waterbody.error);
-  const suggestedBatch = PRIORITY_WATERBODY_IDS.filter((id) =>
-    waterbodies.some((waterbody) => waterbody.id === id && !waterbody.error),
-  );
+  const suggestedBatch = options.curated
+    ? []
+    : PRIORITY_WATERBODY_IDS.filter((id) =>
+        waterbodies.some((waterbody) => waterbody.id === id && !waterbody.error),
+      );
 
   return {
     state,
     generated_at: new Date().toISOString(),
     summary: {
+      mode,
       index_only: indexOnlyWaterbodies(ds, state).length,
+      selected: metaList.length,
       audited: audited.length,
       waterbodies: audited.filter((waterbody) => waterbody.page_type === "waterbody").length,
       group_pages: audited.filter((waterbody) => waterbody.page_type === "group").length,
@@ -553,6 +628,12 @@ export async function auditCoverage(options: CoverageAuditOptions): Promise<Cove
           waterbody.section_templates.map((section) => section.fingerprint),
         ),
       ).size,
+      curated_with_warnings: audited.filter(
+        (waterbody) => (waterbody.parse_warnings?.length ?? 0) > 0,
+      ).length,
+      curated_with_missing_species: audited.filter(
+        (waterbody) => (waterbody.missing_species?.length ?? 0) > 0,
+      ).length,
     },
     waterbodies,
     templates,
@@ -572,16 +653,19 @@ function formatLocalSection(section: SectionAudit): string {
 }
 
 export function formatCoverageReport(audit: CoverageAudit): string {
+  const curated = audit.summary.mode === "curated";
   const lines: string[] = [
-    `# ${audit.state} coverage audit — ${audit.generated_at.slice(0, 10)}`,
+    `# ${audit.state} ${curated ? "curated waterbody" : "coverage"} audit — ${audit.generated_at.slice(0, 10)}`,
     "",
-    "Read-only audit of indexed waterbodies that do not have a curated YAML file. It extracts official section headings and numeric/flag fingerprints; it does not publish data or quote full agency prose.",
+    curated
+      ? "Read-only audit of curated waterbodies. It re-parses each raw snapshot, reports parser warnings, and compares the source species sections with the YAML coverage; it does not publish data or quote full agency prose."
+      : "Read-only audit of indexed waterbodies that do not have a curated YAML file. It extracts official section headings and numeric/flag fingerprints; it does not publish data or quote full agency prose.",
     "",
     "## Summary",
     "",
     "| Metric | Value |",
     "| --- | ---: |",
-    `| Index-only waterbodies | ${audit.summary.index_only} |`,
+    `| ${curated ? "Curated waterbodies" : "Index-only waterbodies"} | ${curated ? audit.summary.selected : audit.summary.index_only} |`,
     `| Pages audited | ${audit.summary.audited} |`,
     `| Standalone waterbodies | ${audit.summary.waterbodies} |`,
     `| Group/special pages | ${audit.summary.group_pages} |`,
@@ -589,26 +673,59 @@ export function formatCoverageReport(audit: CoverageAudit): string {
     `| Sections | ${audit.summary.sections} |`,
     `| Rule sections | ${audit.summary.rule_sections} |`,
     `| Note sections | ${audit.summary.note_sections} |`,
+    ...(curated
+      ? [
+          `| Waterbodies with parser warnings | ${audit.summary.curated_with_warnings} |`,
+          `| Waterbodies missing source species | ${audit.summary.curated_with_missing_species} |`,
+        ]
+      : []),
     `| Baseline-like sections | ${audit.summary.baseline_like_sections} |`,
     `| Local candidate sections | ${audit.summary.local_candidate_sections} |`,
     `| No-baseline sections | ${audit.summary.no_baseline_sections} |`,
     `| Unrecognized sections | ${audit.summary.unrecognized_sections} |`,
     `| Unique section templates | ${audit.summary.unique_templates} |`,
     "",
-    "## Suggested first batch",
-    "",
-    "High-traffic standalone waters to review first. Confirm against current traffic/search data before committing to the order.",
-    "",
-    "| Waterbody | ID | Sections | Local candidates |",
-    "| --- | --- | ---: | ---: |",
   ];
 
-  for (const id of audit.suggested_batch) {
-    const waterbody = audit.waterbodies.find((item) => item.id === id);
-    if (!waterbody) continue;
+  if (curated) {
     lines.push(
-      `| ${md(waterbody.name)} | \`${waterbody.id}\` | ${waterbody.sections} | ${waterbody.local_sections.length} |`,
+      "## Curated gaps",
+      "",
+      "Waterbodies where the parser emitted warnings or the YAML does not model a species the source page now lists. An empty table is the publish gate.",
+      "",
+      "| Waterbody | ID | Parser warnings | Missing species | Extra species |",
+      "| --- | --- | ---: | --- | --- |",
     );
+    const gaps = audit.waterbodies
+      .filter(
+        (waterbody) =>
+          (waterbody.parse_warnings?.length ?? 0) > 0 ||
+          (waterbody.missing_species?.length ?? 0) > 0,
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
+    for (const waterbody of gaps) {
+      lines.push(
+        `| ${md(waterbody.name)} | \`${waterbody.id}\` | ${waterbody.parse_warnings?.length ?? 0} | ${md((waterbody.missing_species ?? []).join("; "))} | ${md((waterbody.extra_species ?? []).join("; "))} |`,
+      );
+    }
+    if (gaps.length === 0) lines.push("| — | — | 0 | — | — |");
+    lines.push("");
+  } else {
+    lines.push(
+      "## Suggested first batch",
+      "",
+      "High-traffic standalone waters to review first. Confirm against current traffic/search data before committing to the order.",
+      "",
+      "| Waterbody | ID | Sections | Local candidates |",
+      "| --- | --- | ---: | ---: |",
+    );
+    for (const id of audit.suggested_batch) {
+      const waterbody = audit.waterbodies.find((item) => item.id === id);
+      if (!waterbody) continue;
+      lines.push(
+        `| ${md(waterbody.name)} | \`${waterbody.id}\` | ${waterbody.sections} | ${waterbody.local_sections.length} |`,
+      );
+    }
   }
 
   lines.push(
@@ -678,7 +795,9 @@ export function formatCoverageReport(audit: CoverageAudit): string {
     "",
     "## Risks and next actions",
     "",
-    "- A partially curated waterbody currently falls back to statewide rules for species it does not cover. Complete every official section for a waterbody, or add an explicit partial-coverage state before publishing.",
+    curated
+      ? "- Treat any parser warning or missing source species as a publish blocker for that waterbody. Re-fetch, fix the parser or YAML, and rerun this audit."
+      : "- A partially curated waterbody currently falls back to statewide rules for species it does not cover. Run the curated audit before publishing or refreshing a waterbody file.",
     "- Group/special pages need separate modeling and should not be treated as ordinary lakes.",
     "- Review one template cluster at a time, then apply it to every waterbody with the same fingerprint; keep each page's own evidence quote and snapshot.",
     "- Re-run this audit after a refresh; changed fingerprints or newly unrecognized headings mean the source structure needs review.",
@@ -686,7 +805,9 @@ export function formatCoverageReport(audit: CoverageAudit): string {
     "## Command",
     "",
     "```sh",
-    "npm run audit:coverage -- --state tx --fetch --report docs/verification/2026-12-04-tx-coverage-audit.md",
+    curated
+      ? "npm run audit:coverage -- --state tx --curated --fetch --report docs/verification/2026-12-04-tx-curated-audit.md"
+      : "npm run audit:coverage -- --state tx --fetch --report docs/verification/2026-12-04-tx-coverage-audit.md",
     "```",
     "",
   );
@@ -695,12 +816,22 @@ export function formatCoverageReport(audit: CoverageAudit): string {
 }
 
 export function formatCoverageSummary(audit: CoverageAudit): string {
+  const curated = audit.summary.mode === "curated";
   const lines = [
     `state: ${audit.state}`,
-    `index-only waterbodies: ${audit.summary.index_only}`,
+    `mode: ${audit.summary.mode}`,
+    curated
+      ? `curated waterbodies: ${audit.summary.selected}`
+      : `index-only waterbodies: ${audit.summary.index_only}`,
     `audited: ${audit.summary.audited} (${audit.summary.waterbodies} waterbodies, ${audit.summary.group_pages} group pages)`,
     `errors: ${audit.summary.errors}`,
     `sections: ${audit.summary.sections} (${audit.summary.rule_sections} rule, ${audit.summary.note_sections} note)`,
+    ...(curated
+      ? [
+          `waterbodies with parser warnings: ${audit.summary.curated_with_warnings}`,
+          `waterbodies missing source species: ${audit.summary.curated_with_missing_species}`,
+        ]
+      : []),
     `local candidate sections: ${audit.summary.local_candidate_sections}`,
     `baseline-like sections: ${audit.summary.baseline_like_sections}`,
     `no-baseline sections: ${audit.summary.no_baseline_sections}`,

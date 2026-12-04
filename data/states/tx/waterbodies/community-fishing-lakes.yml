@@ -312,6 +312,38 @@ sets:
       locator: Community Fishing Lakes > Gear restrictions > dd
   status: published
   verified: *id002
+- id: tx-community-fishing-lakes-red-drum
+  species_id: red-drum
+  species_group: other
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-red-drum:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
 - id: tx-community-fishing-lakes-walleye
   species_id: walleye
   species_group: walleye

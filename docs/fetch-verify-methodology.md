@@ -131,6 +131,7 @@ npm run verify:data
 `verify:evidence` checks every published and draft set against the raw snapshot selected by `source_id` (`verify:data` passes `--include-draft`):
 
 - confirms that each evidence quote appears in the current raw page after whitespace/typography normalization;
+- extracts numeric claims from each quote (minimum/maximum length, slot bounds, daily bag, possession limit) and fails when neither the cited variant nor any other variant in the same YAML file carries that value;
 - confirms each data file's recorded `snapshot.sha256` matches its raw snapshot;
 - warns when a re-fetch changed the hash (use `-- --strict-snapshot` when the YAML must be byte-for-byte tied to the raw file).
 
