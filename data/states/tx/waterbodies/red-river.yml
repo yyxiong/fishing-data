@@ -1,0 +1,510 @@
+waterbody:
+  id: tx-red-river
+  state: TX
+  name: Red River
+  official_water_id: "1489"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1489
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1489
+  fetched_at: 2026-12-04T01:24:27.997Z
+  sha256: a4c5e0c4bb5fc0f8d9cf91c1feae5b5ce7031c814c81b8e483916a51b321f506
+page_notes:
+  - heading: "Note:"
+    category: informational
+    text: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+sets:
+  - id: tx-red-river-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Red River > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Red River > Black bass > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Red River > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Red River > Black bass > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-spotted-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Red River > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Red River > Black bass > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-common-carp:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Red River > Carp > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-catfish-channel:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 15
+          combination_key: channel_catfish
+          note: Only 1 blue catfish 30 inches or greater in length may be retained each day.
+        evidence:
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, no minimum length; combined daily bag limit = 15 fish.
+            locator: Red River > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For blue and channel catfish, no minimum length; combined daily bag limit = 15 fish.
+            locator: Red River > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: Only 1 blue catfish 30 inches or greater in length may be retained each day.
+            locator: Red River > Catfish > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, no minimum length limit; daily bag = 5.
+            locator: Red River > Catfish > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-crappie:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Red River > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Red River > Crappie > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-gar-alligator-zone-1
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-gar-alligator-zone-1:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: "Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Red River > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Red River > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Red River > Gar > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-gar-alligator-zone-2
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-gar-alligator-zone-2:may
+        conditions:
+          date_window: 05-01..05-last
+          note: Below Lake Texoma
+        bag:
+          daily: 0
+          note: Alligator gar harvest and possession prohibited during May.
+        notes: "During May, no person shall take alligator gar from, or possess alligator gar while on, the Red River (including Lake Texoma) and all tributaries that drain directly or indirectly to the Red River on the Texas/Oklahoma border in Cooke, Grayson, Fannin, Lamar, Red River, and Bowie counties. Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: During May, no person shall take alligator gar from, or possess alligator gar while on, the Red River (including Lake Texoma) and all tributaries that drain directly or indirectly to the Red River on the Texas/Oklahoma border in Cooke, Grayson, Fannin, Lamar, Red River, and Bowie counties.
+            locator: Red River > Gar > Below Lake Texoma > dd
+          - field_path: variants[0].notes
+            quote: During May, no person shall take alligator gar from, or possess alligator gar while on, the Red River (including Lake Texoma) and all tributaries that drain directly or indirectly to the Red River on the Texas/Oklahoma border in Cooke, Grayson, Fannin, Lamar, Red River, and Bowie counties.
+            locator: Red River > Gar > Below Lake Texoma > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-sunfish:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Red River > Sunfish > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-trout:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Red River > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Red River > Trout > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-white-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Red River > White bass > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-striped-bass-zone-1
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-striped-bass-zone-1:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Red River > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Red River > Striped bass and their Hybrids > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+        notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-red-river-striped-bass-zone-2
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-red-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-red-river-striped-bass-zone-2:default
+        conditions:
+          date_window: year_round
+          note: Below Lake Texoma including Shawnee Creek
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        notes: "Culling of striped bass is prohibited. Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped bass and hybrid striped bass, no MLL and daily bag = 5.
+            locator: Red River > Striped bass and their Hybrids > Below Lake Texoma including Shawnee Creek > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped bass and hybrid striped bass, no MLL and daily bag = 5.
+            locator: Red River > Striped bass and their Hybrids > Below Lake Texoma including Shawnee Creek > dd
+          - field_path: variants[0].notes
+            quote: Culling of striped bass is prohibited.
+            locator: Red River > Striped bass and their Hybrids > Below Lake Texoma including Shawnee Creek > dd
+          - field_path: variants[0].notes
+            quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
+            locator: Red River > Note > Below Lake Texoma > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

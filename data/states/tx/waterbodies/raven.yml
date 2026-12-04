@@ -1,0 +1,489 @@
+waterbody:
+  id: tx-raven
+  state: TX
+  name: Raven
+  official_water_id: "0599"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0599
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0599
+  fetched_at: 2026-12-04T01:24:25.035Z
+  sha256: 40cc1997905c42bbcb8400e9cfc4016d3a2a2bdc05ed083c6a056494e1fda3b9
+page_notes:
+  - heading: "Note:"
+    category: informational
+    text: This water body is contained within a State Park boundary. No fishing license required.
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-raven-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          max: 16
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        notes: Bass 24 inches or greater in length may be temporarily retained in a live well or other aerated holding device and immediately weighed using personal scales. Bass weighing 13 pounds or more may be donated to the ShareLunker Program; otherwise, the fish must be immediately released in the lake where caught. This water body is contained within a State Park boundary. No fishing license required.
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth bass, only those 16 inches in length or less may be retained.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Bass 24 inches or greater in length may be temporarily retained in a live well or other aerated holding device and immediately weighed using personal scales.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Bass weighing 13 pounds or more may be donated to the ShareLunker Program; otherwise, the fish must be immediately released in the lake where caught.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For smallmouth bass (if present), minimum length is 14 inches.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass (if present).
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Raven > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Raven > Carp > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 15
+          combination_key: channel_catfish
+        evidence:
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, minimum length = 14 inches and combined daily bag limit = 15 fish.
+            locator: Raven > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For blue and channel catfish, minimum length = 14 inches and combined daily bag limit = 15 fish.
+            locator: Raven > Catfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag = 5.
+            locator: Raven > Catfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Raven > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Raven > Crappie > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. This water body is contained within a State Park boundary. No fishing license required.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Raven > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Raven > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Raven > Gar > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Raven > Sunfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Raven > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Raven > Trout > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Raven > White bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-raven-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-raven
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-raven-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Raven > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Raven > Striped bass and their Hybrids > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Raven > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Raven > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

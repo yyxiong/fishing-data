@@ -1,0 +1,958 @@
+waterbody:
+  id: tx-buck-lake
+  state: TX
+  name: Buck Lake
+  official_water_id: "0085"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0085
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0085
+  fetched_at: 2026-12-04T01:22:55.920Z
+  sha256: 94984c7949ad9796a265752e11d7a8ebff44ca2fc06447451de21151e03aa204
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+  - heading: "Note:"
+    category: informational
+    text: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-buck-lake-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        bag:
+          daily: 0
+          note: Catch and release only.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: Catch and release only for largemouth bass.
+            locator: Buck Lake > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-guadalupe-bass
+    species_id: guadalupe-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-guadalupe-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-alabama-bass
+    species_id: alabama-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-alabama-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-hybrid-striped-bass
+    species_id: hybrid-striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-hybrid-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-yellow-bass
+    species_id: yellow-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-yellow-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-catfish-blue
+    species_id: catfish-blue
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-catfish-blue:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-buck-lake-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-buck-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-buck-lake-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Buck Lake > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Buck Lake > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Buck Lake > Note > South Llano River State Park > dd
+        notes: "South Llano River State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

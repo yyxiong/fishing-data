@@ -19,7 +19,7 @@ The automatic parser captured the sections as prose only, so every numeric value
 | Largemouth bass | 14 in minimum; 8 black bass combination; possession 10 | Matches |
 | Smallmouth bass | 14 in minimum; 8 black bass combination; possession 10 | Matches |
 | Spotted bass | No minimum; 8 black bass combination; possession 10 | Source groups Alabama, Guadalupe, and spotted ("if present") |
-| Common carp | No minimum; no daily limit | Represented as `species_group: other` |
+| Common carp | No minimum; no daily limit | Represented as `species_id: common-carp` |
 | Channel catfish | No minimum; daily and possession 50 combination; at most 5 ≥30 in | Also covers blue catfish |
 | Crappie | No minimum; daily 25 combination | Matches |
 | Alligator gar | 1 daily at any size; mandatory 24-hour reporting; possible spawning closures | Matches |
@@ -32,8 +32,8 @@ The automatic parser captured the sections as prose only, so every numeric value
 
 - All eleven records match the official page. No numeric corrections were required.
 - The page also carries a fish-consumption advisory note. It is not a bag or length rule and is not modeled; anglers should be pointed to TPWD for advisories.
-- Combined sections remain single sets with `combination_key`. Blue catfish share the channel catfish set, and Alabama/Guadalupe bass share the spotted bass rule, but none has a separate keeper entry yet. This is the same known coverage gap as the statewide set.
-- Hybrid striped bass appear in the section heading but the sentence gives limits for striped bass only; no separate hybrid rule was invented.
+- Combined sections remain single sets with `combination_key`. Blue catfish now resolve to the channel catfish set and Alabama/Guadalupe bass to the spotted bass rule through `covers_species_ids`; both also have species pages.
+- Hybrid striped bass appear in the section heading but the sentence gives limits for striped bass only. No local hybrid coverage is claimed; hybrid questions fall back to the statewide striped/hybrid rule rather than an inferred local rule.
 - The "no bag limits on other species of gar" sentence is not modeled because only alligator gar has a catalog entry.
 - Waterbodies with local rules increase from 1 to 2; index-only waterbodies fall from 103 to 102.
 - Publication does not authorize public indexing. The site keeps `PUBLIC_INDEXABLE=false` until the policy/brand gates pass.
@@ -47,6 +47,12 @@ npm run build         # 39 published, 0 drafts
 ```
 
 Site-side sync and checks are recorded in the Creelwise commit that consumes this data.
+
+## P0 correction — 2026-12-03
+
+- Added the missing flathead catfish set: 18-inch minimum; daily and possession limit 10. Source sentence: “For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.”
+- Toledo Bend now has 12 published sets. Repository total after this correction is 82 published sets.
+- `npm run validate` reports 82 sets, 0 errors, 0 warnings.
 
 ## Sign-off
 

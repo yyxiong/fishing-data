@@ -1,0 +1,311 @@
+waterbody:
+  id: tx-livingston
+  state: TX
+  name: Livingston
+  official_water_id: '0451'
+  type: lake
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0451
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0451
+  fetched_at: '2026-12-03T15:03:03.049Z'
+  sha256: b16a918ef18514f2098a7ffc7ae086b3676cb27ab19182ca8b3d706d6296a19d
+sets:
+- id: tx-livingston-largemouth-bass
+  species_id: largemouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: &id001
+    from: '2026-09-01'
+    to: '2027-08-31'
+  variants:
+  - id: tx-livingston-largemouth-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Livingston > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Livingston > Black bass > dd
+  status: published
+  verified: &id002
+    at: '2026-12-03'
+    by: source-crosscheck
+- id: tx-livingston-smallmouth-bass
+  species_id: smallmouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-smallmouth-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Livingston > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Livingston > Black bass > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-spotted-bass
+  species_id: spotted-bass
+  species_group: black_bass
+  covers_species_ids:
+  - guadalupe-bass
+  - alabama-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-spotted-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+      locator: Livingston > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Livingston > Black bass > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-carp
+  species_id: common-carp
+  species_group: other
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-carp:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: null
+      note: No limit
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: There is no minimum length limit or daily bag limit for common carp.
+      locator: Livingston > Carp > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-catfish-channel
+  species_id: catfish-channel
+  species_group: catfish
+  covers_species_ids:
+  - catfish-blue
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-catfish-channel:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 50
+      possession: 50
+      combination_key: channel_catfish
+      note: No more than 5 may be 30 inches or greater.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+      locator: Livingston > Catfish > dd
+    - field_path: variants[0].bag.daily
+      quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+      locator: Livingston > Catfish > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-crappie
+  species_id: crappie
+  species_group: crappie
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-crappie:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+      combination_key: crappie
+    size:
+      min: 10
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination.
+      locator: Livingston > Crappie > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-gar-alligator
+  species_id: gar-alligator
+  species_group: gar
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-gar-alligator:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 1
+    size:
+      max: 48
+      max_exclusive: true
+      unit: in
+    reporting: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+    notes: Between one half-hour after sunset and one half-hour before sunrise, no person may take or possess an alligator gar by means of lawful archery equipment or crossbow unless they possess a harvest authorization.
+    evidence:
+    - field_path: variants[0].size
+      quote: Only alligator gar less than 48 inches in length may be retained. Daily bag limit = 1.
+      locator: Livingston > Gar > dd
+    - field_path: variants[0].bag.daily
+      quote: Only alligator gar less than 48 inches in length may be retained. Daily bag limit = 1.
+      locator: Livingston > Gar > dd
+    - field_path: variants[0].reporting
+      quote: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+      locator: Livingston > Gar > dd
+    - field_path: variants[0].notes
+      quote: Between one half-hour after sunset and one half-hour before sunrise, no person may take or possess an alligator gar by means of lawful archery equipment or crossbow unless they possess a harvest authorization.
+      locator: Livingston > Gar > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-sunfish
+  species_id: sunfish
+  species_group: sunfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-sunfish:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: null
+      note: No limit
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+      locator: Livingston > Sunfish > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-trout
+  species_id: trout
+  species_group: trout
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-trout:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: trout
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+      locator: Livingston > Trout > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-white-bass
+  species_id: white-bass
+  species_group: temperate_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-white-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+    size:
+      min: 10
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For white bass, minimum length = 10 inches and daily bag is 25.
+      locator: Livingston > White bass > dd
+  status: published
+  verified: *id002
+- id: tx-livingston-striped-bass
+  species_id: striped-bass
+  species_group: temperate_bass
+  covers_species_ids:
+  - hybrid-striped-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-livingston
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-livingston-striped-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: striped_bass
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+      locator: Livingston > Striped bass and their Hybrids > dd
+  status: published
+  verified: *id002

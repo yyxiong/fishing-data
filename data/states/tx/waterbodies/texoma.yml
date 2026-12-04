@@ -75,6 +75,7 @@ sets:
   - id: tx-texoma-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
+    covers_species_ids: [guadalupe-bass, alabama-bass]
     state: TX
     scope: waterbody
     waterbody_id: tx-texoma
@@ -104,6 +105,7 @@ sets:
       at: 2026-12-03
       by: source-crosscheck
   - id: tx-texoma-carp
+    species_id: common-carp
     species_group: other
     state: TX
     scope: waterbody
@@ -276,6 +278,40 @@ sets:
           - field_path: variants[0]
             quote: During May, no person shall take alligator gar from, or possess alligator gar while on, the Red River (including Lake Texoma) and all tributaries that drain directly or indirectly to the Red River on the Texas/Oklahoma border in Cooke, Grayson, Fannin, Lamar, Red River, and Bowie counties.
             locator: Texoma > Gar > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-texoma-gar-alligator-default
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-texoma
+    source_id: tx-tpwd-freshwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-texoma-gar-alligator-default:default
+        conditions:
+          date_window: 06-01..04-last
+        bag:
+          daily: 1
+        size:
+          min: null
+          unit: in
+        reporting: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department using the “Texas Hunt & Fish” mobile app, or online in a web browser.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 1"
+            locator: "Gar: Alligator > dl"
+          - field_path: variants[0].size
+            quote: "Minimum Length: None"
+            locator: "Gar: Alligator > dl"
+          - field_path: variants[0].reporting
+            quote: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department using the “Texas Hunt & Fish” mobile app, or online in a web browser.
+            locator: "Gar: Alligator > dd"
     status: published
     verified:
       at: 2026-12-03

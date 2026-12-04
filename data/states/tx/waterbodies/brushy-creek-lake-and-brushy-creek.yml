@@ -1,0 +1,677 @@
+waterbody:
+  id: tx-brushy-creek-lake-and-brushy-creek
+  state: TX
+  name: Brushy Creek Lake and Brushy Creek
+  official_water_id: "1930"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1930
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1930
+  fetched_at: 2026-12-04T01:22:52.776Z
+  sha256: 2411e74fad5b3916001638c8da230b27932000807e5344ab3b11f1ee33359f69
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+  - heading: "Note:"
+    category: informational
+    text: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-brushy-creek-lake-and-brushy-creek-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+      - catfish-flathead
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - striped-bass
+      - hybrid-striped-bass
+      - yellow-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-brushy-creek-lake-and-brushy-creek-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-brushy-creek-lake-and-brushy-creek
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-brushy-creek-lake-and-brushy-creek-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+            locator: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line > Note > dd
+        notes: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

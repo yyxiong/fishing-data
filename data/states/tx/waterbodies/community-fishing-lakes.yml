@@ -1,0 +1,474 @@
+waterbody:
+  id: tx-community-fishing-lakes
+  state: TX
+  name: Community Fishing Lakes
+  official_water_id: cfl0
+  type: community
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=cfl0
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=cfl0
+  fetched_at: '2026-12-03T15:03:13.778Z'
+  sha256: 83a4e44b3d02b40e5b9a39955f199ff0aef286f841b5db6a6e900a7ae55aee95
+sets:
+- id: tx-community-fishing-lakes-largemouth-bass
+  species_id: largemouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: &id001
+    from: '2026-09-01'
+    to: '2027-08-31'
+  variants:
+  - id: tx-community-fishing-lakes-largemouth-bass:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: &id002
+    at: '2026-12-03'
+    by: source-crosscheck
+- id: tx-community-fishing-lakes-smallmouth-bass
+  species_id: smallmouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-smallmouth-bass:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-spotted-bass
+  species_id: spotted-bass
+  species_group: black_bass
+  covers_species_ids:
+  - guadalupe-bass
+  - alabama-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-spotted-bass:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-catfish-channel
+  species_id: catfish-channel
+  species_group: catfish
+  covers_species_ids:
+  - catfish-blue
+  - catfish-flathead
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-catfish-channel:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-crappie
+  species_id: crappie
+  species_group: crappie
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-crappie:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-trout
+  species_id: trout
+  species_group: trout
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-trout:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-white-bass
+  species_id: white-bass
+  species_group: temperate_bass
+  covers_species_ids:
+  - striped-bass
+  - hybrid-striped-bass
+  - yellow-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-white-bass:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-sunfish
+  species_id: sunfish
+  species_group: sunfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-sunfish:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-common-carp
+  species_id: common-carp
+  species_group: other
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-common-carp:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-walleye
+  species_id: walleye
+  species_group: walleye
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-walleye:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-saugeye
+  species_id: saugeye
+  species_group: saugeye
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-saugeye:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-gar-alligator
+  species_id: gar-alligator
+  species_group: gar
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-gar-alligator:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-shad
+  species_id: shad
+  species_group: shad
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-shad:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002
+- id: tx-community-fishing-lakes-paddlefish
+  species_id: paddlefish
+  species_group: paddlefish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-community-fishing-lakes
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-community-fishing-lakes-paddlefish:default
+    conditions:
+      date_window: year_round
+      gear: Pole and line only; no more than two poles per angler.
+    bag:
+      daily: 5
+      combination_key: cfl_all_species
+      note: All species combined; only 1 may be a black bass.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+      locator: Community Fishing Lakes > Note > dd
+    - field_path: variants[0].conditions.gear
+      quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+      locator: Community Fishing Lakes > Gear restrictions > dd
+  status: published
+  verified: *id002

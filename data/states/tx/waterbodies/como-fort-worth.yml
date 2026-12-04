@@ -1,0 +1,679 @@
+waterbody:
+  id: tx-como-fort-worth
+  state: TX
+  name: Como (Fort Worth)
+  aliases:
+    - Como
+  official_water_id: "0188"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0188
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0188
+  fetched_at: 2026-12-04T01:23:12.293Z
+  sha256: 4ac78f311a0e67ed8592dc53bf1820b737776f09abc6621b79e6e64dac505233
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+  - heading: "Note:"
+    category: informational
+    text: Fish consumption advisory in effect. Get details
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-como-fort-worth-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+      - catfish-flathead
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - striped-bass
+      - hybrid-striped-bass
+      - yellow-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-como-fort-worth-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-como-fort-worth
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-como-fort-worth-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Como > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Como > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Como > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

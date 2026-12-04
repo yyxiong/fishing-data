@@ -1,0 +1,869 @@
+waterbody:
+  id: tx-forest-park-denton
+  state: TX
+  name: Forest Park (Denton)
+  aliases:
+    - Forest Park
+  official_water_id: "2006"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2006
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2006
+  fetched_at: 2026-12-04T01:23:24.273Z
+  sha256: 9a5299c175b25fd464231063b263066390aa632ad9a690af85e0d5651b18dc92
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-forest-park-denton-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        bag:
+          daily: 0
+          note: Catch and release only.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: Catch and release only for largemouth bass.
+            locator: Forest Park > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-guadalupe-bass
+    species_id: guadalupe-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-guadalupe-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-alabama-bass
+    species_id: alabama-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-alabama-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-hybrid-striped-bass
+    species_id: hybrid-striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-hybrid-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-yellow-bass
+    species_id: yellow-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-yellow-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-catfish-blue
+    species_id: catfish-blue
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-catfish-blue:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-forest-park-denton-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-forest-park-denton
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-forest-park-denton-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Forest Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Forest Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

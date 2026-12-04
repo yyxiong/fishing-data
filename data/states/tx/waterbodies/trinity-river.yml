@@ -1,0 +1,590 @@
+waterbody:
+  id: tx-trinity-river
+  state: TX
+  name: Trinity River
+  official_water_id: "1592"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1592
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1592
+  fetched_at: 2026-12-04T01:24:44.489Z
+  sha256: 5da9cbdb5ada11d6d6704e4eea0079dd335994cf9fd62f821af4e33df9e892b7
+page_notes:
+  - heading: "Note:"
+    category: informational
+    text: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+sets:
+  - id: tx-trinity-river-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Trinity River > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Trinity River > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Trinity River > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Trinity River > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-spotted-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Trinity River > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Trinity River > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-common-carp:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Trinity River > Carp > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-catfish-channel-zone-1
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-catfish-channel-zone-1:default
+        conditions:
+          date_window: year_round
+          note: Main stem except Polk and San Jacinto counties
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          note: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+        evidence:
+          - field_path: variants[0].size
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Trinity River > Catfish > Main stem except Polk and San Jacinto counties > dd
+          - field_path: variants[0].bag.daily
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Trinity River > Catfish > Main stem except Polk and San Jacinto counties > dd
+          - field_path: variants[0].bag.note
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Trinity River > Catfish > Main stem except Polk and San Jacinto counties > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-catfish-flathead-zone-1
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-catfish-flathead-zone-1:default
+        conditions:
+          date_window: year_round
+          note: Main stem except Polk and San Jacinto counties
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+            locator: Trinity River > Catfish > Main stem except Polk and San Jacinto counties > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-catfish-channel-zone-2
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-catfish-channel-zone-2:default
+        conditions:
+          date_window: year_round
+          note: From the Lake Livingston dam downstream to the FM Road 3278 bridge
+        size:
+          min: 12
+          unit: in
+        bag:
+          daily: 10
+          combination_key: channel_catfish
+          possession: 10
+          note: Daily bag and possession limit = 10, of which only 2 fish can be 24 inches or greater in length.
+        evidence:
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, minimum length = 12 inches.
+            locator: Trinity River > Catfish > From the Lake Livingston dam downstream to the FM Road 3278 bridge > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag and possession limit = 10, of which only 2 fish can be 24 inches or greater in length.
+            locator: Trinity River > Catfish > From the Lake Livingston dam downstream to the FM Road 3278 bridge > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag and possession limit = 10, of which only 2 fish can be 24 inches or greater in length.
+            locator: Trinity River > Catfish > From the Lake Livingston dam downstream to the FM Road 3278 bridge > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-catfish-flathead-zone-2
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-catfish-flathead-zone-2:default
+        conditions:
+          date_window: year_round
+          note: From the Lake Livingston dam downstream to the FM Road 3278 bridge
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length=18 inches and daily bag=5.
+            locator: Trinity River > Catfish > From the Lake Livingston dam downstream to the FM Road 3278 bridge > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-crappie:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Trinity River > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Trinity River > Crappie > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-gar-alligator-zone-1
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-gar-alligator-zone-1:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: "Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Trinity River > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Trinity River > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Trinity River > Gar > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-gar-alligator-zone-2
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-gar-alligator-zone-2:default
+        conditions:
+          date_window: year_round
+          note: On the Trinity River and all tributary waters from the I-30 bridge in Dallas downstream to the I-10 bridge in Chambers County, including Lake Livingston and the East Fork of the Trinity River and all tributaries upstream to the dam at Lake Ray Hubbard
+        size:
+          max: 48
+          max_exclusive: true
+          unit: in
+        bag:
+          daily: 1
+        notes: "Between one half-hour after sunset and one half-hour before sunrise, no person may take or possess an alligator gar by means of lawful archery equipment or crossbow unless they possess a harvest authorization. Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 1.
+            locator: Trinity River > Gar > On the Trinity River and all tributary waters from the I-30 bridge in Dallas downstream to the I-10 bridge in Chambers County, including Lake Livingston and the East Fork of the Trinity River and all tributaries upstream to the dam at Lake Ray Hubbard > dd
+          - field_path: variants[0].size
+            quote: Only alligator gar less than 48 inches in length may be retained.
+            locator: Trinity River > Gar > On the Trinity River and all tributary waters from the I-30 bridge in Dallas downstream to the I-10 bridge in Chambers County, including Lake Livingston and the East Fork of the Trinity River and all tributaries upstream to the dam at Lake Ray Hubbard > dd
+          - field_path: variants[0].notes
+            quote: Between one half-hour after sunset and one half-hour before sunrise, no person may take or possess an alligator gar by means of lawful archery equipment or crossbow unless they possess a harvest authorization.
+            locator: Trinity River > Gar > On the Trinity River and all tributary waters from the I-30 bridge in Dallas downstream to the I-10 bridge in Chambers County, including Lake Livingston and the East Fork of the Trinity River and all tributaries upstream to the dam at Lake Ray Hubbard > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-sunfish:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Trinity River > Sunfish > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-shad:default
+        conditions:
+          date_window: year_round
+          note: Below Lake Livingston between Polk and San Jacinto counties
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 500
+          combination_key: shad
+          possession: 1000
+        evidence:
+          - field_path: variants[0]
+            quote: Daily bag limit for gizzard and threadfin shad = 500 in any combination. Possession limit = 1,000.
+            locator: Trinity River > Shad > Below Lake Livingston between Polk and San Jacinto counties > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-trout:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Trinity River > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Trinity River > Trout > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-white-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Trinity River > White bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-trinity-river-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-trinity-river
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-trinity-river-striped-bass:default
+        conditions:
+          date_window: year_round
+          note: Only applies from the Lake Livingston dam downstream to the FM 3278 bridge.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 2
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For the Trinity River from the Lake Livingston dam downstream to the FM Road 3278 bridge, striped bass MLL = 18 inches and daily bag = 2.
+            locator: Trinity River > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For the Trinity River from the Lake Livingston dam downstream to the FM Road 3278 bridge, striped bass MLL = 18 inches and daily bag = 2.
+            locator: Trinity River > Striped bass and their Hybrids > dd
+          - field_path: variants[0].conditions.note
+            quote: For the Trinity River from the Lake Livingston dam downstream to the FM Road 3278 bridge, striped bass MLL = 18 inches and daily bag = 2.
+            locator: Trinity River > Striped bass and their Hybrids > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
+        notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

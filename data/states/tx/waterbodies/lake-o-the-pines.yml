@@ -1,0 +1,402 @@
+waterbody:
+  id: tx-lake-o-the-pines
+  state: TX
+  name: Lake O' the Pines
+  official_water_id: "0428"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0428
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0428
+  fetched_at: 2026-12-04T01:23:44.102Z
+  sha256: 4b477e651e2ddc96ab2cae2764032e4358503ec03246170715aee83e39061216
+sets:
+  - id: tx-lake-o-the-pines-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Lake O' the Pines > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Lake O' the Pines > Black bass > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Lake O' the Pines > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Lake O' the Pines > Black bass > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-spotted-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Lake O' the Pines > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Lake O' the Pines > Black bass > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-common-carp:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Lake O' the Pines > Carp > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-catfish-channel:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          note: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+        evidence:
+          - field_path: variants[0].size
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Lake O' the Pines > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Lake O' the Pines > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Lake O' the Pines > Catfish > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+            locator: Lake O' the Pines > Catfish > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-crappie:dec-feb
+        conditions:
+          date_window: 12-01..02-last
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+          must_retain: true
+        evidence:
+          - field_path: variants[0].size
+            quote: For black and white crappie caught from December 1 through the last day of February, there is no minimum length limit and all crappie caught must be retained.
+            locator: Lake O' the Pines > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Year-round daily bag limit is 25 crappie in any combination.
+            locator: Lake O' the Pines > Crappie > dd
+      - id: tx-lake-o-the-pines-crappie:mar-nov
+        conditions:
+          date_window: 03-01..11-last
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[1].size
+            quote: From March through November, minimum length is 10 inches.
+            locator: Lake O' the Pines > Crappie > dd
+          - field_path: variants[1].bag.daily
+            quote: Year-round daily bag limit is 25 crappie in any combination.
+            locator: Lake O' the Pines > Crappie > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-gar-alligator:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Lake O' the Pines > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Lake O' the Pines > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Lake O' the Pines > Gar > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-sunfish:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Lake O' the Pines > Sunfish > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-trout:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Lake O' the Pines > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Lake O' the Pines > Trout > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-white-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Lake O' the Pines > White bass > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-o-the-pines-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-o-the-pines
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-o-the-pines-striped-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Lake O' the Pines > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Lake O' the Pines > Striped bass and their Hybrids > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

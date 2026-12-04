@@ -1,0 +1,437 @@
+waterbody:
+  id: tx-boerne-city-park-lake
+  state: TX
+  name: Boerne City Park Lake
+  official_water_id: "0091"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0091
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0091
+  fetched_at: 2026-12-04T01:22:48.297Z
+  sha256: 88c7f1e884d88789c5d7888962467a4b856b17af90c9ec49c92ce79fd44c2af4
+page_notes:
+  - heading: Gear restrictions
+    category: gear
+    text: Use of juglines, throwlines, and trotlines is prohibited.
+sets:
+  - id: tx-boerne-city-park-lake-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Boerne City Park Lake > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Boerne City Park Lake > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Boerne City Park Lake > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Boerne City Park Lake > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Boerne City Park Lake > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Boerne City Park Lake > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Boerne City Park Lake > Carp > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          note: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+        evidence:
+          - field_path: variants[0].size
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Boerne City Park Lake > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Boerne City Park Lake > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Boerne City Park Lake > Catfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+            locator: Boerne City Park Lake > Catfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Boerne City Park Lake > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Boerne City Park Lake > Crappie > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Boerne City Park Lake > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Boerne City Park Lake > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Boerne City Park Lake > Gar > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Boerne City Park Lake > Sunfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-trout:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Boerne City Park Lake > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Boerne City Park Lake > Trout > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Boerne City Park Lake > White bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-boerne-city-park-lake-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-boerne-city-park-lake
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-boerne-city-park-lake-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Boerne City Park Lake > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Boerne City Park Lake > Striped bass and their Hybrids > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Boerne City Park Lake > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

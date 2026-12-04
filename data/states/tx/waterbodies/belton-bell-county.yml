@@ -1,0 +1,438 @@
+waterbody:
+  id: tx-belton-bell-county
+  state: TX
+  name: Belton (Bell County)
+  official_water_id: "0061"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0061
+  county: Bell County
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0061
+  fetched_at: 2026-12-04T01:14:49.921Z
+  sha256: a87eaffcdcc611803ecd6703e47d92d48e6acb31a61843a74f6e53bc4f8e193b
+page_notes:
+  - heading: "Note:"
+    category: informational
+    text: Zebra mussels have been found in this reservoir.
+sets:
+  - id: tx-belton-bell-county-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Belton (Bell County) > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Belton (Bell County) > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Belton (Bell County) > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Belton (Bell County) > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-spotted-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Belton (Bell County) > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Belton (Bell County) > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-common-carp:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Belton (Bell County) > Carp > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-catfish-channel:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          possession: 25
+          note: In the 25-fish bag, no more than 5 fish 20 inches or greater in length may be retained, and no more than 1 of those can be 30 inches or longer.
+        evidence:
+          - field_path: variants[0].size
+            quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 25 blue and channel catfish in any combination.
+            locator: Belton (Bell County) > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 25 blue and channel catfish in any combination.
+            locator: Belton (Bell County) > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: In the 25-fish bag, no more than 5 fish 20 inches or greater in length may be retained, and no more than 1 of those can be 30 inches or longer.
+            locator: Belton (Bell County) > Catfish > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag = 5.
+            locator: Belton (Bell County) > Catfish > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-crappie:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Belton (Bell County) > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Belton (Bell County) > Crappie > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-gar-alligator:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. Zebra mussels have been found in this reservoir.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Belton (Bell County) > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Belton (Bell County) > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Belton (Bell County) > Gar > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-sunfish:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Belton (Bell County) > Sunfish > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-trout:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Belton (Bell County) > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Belton (Bell County) > Trout > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-white-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Belton (Bell County) > White bass > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-belton-bell-county-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-belton-bell-county
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-belton-bell-county-striped-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Belton (Bell County) > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Belton (Bell County) > Striped bass and their Hybrids > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Belton (Bell County) > Note > dd
+        notes: Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

@@ -41,3 +41,21 @@ entries:
     type: import
     summary: Published eleven Toledo Bend waterbody rule sets (black bass, common carp, catfish, crappie, alligator gar, sunfish, trout, white bass, striped bass) after source cross-check against the TPWD waterbody page.
     status: published
+  - id: 2026-12-03-tx-keeper-safety-corrections
+    date: "2026-12-03"
+    state: TX
+    type: correction
+    summary: Added the Toledo Bend flathead catfish rule (18-inch minimum; 10 daily and possession), added Texoma's non-May alligator gar statewide default, and disabled statewide fallback for indexed waterbodies whose exception rules are not loaded.
+    status: published
+  - id: 2026-12-03-tx-species-coverage
+    date: "2026-12-03"
+    state: TX
+    type: structure
+    summary: Added explicit species coverage for combined rules, so blue catfish, hybrid striped bass, Guadalupe bass, and Alabama bass resolve to their channel, striped, and spotted bass sections; added a common carp catalog entry and linked the five curated carp rules to it.
+    status: published
+  - id: 2026-12-03-tx-exception-waters-publish
+    date: "2026-12-03"
+    state: TX
+    type: import
+    summary: Published 59 local sets for Caddo, Livingston, Sabine River, Community Fishing Lakes, and Falcon; added strict exclusive maximum support for Livingston alligator gar and surfaced gear and combination-limit context in the keeper and rule pages.
+    status: published

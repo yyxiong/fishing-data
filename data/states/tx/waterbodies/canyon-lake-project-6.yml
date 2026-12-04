@@ -1,0 +1,614 @@
+waterbody:
+  id: tx-canyon-lake-project-6
+  state: TX
+  name: "Canyon Lake Project #6"
+  official_water_id: "0148"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0148
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0148
+  fetched_at: 2026-12-04T01:23:00.362Z
+  sha256: 497c02919b8569f2a5b8c2abc6ee0049da115fc0daf489d40f7177a4d5fd9fc4
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-canyon-lake-project-6-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+      - catfish-flathead
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - striped-bass
+      - hybrid-striped-bass
+      - yellow-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-lake-project-6-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon-lake-project-6
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-lake-project-6-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: "Canyon Lake Project #6 > Note > dd"
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: "Canyon Lake Project #6 > Gear restrictions > dd"
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

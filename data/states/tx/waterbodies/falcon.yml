@@ -1,0 +1,329 @@
+waterbody:
+  id: tx-falcon
+  state: TX
+  name: Falcon
+  official_water_id: "0278"
+  type: reservoir
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278
+  fetched_at: '2026-12-03T15:03:18.753Z'
+  sha256: 39f855c60da88c1c2248a80b7456dc8c42d75e37e95e23ce29c5591986870636
+sets:
+- id: tx-falcon-largemouth-bass
+  species_id: largemouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: &id001
+    from: '2026-09-01'
+    to: '2027-08-31'
+  variants:
+  - id: tx-falcon-largemouth-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Falcon > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Falcon > Black bass > dd
+  status: published
+  verified: &id002
+    at: '2026-12-03'
+    by: source-crosscheck
+- id: tx-falcon-smallmouth-bass
+  species_id: smallmouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-smallmouth-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Falcon > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Falcon > Black bass > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-spotted-bass
+  species_id: spotted-bass
+  species_group: black_bass
+  covers_species_ids:
+  - guadalupe-bass
+  - alabama-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-spotted-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+      locator: Falcon > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Falcon > Black bass > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-carp
+  species_id: common-carp
+  species_group: other
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-carp:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: null
+      note: No limit
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: There is no minimum length limit or daily bag limit for common carp.
+      locator: Falcon > Carp > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-catfish-channel
+  species_id: catfish-channel
+  species_group: catfish
+  covers_species_ids:
+  - catfish-blue
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-catfish-channel:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+      combination_key: channel_catfish
+      note: Only 10 may be 20 inches or greater.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+      locator: Falcon > Catfish > dd
+    - field_path: variants[0].size
+      quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+      locator: Falcon > Catfish > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-catfish-flathead
+  species_id: catfish-flathead
+  species_group: catfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-catfish-flathead:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+      locator: Falcon > Catfish > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-crappie
+  species_id: crappie
+  species_group: crappie
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-crappie:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+      combination_key: crappie
+    size:
+      min: 10
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination.
+      locator: Falcon > Crappie > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-gar-alligator
+  species_id: gar-alligator
+  species_group: gar
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-gar-alligator:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      possession: 10
+    size:
+      min: null
+      unit: in
+    notes: Mandatory harvest reporting of alligator gar is not required for Falcon. Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: For alligator gar, daily bag limit = 5 fish and possession limit = 10. No bag or possession limits on other species of gar.
+      locator: Falcon > Gar > dd
+    - field_path: variants[0].notes
+      quote: Mandatory harvest reporting of alligator gar harvested is not required for Falcon.
+      locator: Falcon > Gar > dd
+    - field_path: variants[0].notes
+      quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+      locator: Falcon > Gar > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-sunfish
+  species_id: sunfish
+  species_group: sunfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-sunfish:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: null
+      note: No limit
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+      locator: Falcon > Sunfish > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-trout
+  species_id: trout
+  species_group: trout
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-trout:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: trout
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+      locator: Falcon > Trout > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-white-bass
+  species_id: white-bass
+  species_group: temperate_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-white-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+    size:
+      min: 10
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For white bass, minimum length = 10 inches and daily bag is 25.
+      locator: Falcon > White bass > dd
+  status: published
+  verified: *id002
+- id: tx-falcon-striped-bass
+  species_id: striped-bass
+  species_group: temperate_bass
+  covers_species_ids:
+  - hybrid-striped-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-falcon
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-falcon-striped-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: striped_bass
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+      locator: Falcon > Striped bass and their Hybrids > dd
+  status: published
+  verified: *id002

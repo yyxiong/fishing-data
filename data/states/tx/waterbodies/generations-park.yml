@@ -1,0 +1,867 @@
+waterbody:
+  id: tx-generations-park
+  state: TX
+  name: Generations Park
+  official_water_id: "0071"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0071
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0071
+  fetched_at: 2026-12-04T01:23:27.423Z
+  sha256: cd1edce0f8654bca4a1d05e13ad9952a56be279d15ab8fbed08eb3faded29371
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-generations-park-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        bag:
+          daily: 0
+          note: Catch and release only.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: Catch and release only for largemouth bass.
+            locator: Generations Park > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-guadalupe-bass
+    species_id: guadalupe-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-guadalupe-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-alabama-bass
+    species_id: alabama-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-alabama-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-hybrid-striped-bass
+    species_id: hybrid-striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-hybrid-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-yellow-bass
+    species_id: yellow-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-yellow-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-catfish-blue
+    species_id: catfish-blue
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-catfish-blue:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-generations-park-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-generations-park
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-generations-park-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Generations Park > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Generations Park > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

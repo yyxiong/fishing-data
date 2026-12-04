@@ -1,0 +1,785 @@
+waterbody:
+  id: tx-lost-maples-upper
+  state: TX
+  name: Lost Maples - Upper
+  official_water_id: "0962"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0962
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0962
+  fetched_at: 2026-12-04T01:23:50.007Z
+  sha256: 4c74a5f95a41acf2cd6942cecf272464c63386a6235e1e06c7d2f041c232b249
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+  - heading: "Note:"
+    category: informational
+    text: This water body is contained within a State Park boundary. No fishing license required.
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-lost-maples-upper-black-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-black-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        bag:
+          daily: 0
+          note: Catch and release only.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: Catch and release only for all species of black bass.
+            locator: Lost Maples - Upper > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-hybrid-striped-bass
+    species_id: hybrid-striped-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-hybrid-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-yellow-bass
+    species_id: yellow-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-yellow-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-catfish-blue
+    species_id: catfish-blue
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-catfish-blue:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lost-maples-upper-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lost-maples-upper
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lost-maples-upper-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; excludes species listed as catch and release only.
+        evidence:
+          - field_path: variants[0].size
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit of 5 fish (all species combined, excluding species listed as catch and release only), No minimum length limits.
+            locator: Lost Maples - Upper > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Lost Maples - Upper > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Lost Maples - Upper > Note > dd
+        notes: This water body is contained within a State Park boundary. No fishing license required.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

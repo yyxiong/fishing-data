@@ -1,8 +1,10 @@
 state: TX
 waterbodies:
-  - id: tx-abilene-state-park-lake
+  - id: tx-abilene
     state: TX
-    name: Abilene State Park Lake
+    name: Abilene
+    aliases:
+      - Abilene State Park Lake
     official_water_id: "0001"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0001
@@ -54,27 +56,33 @@ waterbodies:
     official_water_id: "0091"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0091
-  - id: tx-bois-d-arc-lake
+  - id: tx-lower-bois-d-arc-creek-reservoir
     state: TX
-    name: Bois d'Arc Lake
+    name: Lower Bois d'Arc Creek Reservoir
+    aliases:
+      - Bois d'Arc Lake
     official_water_id: "2067"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2067
-  - id: tx-braunig
+  - id: tx-victor-braunig
     state: TX
-    name: Braunig
+    name: Victor Braunig
+    aliases:
+      - Braunig
     official_water_id: "0106"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0106
-  - id: tx-brushy-creek-lake-and-brushy-creek-downstream-from-the-lake-to-the-williamson-milam-county-line
+  - id: tx-brushy-creek-lake-and-brushy-creek
     state: TX
-    name: Brushy Creek Lake and Brushy Creek downstream from the lake to the Williamson/Milam County line
+    name: Brushy Creek Lake and Brushy Creek
     official_water_id: "1930"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1930
-  - id: tx-bryan
+  - id: tx-lake-bryan
     state: TX
-    name: Bryan
+    name: Lake Bryan
+    aliases:
+      - Bryan
     official_water_id: "0886"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0886
@@ -88,7 +96,7 @@ waterbodies:
     state: TX
     name: Caddo
     official_water_id: "0128"
-    type: unknown
+    type: lake
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0128
   - id: tx-calaveras
     state: TX
@@ -156,21 +164,27 @@ waterbodies:
     official_water_id: cfl0
     type: community
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=cfl0
-  - id: tx-como
+  - id: tx-como-fort-worth
     state: TX
-    name: Como
+    name: Como (Fort Worth)
+    aliases:
+      - Como
     official_water_id: "0188"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0188
-  - id: tx-concho-river-north
+  - id: tx-north-concho-river
     state: TX
-    name: Concho River North
+    name: North Concho River
+    aliases:
+      - Concho River North
     official_water_id: "1408"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1408
-  - id: tx-concho-river-south
+  - id: tx-south-concho-river
     state: TX
-    name: Concho River South
+    name: South Concho River
+    aliases:
+      - Concho River South
     official_water_id: "1550"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1550
@@ -208,7 +222,7 @@ waterbodies:
     state: TX
     name: Falcon
     official_water_id: "0278"
-    type: unknown
+    type: reservoir
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278
   - id: tx-fayette-county
     state: TX
@@ -216,9 +230,11 @@ waterbodies:
     official_water_id: "0282"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0282
-  - id: tx-forest-park
+  - id: tx-forest-park-denton
     state: TX
-    name: Forest Park
+    name: Forest Park (Denton)
+    aliases:
+      - Forest Park
     official_water_id: "2006"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2006
@@ -294,9 +310,11 @@ waterbodies:
     official_water_id: "0420"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0420
-  - id: tx-kyle
+  - id: tx-lake-kyle
     state: TX
-    name: Kyle
+    name: Lake Kyle
+    aliases:
+      - Kyle
     official_water_id: "1088"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1088
@@ -328,7 +346,7 @@ waterbodies:
     state: TX
     name: Livingston
     official_water_id: "0451"
-    type: unknown
+    type: lake
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0451
   - id: tx-lost-maples-lower
     state: TX
@@ -438,9 +456,11 @@ waterbodies:
     official_water_id: "0566"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0566
-  - id: tx-pflugerville
+  - id: tx-lake-pflugerville
     state: TX
-    name: Pflugerville
+    name: Lake Pflugerville
+    aliases:
+      - Pflugerville
     official_water_id: "1973"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1973
@@ -494,7 +514,9 @@ waterbodies:
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1489
   - id: tx-richland-chambers
     state: TX
-    name: Richland Chambers
+    name: Richland-Chambers
+    aliases:
+      - Richland Chambers
     official_water_id: "0615"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0615
@@ -502,7 +524,7 @@ waterbodies:
     state: TX
     name: Sabine River
     official_water_id: "1512"
-    type: unknown
+    type: river
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1512
   - id: tx-sam-rayburn
     state: TX
@@ -576,9 +598,11 @@ waterbodies:
     official_water_id: "1592"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1592
-  - id: tx-tucker-lake
+  - id: tx-tucker
     state: TX
-    name: Tucker Lake
+    name: Tucker
+    aliases:
+      - Tucker Lake
     official_water_id: "0747"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0747

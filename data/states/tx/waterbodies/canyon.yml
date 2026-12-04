@@ -1,0 +1,475 @@
+waterbody:
+  id: tx-canyon
+  state: TX
+  name: Canyon
+  official_water_id: "0143"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0143
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0143
+  fetched_at: 2026-12-04T01:22:58.800Z
+  sha256: 69f451850c0ea0203668ea9a2a04d8262d467f15982c45d3894c177c68d54a30
+page_notes:
+  - heading: "Note:"
+    category: informational
+    text: Fish consumption advisory in effect. Get details
+  - heading: "Note:"
+    category: informational
+    text: Zebra mussels have been found in this reservoir.
+sets:
+  - id: tx-canyon-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-largemouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Canyon > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Canyon > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Canyon > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Canyon > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-spotted-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Canyon > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Canyon > Black bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-common-carp:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Canyon > Carp > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-catfish-channel:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          note: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+        evidence:
+          - field_path: variants[0].size
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Canyon > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Canyon > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Canyon > Catfish > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+            locator: Canyon > Catfish > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-crappie:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Canyon > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Canyon > Crappie > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-gar-alligator:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Canyon > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Canyon > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Canyon > Gar > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-sunfish:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Canyon > Sunfish > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-trout:default
+        conditions:
+          date_window: year_round
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Canyon > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Canyon > Trout > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-white-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Canyon > White bass > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-canyon-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-canyon
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-canyon-striped-bass:default
+        conditions:
+          date_window: year_round
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Canyon > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Canyon > Striped bass and their Hybrids > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Canyon > Note > dd
+          - field_path: variants[0].notes
+            quote: Zebra mussels have been found in this reservoir.
+            locator: Canyon > Note > dd
+        notes: Fish consumption advisory in effect. Get details Zebra mussels have been found in this reservoir.
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

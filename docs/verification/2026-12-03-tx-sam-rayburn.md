@@ -19,7 +19,7 @@ The automatic parser captured the sections as prose only, so every numeric value
 | Largemouth bass | 14 in minimum; 5 black bass combination | Matches |
 | Smallmouth bass | 14 in minimum; 5 black bass combination | Matches |
 | Spotted bass | No minimum; 5 black bass combination | Source groups Alabama, Guadalupe, and spotted |
-| Common carp | No minimum; no daily limit | Represented as `species_group: other` |
+| Common carp | No minimum; no daily limit | Represented as `species_id: common-carp` |
 | Channel catfish | No minimum; daily and possession 50 combination; at most 5 ≥30 in | Also covers blue catfish |
 | Crappie | 10 in minimum; daily 25 combination | Matches |
 | Alligator gar | 1 daily at any size; mandatory 24-hour reporting; possible spawning closures | Matches |

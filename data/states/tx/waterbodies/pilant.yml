@@ -1,0 +1,677 @@
+waterbody:
+  id: tx-pilant
+  state: TX
+  name: Pilant
+  official_water_id: "0578"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0578
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0578
+  fetched_at: 2026-12-04T01:24:17.579Z
+  sha256: 5296c54d90769ab14f1f1ad07da0e607732588719d57b8c613589db46afb22e9
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+  - heading: "Note:"
+    category: informational
+    text: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-pilant-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+      - catfish-flathead
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - striped-bass
+      - hybrid-striped-bass
+      - yellow-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-pilant-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-pilant
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-pilant-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Pilant > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Pilant > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: This water body is contained within a State Park boundary. No fishing license required.
+            locator: Pilant > Note > Brazos Bend State Park > dd
+        notes: "Brazos Bend State Park: This water body is contained within a State Park boundary. No fishing license required."
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

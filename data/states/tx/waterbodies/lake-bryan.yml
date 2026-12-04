@@ -1,0 +1,439 @@
+waterbody:
+  id: tx-lake-bryan
+  state: TX
+  name: Lake Bryan
+  aliases:
+    - Bryan
+  official_water_id: "0886"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0886
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0886
+  fetched_at: 2026-12-04T01:22:54.348Z
+  sha256: e8131aedf0c60f3d43614a7c8172037b8738734fdc08a61bc2042e64cf918776
+page_notes:
+  - heading: Gear restrictions
+    category: gear
+    text: Use of juglines, throwlines, and trotlines is prohibited.
+sets:
+  - id: tx-lake-bryan-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Bryan > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Bryan > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For largemouth and smallmouth bass, minimum length limit = 14 inches.
+            locator: Bryan > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Bryan > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+            locator: Bryan > Black bass > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit for all black bass species is 5 in any combination.
+            locator: Bryan > Black bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length limit or daily bag limit for common carp.
+            locator: Bryan > Carp > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 25
+          combination_key: channel_catfish
+          note: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+        evidence:
+          - field_path: variants[0].size
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Bryan > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Bryan > Catfish > dd
+          - field_path: variants[0].bag.note
+            quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
+            locator: Bryan > Catfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-catfish-flathead:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+        evidence:
+          - field_path: variants[0]
+            quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+            locator: Bryan > Catfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+          combination_key: crappie
+        evidence:
+          - field_path: variants[0].size
+            quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches.
+            locator: Bryan > Crappie > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 25 in any combination.
+            locator: Bryan > Crappie > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 1
+        reporting: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+        notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: For alligator gar, daily bag limit is 1 fish of any size.
+            locator: Bryan > Gar > dd
+          - field_path: variants[0].reporting
+            quote: Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+            locator: Bryan > Gar > dd
+          - field_path: variants[0].notes
+            quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+            locator: Bryan > Gar > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: null
+          note: No limit
+        evidence:
+          - field_path: variants[0]
+            quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+            locator: Bryan > Sunfish > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-trout:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: trout
+        evidence:
+          - field_path: variants[0].size
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Bryan > Trout > dd
+          - field_path: variants[0].bag.daily
+            quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+            locator: Bryan > Trout > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 25
+        evidence:
+          - field_path: variants[0]
+            quote: For white bass, minimum length = 10 inches and daily bag is 25.
+            locator: Bryan > White bass > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-lake-bryan-striped-bass
+    species_id: striped-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - hybrid-striped-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-lake-bryan
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-lake-bryan-striped-bass:default
+        conditions:
+          date_window: year_round
+          gear: Use of juglines, throwlines, and trotlines is prohibited.
+        size:
+          min: 18
+          unit: in
+        bag:
+          daily: 5
+          combination_key: striped_bass
+        evidence:
+          - field_path: variants[0].size
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Bryan > Striped bass and their Hybrids > dd
+          - field_path: variants[0].bag.daily
+            quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
+            locator: Bryan > Striped bass and their Hybrids > dd
+          - field_path: variants[0].conditions.gear
+            quote: Use of juglines, throwlines, and trotlines is prohibited.
+            locator: Bryan > Gear restrictions > dd
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

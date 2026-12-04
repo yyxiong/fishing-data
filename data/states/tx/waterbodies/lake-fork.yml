@@ -80,6 +80,7 @@ sets:
   - id: tx-lake-fork-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
+    covers_species_ids: [guadalupe-bass, alabama-bass]
     state: TX
     scope: waterbody
     waterbody_id: tx-lake-fork
@@ -111,6 +112,7 @@ sets:
   - id: tx-lake-fork-catfish-channel
     species_id: catfish-channel
     species_group: catfish
+    covers_species_ids: [catfish-blue]
     state: TX
     scope: waterbody
     waterbody_id: tx-lake-fork
@@ -334,6 +336,7 @@ sets:
   - id: tx-lake-fork-striped-bass
     species_id: striped-bass
     species_group: temperate_bass
+    covers_species_ids: [hybrid-striped-bass]
     state: TX
     scope: waterbody
     waterbody_id: tx-lake-fork
@@ -362,6 +365,7 @@ sets:
       at: 2026-12-03
       by: source-crosscheck
   - id: tx-lake-fork-carp
+    species_id: common-carp
     species_group: other
     state: TX
     scope: waterbody

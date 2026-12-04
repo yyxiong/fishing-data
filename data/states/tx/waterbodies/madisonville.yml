@@ -1,0 +1,677 @@
+waterbody:
+  id: tx-madisonville
+  state: TX
+  name: Madisonville
+  official_water_id: "0469"
+  type: unknown
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0469
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0469
+  fetched_at: 2026-12-04T01:23:51.892Z
+  sha256: a28ae2feddaf3d2535451e1279de8f03e452f843a50d0e200486574df2fd2f91
+page_notes:
+  - heading: "Note:"
+    category: general_bag
+    text: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass. No minimum length limits except black bass, which must be 14 inches or greater in length.
+  - heading: "Note:"
+    category: informational
+    text: Fish consumption advisory in effect. Get details
+  - heading: Gear restrictions
+    category: gear
+    text: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+sets:
+  - id: tx-madisonville-largemouth-bass
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-largemouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-smallmouth-bass
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-smallmouth-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-spotted-bass
+    species_id: spotted-bass
+    species_group: black_bass
+    covers_species_ids:
+      - guadalupe-bass
+      - alabama-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-spotted-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: 14
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-catfish-channel
+    species_id: catfish-channel
+    species_group: catfish
+    covers_species_ids:
+      - catfish-blue
+      - catfish-flathead
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-catfish-channel:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-crappie
+    species_id: crappie
+    species_group: crappie
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-crappie:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-trout
+    species_id: trout
+    species_group: trout
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-trout:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-white-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    covers_species_ids:
+      - striped-bass
+      - hybrid-striped-bass
+      - yellow-bass
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-white-bass:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-sunfish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-common-carp
+    species_id: common-carp
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-common-carp:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-red-drum:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-walleye
+    species_id: walleye
+    species_group: walleye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-walleye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-saugeye
+    species_id: saugeye
+    species_group: saugeye
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-saugeye:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-gar-alligator
+    species_id: gar-alligator
+    species_group: gar
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-gar-alligator:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-shad
+    species_id: shad
+    species_group: shad
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-shad:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck
+  - id: tx-madisonville-paddlefish
+    species_id: paddlefish
+    species_group: paddlefish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-madisonville
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-madisonville-paddlefish:default
+        conditions:
+          date_window: year_round
+          gear: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+        size:
+          min: null
+          unit: in
+        bag:
+          daily: 5
+          combination_key: all_species
+          note: All species combined; only 1 may be a black bass.
+        evidence:
+          - field_path: variants[0].size
+            quote: No minimum length limits except black bass, which must be 14 inches or greater in length.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.daily
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].bag.note
+            quote: Daily bag limit = 5 (all species combined) of Which only 1 may be a black bass.
+            locator: Madisonville > Note > dd
+          - field_path: variants[0].conditions.gear
+            quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
+            locator: Madisonville > Gear restrictions > dd
+          - field_path: variants[0].notes
+            quote: Fish consumption advisory in effect. Get details
+            locator: Madisonville > Note > dd
+        notes: Fish consumption advisory in effect. Get details
+    status: draft
+    verified:
+      at: 2026-12-04
+      by: source-crosscheck

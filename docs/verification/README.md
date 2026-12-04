@@ -70,8 +70,23 @@ Scope: ...
 - Record the review date as `verified.at`; do not backdate.
 - A later correction gets its own record or an amendment section; do not rewrite history silently.
 
+## Coverage audits
+
+Coverage audits are planning artifacts, not verification records. They classify index-only waterbodies, count sections, and group rule fingerprints so the next curation batch can be scoped. They do not publish data and do not satisfy the evidence gate for any set.
+
+| Audit | Scope |
+| --- | --- |
+| [`2026-12-04-tx-coverage-audit.md`](./2026-12-04-tx-coverage-audit.md) | 94 index-only TX pages: 91 standalone waterbodies, 3 group/special pages, 725 rule sections, 30 section templates |
+
 ## Existing records
 
 | Record | Scope |
 | --- | --- |
 | [`2026-12-03-tx.md`](./2026-12-03-tx.md) | TX statewide (16) + Lake Fork (12), 2026-09-01 to 2027-08-31 |
+| [`2026-12-03-tx-toledo-bend.md`](./2026-12-03-tx-toledo-bend.md) | Toledo Bend (12) |
+| [`2026-12-03-tx-sam-rayburn.md`](./2026-12-03-tx-sam-rayburn.md) | Sam Rayburn (12) |
+| [`2026-12-03-tx-texoma.md`](./2026-12-03-tx-texoma.md) | Lake Texoma (17) |
+| [`2026-12-03-tx-conroe.md`](./2026-12-03-tx-conroe.md) | Lake Conroe (13) |
+| [`2026-12-03-tx-exception-waters.md`](./2026-12-03-tx-exception-waters.md) | Caddo (10), Livingston (11), Sabine River (12), Community Fishing Lakes (14), Falcon (12); amended 2026-12-04 for evidence provenance |
+| [`2026-12-04-tx-batch-waterbodies.md`](./2026-12-04-tx-batch-waterbodies.md) | 91 standalone waterbodies promoted as draft (1,197 sets); zero harness gate failures; Southeast Texas group page and the two State Parks pages excluded |
+| [`2026-12-04-tx-keeper-spotcheck.md`](./2026-12-04-tx-keeper-spotcheck.md) | Keeper spot checks for 101 waterbodies (91 draft + 10 published), 5,658 decisions, 0 boundary failures; 5 geographic-zone pages held; Red River May closure and statewide snapshot resolved |

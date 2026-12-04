@@ -1,0 +1,327 @@
+waterbody:
+  id: tx-sabine-river
+  state: TX
+  name: Sabine River
+  official_water_id: '1512'
+  type: river
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1512
+snapshot:
+  url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1512
+  fetched_at: '2026-12-03T15:03:08.855Z'
+  sha256: 6be00da3f27cc2b6c98d7c82d949902336c5506d4d1c7658ddd5b103334be625
+sets:
+- id: tx-sabine-river-largemouth-bass
+  species_id: largemouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: &id001
+    from: '2026-09-01'
+    to: '2027-08-31'
+  variants:
+  - id: tx-sabine-river-largemouth-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Sabine River > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Sabine River > Black bass > dd
+  status: published
+  verified: &id002
+    at: '2026-12-03'
+    by: source-crosscheck
+- id: tx-sabine-river-smallmouth-bass
+  species_id: smallmouth-bass
+  species_group: black_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-smallmouth-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Sabine River > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Sabine River > Black bass > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-spotted-bass
+  species_id: spotted-bass
+  species_group: black_bass
+  covers_species_ids:
+  - guadalupe-bass
+  - alabama-bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-spotted-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: black_bass
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
+      locator: Sabine River > Black bass > dd
+    - field_path: variants[0].bag.daily
+      quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
+      locator: Sabine River > Black bass > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-carp
+  species_id: common-carp
+  species_group: other
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-carp:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: null
+      note: No limit
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: There is no minimum length limit or daily bag limit for common carp.
+      locator: Sabine River > Carp > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-catfish-channel
+  species_id: catfish-channel
+  species_group: catfish
+  covers_species_ids:
+  - catfish-blue
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-catfish-channel:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+      combination_key: channel_catfish
+      note: Only 10 may be 20 inches or greater.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+      locator: Sabine River > Catfish > dd
+    - field_path: variants[0].size
+      quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+      locator: Sabine River > Catfish > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-catfish-flathead
+  species_id: catfish-flathead
+  species_group: catfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-catfish-flathead:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
+      locator: Sabine River > Catfish > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-crappie
+  species_id: crappie
+  species_group: crappie
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-crappie:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+      combination_key: crappie
+    size:
+      min: 10
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination.
+      locator: Sabine River > Crappie > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-gar-alligator
+  species_id: gar-alligator
+  species_group: gar
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-gar-alligator:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 1
+    size:
+      min: null
+      unit: in
+    reporting: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+    notes: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: For alligator gar, daily bag limit is 1 fish of any size. No bag limits on other species of gar.
+      locator: Sabine River > Gar > dd
+    - field_path: variants[0].reporting
+      quote: All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online.
+      locator: Sabine River > Gar > dd
+    - field_path: variants[0].notes
+      quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
+      locator: Sabine River > Gar > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-sunfish
+  species_id: sunfish
+  species_group: sunfish
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-sunfish:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: null
+      note: No limit
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
+      locator: Sabine River > Sunfish > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-trout
+  species_id: trout
+  species_group: trout
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-trout:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      combination_key: trout
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
+      locator: Sabine River > Trout > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-white-bass
+  species_id: white-bass
+  species_group: temperate_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-white-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 25
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For white bass, no MLL and daily bag = 25.
+      locator: Sabine River > White bass > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-striped-bass
+  species_id: striped-bass
+  species_group: temperate_bass
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-striped-bass:default
+    conditions:
+      date_window: year_round
+    bag:
+      daily: 5
+      note: Only 2 striped bass 30 inches or greater may be retained each day.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For striped bass, no MLL, daily bag = 5, and only 2 striped bass, 30 inches or greater, may be retained each day.
+      locator: Sabine River > Striped bass and their Hybrids > dd
+  status: published
+  verified: *id002

@@ -83,6 +83,7 @@ sets:
   - id: tx-toledo-bend-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
+    covers_species_ids: [guadalupe-bass, alabama-bass]
     state: TX
     scope: waterbody
     waterbody_id: tx-toledo-bend
@@ -116,6 +117,7 @@ sets:
       at: 2026-12-03
       by: source-crosscheck
   - id: tx-toledo-bend-carp
+    species_id: common-carp
     species_group: other
     state: TX
     scope: waterbody
@@ -145,6 +147,7 @@ sets:
   - id: tx-toledo-bend-catfish-channel
     species_id: catfish-channel
     species_group: catfish
+    covers_species_ids: [catfish-blue]
     state: TX
     scope: waterbody
     waterbody_id: tx-toledo-bend
@@ -170,6 +173,40 @@ sets:
             locator: Toledo Bend > Catfish > dd
           - field_path: variants[0].size
             quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+            locator: Toledo Bend > Catfish > dd
+    status: published
+    verified:
+      at: 2026-12-03
+      by: source-crosscheck
+  - id: tx-toledo-bend-catfish-flathead
+    species_id: catfish-flathead
+    species_group: catfish
+    state: TX
+    scope: waterbody
+    waterbody_id: tx-toledo-bend
+    source_id: tx-tpwd-waterbody
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-toledo-bend-catfish-flathead:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 10
+          possession: 10
+        size:
+          min: 18
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.
+            locator: Toledo Bend > Catfish > dd
+          - field_path: variants[0].bag.daily
+            quote: For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.
+            locator: Toledo Bend > Catfish > dd
+          - field_path: variants[0].bag.possession
+            quote: For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.
             locator: Toledo Bend > Catfish > dd
     status: published
     verified:

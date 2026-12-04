@@ -75,6 +75,7 @@ sets:
   - id: tx-conroe-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
+    covers_species_ids: [guadalupe-bass, alabama-bass]
     state: TX
     scope: waterbody
     waterbody_id: tx-conroe
@@ -104,6 +105,7 @@ sets:
       at: 2026-12-03
       by: source-crosscheck
   - id: tx-conroe-carp
+    species_id: common-carp
     species_group: other
     state: TX
     scope: waterbody
@@ -133,6 +135,7 @@ sets:
   - id: tx-conroe-catfish-channel
     species_id: catfish-channel
     species_group: catfish
+    covers_species_ids: [catfish-blue]
     state: TX
     scope: waterbody
     waterbody_id: tx-conroe

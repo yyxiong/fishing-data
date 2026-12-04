@@ -1,0 +1,19 @@
+entries:
+  - id: 2026-12-04-tx-species-profiles
+    date: "2026-12-04"
+    state: TX
+    type: structure
+    summary: Added site-side identification points for all 21 Texas species pages and public-domain Wikimedia Commons photos with credit and source links for six popular species; no regulation sets changed.
+    status: published
+  - id: 2026-12-04-tx-evidence-provenance
+    date: "2026-12-04"
+    state: TX
+    type: correction
+    summary: Corrected Sabine River and Falcon alligator gar evidence, removed an unsupported Sabine nighttime note, split the statewide gar note into contiguous quotes, refreshed the statewide snapshot, and added automated evidence and snapshot verification.
+    status: published
+  - id: 2026-12-04-tx-draft-waterbodies
+    date: "2026-12-04"
+    state: TX
+    type: import
+    summary: Imported 91 standalone Texas waterbodies as draft regulation sets (1,197 sets) after a section-level source cross-check; nothing was published and the build still ships 141 sets.
+    status: draft

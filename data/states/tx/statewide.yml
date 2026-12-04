@@ -1,8 +1,8 @@
 state: TX
 snapshot:
   url: https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits
-  fetched_at: 2026-12-03T08:00:37.884Z
-  sha256: 1fbc6dc6c2fc25c124656fb6fd9dfcef010a0e60fa8427075d6f9c08a0ad492f
+  fetched_at: 2026-12-04T02:14:40.348Z
+  sha256: 7a356fe902262c25bdf313e5ac54115b40dfbced6c24134c7a466be9b24072cc
 sets:
   - id: tx-statewide-largemouth-bass
     species_id: largemouth-bass
@@ -32,7 +32,7 @@ sets:
             locator: Largemouth bass > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-smallmouth-bass
     species_id: smallmouth-bass
@@ -62,11 +62,12 @@ sets:
             locator: Smallmouth bass > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-spotted-bass
     species_id: spotted-bass
     species_group: black_bass
+    covers_species_ids: [guadalupe-bass, alabama-bass]
     state: TX
     scope: statewide
     source_id: tx-tpwd-freshwater-bag-length-limits
@@ -92,11 +93,12 @@ sets:
             locator: Spotted, Guadalupe & Alabama bass > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-striped-bass
     species_id: striped-bass
     species_group: temperate_bass
+    covers_species_ids: [hybrid-striped-bass]
     state: TX
     scope: statewide
     source_id: tx-tpwd-freshwater-bag-length-limits
@@ -129,7 +131,7 @@ sets:
             locator: Striped & Hybrid Striped bass > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-white-bass
     species_id: white-bass
@@ -158,7 +160,7 @@ sets:
             locator: White bass > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-yellow-bass
     species_id: yellow-bass
@@ -188,11 +190,12 @@ sets:
             locator: Yellow bass > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-catfish-channel
     species_id: catfish-channel
     species_group: catfish
+    covers_species_ids: [catfish-blue]
     state: TX
     scope: statewide
     source_id: tx-tpwd-freshwater-bag-length-limits
@@ -219,7 +222,7 @@ sets:
             locator: "Catfish: Channel, blue, their hybrids & subspecies > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-catfish-flathead
     species_id: catfish-flathead
@@ -248,7 +251,7 @@ sets:
             locator: "Catfish: Flathead > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-crappie
     species_id: crappie
@@ -279,7 +282,7 @@ sets:
             locator: "Crappie: White, black, their hybrids & subspecies > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-gar-alligator
     species_id: gar-alligator
@@ -309,11 +312,17 @@ sets:
             quote: "Minimum Length: None"
             locator: "Gar: Alligator > dl"
           - field_path: variants[0].notes
-            quote: "Possession Limit Exception: Falcon Reservoir; Restrictions for Spawning Gar: Certain areas may be temporarily closed to fishing when optimum spawning conditions occur.; Release Restrictions: Gar may not be released back into the water after being taken with lawful archery equipment."
+            quote: "Possession Limit Exception: Falcon Reservoir"
+            locator: "Gar: Alligator > dl"
+          - field_path: variants[0].notes
+            quote: "Restrictions for Spawning Gar: Certain areas may be temporarily closed to fishing when optimum spawning conditions occur."
+            locator: "Gar: Alligator > dl"
+          - field_path: variants[0].notes
+            quote: "Release Restrictions: Gar may not be released back into the water after being taken with lawful archery equipment."
             locator: "Gar: Alligator > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-paddlefish
     species_id: paddlefish
@@ -337,7 +346,7 @@ sets:
             locator: Paddlefish > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-saugeye
     species_id: saugeye
@@ -367,7 +376,7 @@ sets:
             locator: Saugeye > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-shad
     species_id: shad
@@ -397,7 +406,7 @@ sets:
             locator: "Shad: Gizzard & threadfin > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-sunfish
     species_id: sunfish
@@ -427,7 +436,7 @@ sets:
             locator: "Sunfish: various including bluegill, redear, green, warmouth & longear > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-trout
     species_id: trout
@@ -457,7 +466,7 @@ sets:
             locator: "Trout: Rainbow & brown > dl"
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck
   - id: tx-statewide-walleye
     species_id: walleye
@@ -487,5 +496,5 @@ sets:
             locator: Walleye > dl
     status: published
     verified:
-      at: 2026-12-03
+      at: 2026-12-04
       by: source-crosscheck

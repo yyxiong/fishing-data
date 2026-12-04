@@ -10,7 +10,6 @@ species:
   - id: spotted-bass
     common: Spotted Bass
     scientific: Micropterus punctulatus
-    aliases: [Guadalupe bass, Alabama bass]
     group: black_bass
   - id: guadalupe-bass
     common: Guadalupe Bass
@@ -40,7 +39,6 @@ species:
   - id: catfish-channel
     common: Channel Catfish
     scientific: Ictalurus punctatus
-    aliases: [Blue catfish]
     group: catfish
   - id: catfish-blue
     common: Blue Catfish
@@ -81,6 +79,15 @@ species:
     scientific: Dorosoma cepedianum / D. petenense
     aliases: [Gizzard shad, Threadfin shad]
     group: shad
+  - id: common-carp
+    common: Common Carp
+    scientific: Cyprinus carpio
+    group: other
+  - id: red-drum
+    common: Red Drum
+    scientific: Sciaenops ocellatus
+    aliases: [Redfish]
+    group: other
   - id: sunfish
     common: Sunfish
     scientific: Lepomis spp.
