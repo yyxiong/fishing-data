@@ -2,7 +2,7 @@
 
 Normalized, source-linked US fishing regulations data, built to be consumed by static sites and client-side tools (regulation finder, keeper checker, printable cards).
 
-**Status: Texas only. Statewide and Lake Fork records for the 2026-09-01 to 2027-08-31 season are published after source cross-check; all other waterbodies are index-only.** Nothing here is legal advice or an official publication. Always defer to the state agency.
+**Status: Texas only. 141 records are published for the 2026-09-01 to 2027-08-31 season: 16 statewide sets plus 125 local sets across ten curated waterbodies (Lake Fork, Toledo Bend, Sam Rayburn, Texoma, Conroe, Caddo, Livingston, Sabine River, Community Fishing Lakes, and Falcon). Another 1,197 reviewed draft sets now cover 91 additional standalone waterbodies; they are promoted into `data/states/tx/waterbodies/` but not published, so the build still ships 141 sets. The Southeast Texas group page and the two State Parks pages remain index-only, and any waterbody without a published local set keeps failing closed for uncovered species.** Nothing here is legal advice or an official publication. Always defer to the state agency.
 
 ## Why this repo exists
 
@@ -23,6 +23,7 @@ data/
   changelog/                  # user-facing change entries
 docs/
   data-model.md               # field reference and validation rules
+  fetch-verify-methodology.md # fetch, cross-check, evidence verification, publication gate
   publishing.md               # publication runbook, refresh hazard, rollback
   verification/               # per-review verification records + template
 src/
@@ -30,6 +31,7 @@ src/
   load.ts                     # YAML -> typed dataset
   validate.ts                 # cross-file invariants (the publish gate)
   parse/                      # L1 HTML parsers for TPWD
+  audit/                      # read-only coverage audit for index-only waterbodies
   fetch/                      # polite fetch + raw snapshot hashing
   build.ts                    # deterministic dist/data/*.json
   diff.ts                     # field-level diff
@@ -55,6 +57,31 @@ npm run fetch:tx
 npm run parse:tx
 npm run build
 ```
+
+After a fetch, inspect one waterbody section-by-section and re-verify published evidence:
+
+```bash
+npm run source:sections -- --water 0128
+npm run verify:data
+```
+
+`verify:data` runs schema validation plus the snapshot/evidence checker. See [`docs/fetch-verify-methodology.md`](docs/fetch-verify-methodology.md) and the project skill at [`.qoder/skills/fetch-verify-regulations/`](.qoder/skills/fetch-verify-regulations/SKILL.md).
+
+Audit the remaining index-only waterbodies before curating them:
+
+```bash
+npm run audit:coverage -- --state tx --fetch --report docs/verification/2026-12-04-tx-coverage-audit.md
+```
+
+The audit is read-only. It fetches official waterbody pages into gitignored `raw/`, groups sections by rule fingerprint, compares numeric/flag signatures with the statewide page, and writes a Markdown report plus JSON detail under `raw/`. It does not publish data. See [`docs/verification/2026-12-04-tx-coverage-audit.md`](docs/verification/2026-12-04-tx-coverage-audit.md).
+
+Generate complete draft proposals for every index-only waterbody in one pass:
+
+```bash
+npm run parse:complete -- --all --write
+```
+
+The complete parser models every recognized official section (black bass, catfish, crappie, carp, drum, gar, gear, shad, striped bass, sunfish, trout, walleye, white bass, and informational notes) into structured `draft` sets with field-level evidence. It writes only to `raw/<state>/parsed/waterbodies/`, never to `data/`. Current result: 92 proposals covering 1,208 draft sets from 94 indexed pages. Of the three group pages, Southeast Texas yields sets but is excluded from waterbody promotion, and State Parks and Sections of Rivers within State Parks have no harvest sets. Proposals are review material, not published data.
 
 `npm run refresh` runs fetch, parse (`--write`), validate and build in one pass. The manual workflow `.github/workflows/refresh.yml` does the same in CI and commits `data/` only.
 
@@ -86,7 +113,7 @@ npx tsx src/cli.ts build --include-draft
 ```
 discover -> fetch (polite, identified UA, rate limited)
          -> raw snapshot (private, sha256 + fetched_at)
-         -> parse (L1 HTML; waterbody prose stays draft)
+         -> parse (structured waterbody sections; outputs stay draft)
          -> zod + cross-file invariants
          -> human diff review
          -> status=published
@@ -94,14 +121,15 @@ discover -> fetch (polite, identified UA, rate limited)
 ```
 
 - **L1 parser** covers the statewide limits page and the exceptions list.
-- **Waterbody prose** is captured into `draft` records with verbatim evidence; numeric fields are curated manually after review. Seasonal windows are detected and flagged, never silently collapsed.
+- **Complete waterbody parser** models all recognized official sections into structured `draft` sets with field-level evidence. Unknown headings, ambiguous prose, and group pages are warned, not guessed. Seasonal windows are detected and split explicitly, never silently collapsed.
 - **Fail closed**: validation errors block `npm run build`; a drop in statewide set count aborts `parse` unless `--allow-structural-change` is passed. Upstream structure changes surface as warnings and must be reviewed before publishing.
 
 ## Documentation
 
 - [`docs/data-model.md`](docs/data-model.md) — YAML/JSON field reference, date-window and size semantics, validation rules.
+- [`docs/fetch-verify-methodology.md`](docs/fetch-verify-methodology.md) — official-source fetch and accuracy-verification method.
 - [`docs/publishing.md`](docs/publishing.md) — publication gate, step-by-step runbook, refresh hazard, rollback.
-- [`docs/verification/`](docs/verification/) — review records and the template for future ones.
+- [`docs/verification/`](docs/verification/) — review records, coverage audit, and the template for future records.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — local setup, change workflow, PR checklist.
 
 ## Data model

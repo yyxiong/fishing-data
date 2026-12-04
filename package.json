@@ -15,8 +15,13 @@
     "build": "tsx src/cli.ts build",
     "fetch:tx": "tsx src/cli.ts fetch --state tx",
     "parse:tx": "tsx src/cli.ts parse --state tx --write",
+    "parse:complete": "tsx src/parse/complete-cli.ts",
     "refresh": "tsx src/cli.ts refresh --state tx --write",
-    "diff": "tsx src/cli.ts diff"
+    "diff": "tsx src/cli.ts diff",
+    "source:sections": "tsx .qoder/skills/fetch-verify-regulations/scripts/show-source-sections.ts",
+    "verify:evidence": "tsx .qoder/skills/fetch-verify-regulations/scripts/verify-evidence.ts",
+    "verify:data": "npm run validate && npm run verify:evidence",
+    "audit:coverage": "tsx src/audit/cli.ts"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

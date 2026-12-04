@@ -14,6 +14,10 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 | `data/sources/<id>.yml` | Source registry: publisher, URL or URL pattern, snapshot hash |
 | `data/changelog/YYYY-MM-DD.yml` | User-facing changelog entries |
 
+## Waterbody names
+
+`name` is the waterbody's TPWD detail-page H1 (for example, "Tucker"). `aliases` holds the label from the TPWD exceptions index when it differs (for example, "Tucker Lake"). Keep scope sentences out of `name`; store them in `page_notes` or rule notes instead. The site displays the longest of `name` and `aliases`, so the fuller list label stays visible while the canonical H1 remains the stable id source.
+
 ## RegulationSet
 
 A set is one species (or group) x scope x effective window. Units of publication and of the keeper checker are the **variant**, not the set.
@@ -27,12 +31,13 @@ A set is one species (or group) x scope x effective window. Units of publication
 | `water_type` | no | Mirrors waterbody meta; mismatch is a warning |
 | `species_id` | one of species | Must exist in the species catalog |
 | `species_group` | one of group | Used when the source states a group rule (e.g. "all black bass") |
+| `covers_species_ids` | no | Extra catalog species covered by a combined rule (e.g. blue catfish under a channel/blue set). Must not repeat `species_id`. |
 | `effective.from` / `.to` | yes | ISO `YYYY-MM-DD`, inclusive, `from <= to` |
 | `status` | yes | `draft` or `published` |
 | `source_id` | yes | Must exist in the source registry |
 | `verified.at` / `.by` | published | Required for `published`; `by` records the review method |
 | `variants` | yes | At least one |
-| `aliases` | no | Extra species names this set covers (e.g. "Hybrid striped bass") |
+| `aliases` | no | Alternate names for display/review. Use `covers_species_ids` for rule coverage. |
 | `page` | no | Site page hints: slug, aliases, `page_value_score` |
 
 A set must define at least one of `species_id` or `species_group`. A `statewide` set must not have `waterbody_id`; a `waterbody` set must have one.
@@ -43,7 +48,7 @@ A set must define at least one of `species_id` or `species_group`. A `statewide`
 | --- | --- |
 | `id` | Unique inside the set. Convention: `<set-id>:default` or `<set-id>:<season>` |
 | `conditions.date_window` | `year_round`, `MM-DD..MM-DD`, or `MM-DD..MM-last` |
-| `conditions.gear` / `.bait` / `.angler_type` | Captured for future use; **not evaluated** by the keeper checker yet |
+| `conditions.gear` / `.bait` / `.angler_type` | Surfaced on rule pages and keeper details; informational, not evaluated as decision conditions |
 | `size` | See size semantics below |
 | `bag` | See bag semantics below |
 | `season` | Free-form type + dates, for display when a date window is not modeled |
@@ -64,6 +69,7 @@ A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `note
 ### Size semantics
 
 - `min` / `max`: one-sided bounds, inclusive. A fish exactly at the bound is retainable.
+- `max_exclusive: true` (requires `max`): the maximum is exclusive, so a fish exactly at `max` must be released. Use for source language such as "less than 48 inches".
 - `slot_min` / `slot_max`: a protected slot. The **interior** (`slot_min < length < slot_max`) must be released; both boundaries are retainable.
 - `slot_*` and `min`/`max` are mutually exclusive.
 - `unit` is `in` or `cm`; `note` carries source caveats (e.g. "only one fish 24 in or larger").
@@ -110,6 +116,7 @@ Errors block `npm run build`. Warnings are reported but do not block.
 | Duplicate waterbody name in an index | warning |
 | Size mixes `slot_*` with `min`/`max` | schema error |
 | `slot_min >= slot_max` or `min >= max` | schema error |
+| `max_exclusive` without `max` | schema error |
 | Malformed `date_window` or `effective` | schema error |
 | Source without `url`/`url_pattern`, or pattern without `{water_id}` | schema error |
 

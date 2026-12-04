@@ -27,22 +27,23 @@ A set may be `published` only when all of the following are true:
 | --- | --- |
 | State | TX |
 | Season | 2026-09-01 to 2027-08-31 |
-| Published sets | 80 (16 statewide + 12 Lake Fork + 11 Toledo Bend + 12 Sam Rayburn + 16 Texoma + 13 Conroe) |
+| Published sets | 141 (16 statewide + 125 local across ten waterbodies) |
 | Verified | 2026-12-03, `source-crosscheck` |
 | Records | `docs/verification/2026-12-03-tx*.md` (statewide and one per waterbody) |
-| Waterbodies with local rules | 5 (Lake Fork, Toledo Bend, Sam Rayburn, Texoma, Conroe) |
-| Index-only waterbodies | 99 (statewide fallback) |
+| Waterbodies with local rules | 10 (Lake Fork, Toledo Bend, Sam Rayburn, Texoma, Conroe, Caddo, Livingston, Sabine River, Community Fishing Lakes, Falcon) |
+| Index-only waterbodies | 94 (keeper fails closed; no statewide fallback) |
 
 ## Procedure
 
-Work from the repo root. Do not skip the diff review.
+The full accuracy method is in [`docs/fetch-verify-methodology.md`](./fetch-verify-methodology.md). Work from the repo root. Do not skip the diff review.
 
 ```bash
 # 0. Snapshot or re-check the official pages
 npx tsx src/cli.ts fetch --state tx
 npx tsx src/cli.ts fetch --state tx --water 0433
 
-# 1. Parse as a dry run and read every warning
+# 1. Read the source sections, then parse as a dry run and read every warning
+npm run source:sections -- --water 0433
 npx tsx src/cli.ts parse --state tx
 npx tsx src/cli.ts parse --state tx --water 0433
 
@@ -56,12 +57,15 @@ npx tsx src/cli.ts diff --base /path/to/previous/data
 #      by: source-crosscheck
 #    and confirm each variant's evidence quote and locator
 
-# 4. Record the review
+# 4. Verify published evidence against the raw snapshots
+npm run verify:data
+
+# 5. Record the review
 #    docs/verification/<date>-<state>.md  (see docs/verification/README.md)
 
-# 5. Add a changelog entry with status: published
+# 6. Add a changelog entry with status: published
 
-# 6. Validate and build
+# 7. Validate and build
 npm run typecheck
 npm test
 npm run validate
@@ -111,6 +115,7 @@ Corrections must land in the YAML **and** in the parser or fixture that produced
 
 ## Adding a waterbody
 
+0. Check the latest coverage audit (`docs/verification/`) and its template clusters so you review an existing rule pattern instead of starting from a blank page.
 1. Confirm the waterbody is in `data/states/<code>/waterbodies/index.yml`; add it from the official exceptions list if missing.
 2. `npx tsx src/cli.ts fetch --state tx --water <official-id>`
 3. `npx tsx src/cli.ts parse --state tx --water <official-id>` and review warnings.

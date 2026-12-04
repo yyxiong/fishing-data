@@ -33,6 +33,23 @@ export function validateDataset(ds: Dataset): Issue[] {
     if (set.species_id && !ds.species.has(set.species_id)) {
       error(`${where}.species_id`, `unknown species ${set.species_id}`, origin);
     }
+    const coveredIds = new Set<string>();
+    for (const speciesId of set.covers_species_ids ?? []) {
+      if (coveredIds.has(speciesId)) {
+        error(`${where}.covers_species_ids`, `duplicate covered species ${speciesId}`, origin);
+      }
+      coveredIds.add(speciesId);
+      if (!ds.species.has(speciesId)) {
+        error(`${where}.covers_species_ids`, `unknown covered species ${speciesId}`, origin);
+      }
+      if (speciesId === set.species_id) {
+        error(
+          `${where}.covers_species_ids`,
+          `covered species ${speciesId} duplicates species_id`,
+          origin,
+        );
+      }
+    }
 
     if (set.scope === "waterbody") {
       const meta = set.waterbody_id ? ds.waterbodies.get(set.waterbody_id) : undefined;
@@ -109,6 +126,26 @@ export function validateDataset(ds: Dataset): Issue[] {
     for (const sourceId of state.source_ids ?? []) {
       if (!ds.sources.has(sourceId)) {
         error(`${state.code}.source_ids`, `unknown source ${sourceId}`);
+      }
+    }
+  }
+
+  const exactScopes = new Map<string, string>();
+  for (const { set } of ds.setEntries) {
+    if (!set.species_id) continue;
+    const key = `${set.state}|${set.scope}|${set.waterbody_id ?? ""}|${set.species_id}`;
+    if (!exactScopes.has(key)) exactScopes.set(key, set.id);
+  }
+  for (const { set, origin } of ds.setEntries) {
+    for (const speciesId of set.covers_species_ids ?? []) {
+      const key = `${set.state}|${set.scope}|${set.waterbody_id ?? ""}|${speciesId}`;
+      const exact = exactScopes.get(key);
+      if (exact) {
+        error(
+          `${set.id}.covers_species_ids`,
+          `species ${speciesId} already has exact set ${exact} at the same scope`,
+          origin,
+        );
       }
     }
   }

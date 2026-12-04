@@ -103,6 +103,7 @@ export const sizeSchema = z
   .object({
     min: z.number().min(0).max(100).nullable().optional(),
     max: z.number().min(0).max(100).nullable().optional(),
+    max_exclusive: z.boolean().optional(),
     slot_min: z.number().min(0).max(100).nullable().optional(),
     slot_max: z.number().min(0).max(100).nullable().optional(),
     unit,
@@ -123,6 +124,12 @@ export const sizeSchema = z
     }
     if (v.min != null && v.max != null && v.min >= v.max) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "min must be < max" });
+    }
+    if (v.max_exclusive && v.max == null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "max_exclusive requires max",
+      });
     }
   });
 
@@ -192,6 +199,7 @@ export const regulationSetSchema = z
     water_type: waterType.optional(),
     species_id: z.string().min(1).optional(),
     species_group: speciesGroup.optional(),
+    covers_species_ids: z.array(z.string().min(1)).optional(),
     effective: effectiveSchema,
     status,
     source_id: z.string().min(1),
@@ -268,10 +276,19 @@ export const waterbodyIndexFileSchema = z
   })
   .strict();
 
+export const pageNoteSchema = z
+  .object({
+    heading: z.string().min(1),
+    category: z.string().min(1),
+    text: z.string().min(1),
+  })
+  .strict();
+
 export const waterbodyFileSchema = z
   .object({
     waterbody: waterbodyMetaSchema,
     snapshot: snapshotSchema.optional(),
+    page_notes: z.array(pageNoteSchema).optional(),
     sets: z.array(regulationSetSchema),
   })
   .strict();
@@ -320,6 +337,7 @@ export type Conditions = z.infer<typeof conditionsSchema>;
 export type Variant = z.infer<typeof variantSchema>;
 export type RegulationSet = z.infer<typeof regulationSetSchema>;
 export type WaterbodyMeta = z.infer<typeof waterbodyMetaSchema>;
+export type PageNote = z.infer<typeof pageNoteSchema>;
 export type Species = z.infer<typeof speciesSchema>;
 export type State = z.infer<typeof stateSchema>;
 export type ChangelogEntry = z.infer<typeof changelogEntrySchema>;

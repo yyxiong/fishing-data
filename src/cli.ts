@@ -282,6 +282,9 @@ async function cmdParse(values: CliValues): Promise<void> {
     writeYaml(outFile, {
       waterbody: waterbodyOutput.waterbody,
       snapshot: waterbodySnapshot,
+      ...(waterbodyOutput.page_notes.length > 0
+        ? { page_notes: waterbodyOutput.page_notes }
+        : {}),
       sets: waterbodyOutput.sets,
     });
     console.log(`wrote ${outFile}`);
