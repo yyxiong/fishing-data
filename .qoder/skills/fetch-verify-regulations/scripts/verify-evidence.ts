@@ -47,6 +47,7 @@ const WATERBODY_SOURCE = "tx-tpwd-waterbody";
 const DATA = path.join(ROOT, "data", "states", STATE);
 const RAW = path.join(ROOT, "raw", STATE);
 const strictSnapshot = process.argv.includes("--strict-snapshot");
+const includeDraft = process.argv.includes("--include-draft");
 
 function sha256(value: string): string {
   return crypto.createHash("sha256").update(value).digest("hex");
@@ -92,6 +93,7 @@ const failures: string[] = [];
 const warnings: string[] = [];
 let filesChecked = 0;
 let publishedSets = 0;
+let draftSets = 0;
 let quotesChecked = 0;
 let quotesMissing = 0;
 
@@ -133,9 +135,14 @@ function checkSets(
   rawForSource: (sourceId: string | undefined) => string | undefined,
 ): void {
   for (const set of sets) {
-    if (set.status !== "published") continue;
-    publishedSets += 1;
-    if (!set.verified) {
+    if (set.status === "published") publishedSets += 1;
+    else if (set.status === "draft") {
+      if (!includeDraft) continue;
+      draftSets += 1;
+    } else {
+      continue;
+    }
+    if (set.status === "published" && !set.verified) {
       warnings.push(`${label} > ${set.id ?? "<set>"}: published without verified metadata`);
     }
     const rawFile = rawForSource((set as RegulationSet & { source_id?: string }).source_id);
@@ -154,7 +161,9 @@ function checkSets(
     }
     const allEvidence = evidenceOf(set);
     if (allEvidence.length === 0) {
-      failures.push(`${label} > ${set.id ?? "<set>"}: published without evidence quotes`);
+      failures.push(
+        `${label} > ${set.id ?? "<set>"}: ${set.status ?? "unknown"} set without evidence quotes`,
+      );
       continue;
     }
     for (const { variant, evidence } of allEvidence) {
@@ -238,8 +247,11 @@ function main(): void {
     process.exit(1);
   }
 
+  const statusSummary = includeDraft
+    ? `${publishedSets} published + ${draftSets} draft sets`
+    : `${publishedSets} published sets`;
   console.log(
-    `OK: ${filesChecked} files, ${publishedSets} published sets, ${quotesChecked} evidence quotes found in current raw snapshots.`,
+    `OK: ${filesChecked} files, ${statusSummary}, ${quotesChecked} evidence quotes found in current raw snapshots.`,
   );
   if (warnings.length > 0) {
     console.log(

@@ -58,7 +58,7 @@ Read every warning. Do not use `--write` until the section model and numeric val
 - Do not infer coverage from aliases.
 - Use `max_exclusive: true` for "less than N" rules; plain `max` is inclusive.
 - Keep numeric sublimits in `bag.note`; the checker evaluates one fish at a time.
-- Store gear/bait/angler restrictions in `conditions`; they are surfaced but not evaluated.
+- Store gear/bait/angler restrictions in `conditions`. Mark `decision_impact: blocking` when the condition can change whether harvest is allowed; leave other conditions advisory.
 - If the source does not state a rule for a species, leave it uncovered and document the fallback.
 
 ### 5. Verify evidence and snapshots
@@ -67,7 +67,7 @@ Read every warning. Do not use `--write` until the section model and numeric val
 npm run verify:data
 ```
 
-The bundled verifier checks every published set's evidence quote against the raw snapshot selected by its `source_id`, and compares each YAML snapshot hash with the raw file.
+The bundled verifier checks every included set's evidence quote against the raw snapshot selected by its `source_id`, and compares each YAML snapshot hash with the raw file. `verify:data` runs it with `--include-draft`, so both published and draft sets are gated; a draft cannot be committed without evidence quotes. Add `--include-draft` when running `verify:evidence` directly.
 
 ```sh
 npm run verify:evidence -- --strict-snapshot
@@ -123,3 +123,4 @@ The verifier maps `tx-tpwd-waterbody` to the waterbody snapshot and `tx-tpwd-fre
 - Keep unverified sets `draft`; index-only waterbodies stay fail-closed.
 - Do not backdate verification or silently rewrite old records.
 - When coverage is missing, surface the gap rather than guessing.
+- Check the executive orders index and alligator gar closure page on each refresh. Add a notice only when it names an indexed waterbody (or is statewide), has a verbatim quote, and carries a date range; keep unrelated WMA or saltwater orders out until those waters are modeled.

@@ -2,7 +2,7 @@
 
 Normalized, source-linked US fishing regulations data, built to be consumed by static sites and client-side tools (regulation finder, keeper checker, printable cards).
 
-**Status: Texas only. 141 records are published for the 2026-09-01 to 2027-08-31 season: 16 statewide sets plus 125 local sets across ten curated waterbodies (Lake Fork, Toledo Bend, Sam Rayburn, Texoma, Conroe, Caddo, Livingston, Sabine River, Community Fishing Lakes, and Falcon). Another 1,197 reviewed draft sets now cover 91 additional standalone waterbodies; they are promoted into `data/states/tx/waterbodies/` but not published, so the build still ships 141 sets. The Southeast Texas group page and the two State Parks pages remain index-only, and any waterbody without a published local set keeps failing closed for uncovered species.** Nothing here is legal advice or an official publication. Always defer to the state agency.
+**Status: Texas only. 1,338 records are published for the 2026-09-01 to 2027-08-31 season: 16 statewide sets plus 1,322 local sets across 101 waterbodies (ten originally curated waters plus 91 standalone waterbodies promoted after a full evidence and keeper review on 2026-12-04). The Southeast Texas group page and the two State Parks pages remain index-only, and any species not covered by a published statewide or local set keeps failing closed.** Nothing here is legal advice or an official publication. Always defer to the state agency.
 
 ## Why this repo exists
 
@@ -15,6 +15,7 @@ data/
   states/tx/
     state.yml                 # state meta, effective window, possession multiplier
     statewide.yml             # statewide limits (generated from TPWD, published after cross-check)
+    notices.yml               # dated closures, emergency orders, and restrictions
     waterbodies/
       index.yml               # official water ids from the exceptions list
       lake-fork.yml           # waterbody rules (curated, published after cross-check)
@@ -65,7 +66,7 @@ npm run source:sections -- --water 0128
 npm run verify:data
 ```
 
-`verify:data` runs schema validation plus the snapshot/evidence checker. See [`docs/fetch-verify-methodology.md`](docs/fetch-verify-methodology.md) and the project skill at [`.qoder/skills/fetch-verify-regulations/`](.qoder/skills/fetch-verify-regulations/SKILL.md).
+`verify:data` runs schema validation plus the snapshot/evidence checker; the evidence gate includes both published and draft sets, so a new draft cannot enter the repository without source quotes. See [`docs/fetch-verify-methodology.md`](docs/fetch-verify-methodology.md) and the project skill at [`.qoder/skills/fetch-verify-regulations/`](.qoder/skills/fetch-verify-regulations/SKILL.md).
 
 Audit the remaining index-only waterbodies before curating them:
 
@@ -81,7 +82,7 @@ Generate complete draft proposals for every index-only waterbody in one pass:
 npm run parse:complete -- --all --write
 ```
 
-The complete parser models every recognized official section (black bass, catfish, crappie, carp, drum, gar, gear, shad, striped bass, sunfish, trout, walleye, white bass, and informational notes) into structured `draft` sets with field-level evidence. It writes only to `raw/<state>/parsed/waterbodies/`, never to `data/`. Current result: 92 proposals covering 1,208 draft sets from 94 indexed pages. Of the three group pages, Southeast Texas yields sets but is excluded from waterbody promotion, and State Parks and Sections of Rivers within State Parks have no harvest sets. Proposals are review material, not published data.
+The complete parser models every recognized official section (black bass, catfish, crappie, carp, drum, gar, gear, shad, striped bass, sunfish, trout, walleye, white bass, and informational notes) into structured `draft` sets with field-level evidence. It writes only to `raw/<state>/parsed/waterbodies/`, never to `data/`. Current result: 92 proposals covering 1,208 sets from 94 indexed pages. After review, 1,197 sets from 91 standalone waterbodies were published; the Southeast Texas group page yields sets but stays index-only, and State Parks and Sections of Rivers within State Parks have no harvest sets. Proposals remain review material until their sets and evidence are promoted explicitly.
 
 `npm run refresh` runs fetch, parse (`--write`), validate and build in one pass. The manual workflow `.github/workflows/refresh.yml` does the same in CI and commits `data/` only.
 
@@ -137,7 +138,7 @@ discover -> fetch (polite, identified UA, rate limited)
 `src/schema.ts` is the single contract:
 
 - `RegulationSet`: state/waterbody x species or group x effective window x status.
-- `RuleVariant`: conditions (`date_window`, gear, bait, angler type) + size, bag, season, reporting.
+- `RuleVariant`: conditions (`date_window`, gear, bait, angler type, optional `decision_impact`) + size, bag, season, reporting.
 - `Source`: publisher, URL or URL pattern, fetch time, snapshot hash.
 - `Evidence`: `field_path` + verbatim `quote` + `locator`.
 

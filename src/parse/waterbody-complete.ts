@@ -425,6 +425,9 @@ function pushSet(
     ...(spec.covers_species_ids?.length
       ? { covers_species_ids: spec.covers_species_ids }
       : {}),
+    ...(ctx.zone?.key && ctx.zone.label
+      ? { zone: { key: ctx.zone.key, label: ctx.zone.label } }
+      : {}),
     state: ctx.state,
     scope: "waterbody",
     waterbody_id: ctx.waterbodyId,
@@ -1216,7 +1219,7 @@ function parseTrout(
       {
         conditions: {
           date_window: "year_round",
-          ...(gear ? { gear } : {}),
+          ...(gear ? { gear, decision_impact: "blocking" as const } : {}),
         },
         size: slot
           ? { slot_min: Number(slot[1]), slot_max: Number(slot[2]), unit: "in" }

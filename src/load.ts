@@ -2,6 +2,7 @@ import path from "node:path";
 import { DATA_DIR } from "./paths";
 import {
   changelogFileSchema,
+  noticesFileSchema,
   stateFileSchema,
   statewideFileSchema,
   waterbodyFileSchema,
@@ -9,6 +10,7 @@ import {
   sourcesFileSchema,
   speciesFileSchema,
   type ChangelogEntry,
+  type Notice,
   type RegulationSet,
   type Source,
   type Species,
@@ -32,6 +34,7 @@ export interface Dataset {
   waterbodyIndex: Map<string, WaterbodyMeta[]>;
   statewide: Map<string, StatewideFile>;
   waterbodyFiles: Map<string, WaterbodyFile>;
+  notices: Map<string, Notice[]>;
   changelog: ChangelogEntry[];
   setEntries: SetEntry[];
 }
@@ -44,6 +47,7 @@ export function loadDataset(dataDir: string = DATA_DIR): Dataset {
   const waterbodyIndex = new Map<string, WaterbodyMeta[]>();
   const statewide = new Map<string, StatewideFile>();
   const waterbodyFiles = new Map<string, WaterbodyFile>();
+  const notices = new Map<string, Notice[]>();
   const changelog: ChangelogEntry[] = [];
   const setEntries: SetEntry[] = [];
 
@@ -73,6 +77,17 @@ export function loadDataset(dataDir: string = DATA_DIR): Dataset {
     const stateFile = path.join(dir, "state.yml");
     const state = readYaml(stateFile, stateFileSchema);
     states.set(state.code, state);
+
+    const noticesFile = path.join(dir, "notices.yml");
+    if (listFiles(dir, ".yml").includes(noticesFile)) {
+      const parsed = readYaml(noticesFile, noticesFileSchema);
+      if (parsed.state !== state.code) {
+        throw new Error(
+          `Notices file ${noticesFile} says ${parsed.state}, expected ${state.code}`,
+        );
+      }
+      notices.set(state.code, parsed.notices);
+    }
 
     const statewideFile = path.join(dir, "statewide.yml");
     if (listFiles(dir, ".yml").includes(statewideFile)) {
@@ -112,6 +127,7 @@ export function loadDataset(dataDir: string = DATA_DIR): Dataset {
     waterbodyIndex,
     statewide,
     waterbodyFiles,
+    notices,
     changelog,
     setEntries,
   };

@@ -1,0 +1,5 @@
+# Dated temporary closures and emergency orders. The keeper fails closed when a
+# published notice matches the selected water, species, and date.
+# No active freshwater closure or emergency order was posted as of 2026-12-04.
+state: TX
+notices: []

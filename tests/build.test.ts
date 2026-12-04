@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildDataset } from "../src/build";
 import { loadDataset, type Dataset } from "../src/load";
-import type { RegulationSet } from "../src/schema";
+import type { Notice, RegulationSet } from "../src/schema";
 import { validateDataset } from "../src/validate";
 
 function addSyntheticDraft(ds: Dataset): RegulationSet {
@@ -64,6 +64,57 @@ describe("dataset", () => {
         fs.readFileSync(path.join(second, file), "utf8"),
       );
     }
+  });
+
+  it("publishes only published notices by default", () => {
+    const ds = loadDataset();
+    const base: Notice = {
+      id: "tx-notice-test-published",
+      state: "TX",
+      kind: "closure",
+      title: "Test closure",
+      summary: "Test summary.",
+      effective: { from: "2027-05-01", to: "2027-05-31" },
+      scope: "statewide",
+      species_ids: ["gar-alligator"],
+      source_id: "tx-tpwd-gar-closure",
+      evidence: {
+        field_path: "notices[0]",
+        quote: "Harvest is closed from May 1 through May 31.",
+        locator: "Test notice",
+      },
+      status: "published",
+      verified: { at: "2026-12-04", by: "source-crosscheck" },
+    };
+    const draft: Notice = {
+      ...base,
+      id: "tx-notice-test-draft",
+      status: "draft",
+      verified: undefined,
+    };
+    ds.notices.get("TX")?.push(base, draft);
+
+    const publishedOut = fs.mkdtempSync(path.join(os.tmpdir(), "fishing-data-notices-"));
+    buildDataset(ds, { outDir: publishedOut });
+    const publishedState = JSON.parse(
+      fs.readFileSync(path.join(publishedOut, "states/tx.json"), "utf8"),
+    );
+    expect(publishedState.notices.map((notice: Notice) => notice.id)).toEqual([
+      base.id,
+    ]);
+    const publishedIndex = JSON.parse(
+      fs.readFileSync(path.join(publishedOut, "index.json"), "utf8"),
+    );
+    expect(publishedIndex.counts.notices).toBe(1);
+
+    const draftOut = fs.mkdtempSync(path.join(os.tmpdir(), "fishing-data-notices-all-"));
+    buildDataset(ds, { includeDraft: true, outDir: draftOut });
+    const draftState = JSON.parse(
+      fs.readFileSync(path.join(draftOut, "states/tx.json"), "utf8"),
+    );
+    expect(
+      draftState.notices.map((notice: Notice) => notice.id).sort(),
+    ).toEqual([draft.id, base.id].sort());
   });
 
   it("omits drafts by default", () => {

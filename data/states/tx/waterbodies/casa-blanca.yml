@@ -37,7 +37,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag for all black bass species is 5 in any combination.
             locator: Casa Blanca > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -68,7 +68,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag for all black bass species is 5 in any combination.
             locator: Casa Blanca > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -102,7 +102,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag for all black bass species is 5 in any combination.
             locator: Casa Blanca > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -130,7 +130,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length limit or daily bag limit for common carp.
             locator: Casa Blanca > Carp > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -167,7 +167,7 @@ sets:
           - field_path: variants[0].bag.note
             quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
             locator: Casa Blanca > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -194,7 +194,7 @@ sets:
           - field_path: variants[0]
             quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
             locator: Casa Blanca > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -225,7 +225,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit = 25 in any combination.
             locator: Casa Blanca > Crappie > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -260,7 +260,7 @@ sets:
           - field_path: variants[0].notes
             quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
             locator: Casa Blanca > Gar > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -288,7 +288,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
             locator: Casa Blanca > Sunfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -319,7 +319,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
             locator: Casa Blanca > Trout > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -346,7 +346,7 @@ sets:
           - field_path: variants[0]
             quote: For white bass, minimum length = 10 inches and daily bag is 25.
             locator: Casa Blanca > White bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -379,7 +379,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
             locator: Casa Blanca > Striped bass and their Hybrids > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

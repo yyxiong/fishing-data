@@ -2,7 +2,7 @@ import path from "node:path";
 import { distDataDir } from "./paths";
 import type { Dataset } from "./load";
 import { writeJson } from "./io";
-import type { RegulationSet, WaterbodyMeta } from "./schema";
+import type { Notice, RegulationSet, WaterbodyMeta } from "./schema";
 
 const SCHEMA_VERSION = 1;
 
@@ -26,6 +26,12 @@ function visibleSets(sets: RegulationSet[], includeDraft: boolean): RegulationSe
   return sets.filter((set) => includeDraft || set.status === "published");
 }
 
+function visibleNotices(notices: Notice[], includeDraft: boolean): Notice[] {
+  return notices
+    .filter((notice) => includeDraft || notice.status === "published")
+    .sort((a, b) => a.effective.from.localeCompare(b.effective.from) || a.id.localeCompare(b.id));
+}
+
 export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResult {
   const includeDraft = options.includeDraft ?? false;
   const outDir = options.outDir ?? distDataDir();
@@ -42,6 +48,7 @@ export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResu
     const state = ds.states.get(code)!;
     const statewideFile = ds.statewide.get(code);
     const statewideSets = visibleSets(statewideFile?.sets ?? [], includeDraft);
+    const stateNotices = visibleNotices(ds.notices.get(code) ?? [], includeDraft);
     const wbIndex = ds.waterbodyIndex.get(code) ?? [];
     const wbFiles = [...ds.waterbodyFiles.values()]
       .filter((file) => file.waterbody.state === code)
@@ -76,6 +83,7 @@ export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResu
       sources: [...ds.sources.values()],
       statewide: statewideSets,
       waterbodies,
+      notices: stateNotices,
     };
 
     const relative = path.join("states", `${code.toLowerCase()}.json`);
@@ -91,6 +99,7 @@ export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResu
         statewide: statewideSets.length,
         waterbodies: waterbodies.length,
         rules: waterbodySetCount,
+        notices: stateNotices.length,
       },
       published: statePublished,
     });
@@ -105,6 +114,9 @@ export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResu
       sources: ds.sources.size,
       sets: allSets.filter((set) => includeDraft || set.status === "published").length,
       waterbodies: ds.waterbodies.size,
+      notices: [...ds.notices.values()]
+        .flat()
+        .filter((notice) => includeDraft || notice.status === "published").length,
     },
     states: indexStates,
     files: files.sort(),

@@ -1,4 +1,22 @@
 entries:
+  - id: 2026-12-04-tx-notices-overlay
+    date: "2026-12-04"
+    state: TX
+    type: structure
+    summary: Added a dated notices overlay for temporary closures and emergency orders, matched by state, waterbody, optional zone and species, and date; the keeper now fails closed when a published notice matches. The production overlay ships empty because no freshwater closure or emergency order was posted as of this date.
+    status: published
+  - id: 2026-12-04-tx-condition-impact
+    date: "2026-12-04"
+    state: TX
+    type: structure
+    summary: Added advisory/blocking decision impact to gear, bait, and angler conditions and marked the two Guadalupe River trout zones as harvest-blocking, so the keeper now returns “check the source” instead of a confident keep when artificial-lures-only harvest applies.
+    status: published
+  - id: 2026-12-04-tx-batch-waterbodies-publish
+    date: "2026-12-04"
+    state: TX
+    type: import
+    summary: Published 1,197 site-specific rule sets for 91 standalone Texas waterbodies after evidence and keeper checks; added geographic zone metadata for five river systems so the keeper requires a zone instead of merging conflicting rules. Repository total is now 1,338 published sets.
+    status: published
   - id: 2026-12-04-tx-species-profiles
     date: "2026-12-04"
     state: TX

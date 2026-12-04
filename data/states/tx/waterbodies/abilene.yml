@@ -54,7 +54,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -93,7 +93,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -135,7 +135,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -171,7 +171,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -212,7 +212,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -247,7 +247,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -286,7 +286,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -328,7 +328,7 @@ sets:
           - field_path: variants[0].notes
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -364,7 +364,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -403,7 +403,7 @@ sets:
             quote: This water body is contained within a State Park boundary. No fishing license required.
             locator: Abilene State Park Lake > Note > dd
         notes: This water body is contained within a State Park boundary. No fishing license required.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

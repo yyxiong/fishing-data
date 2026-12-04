@@ -45,7 +45,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -80,7 +80,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -118,7 +118,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -150,7 +150,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -191,7 +191,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -222,7 +222,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -257,7 +257,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -295,7 +295,7 @@ sets:
           - field_path: variants[0].notes
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -328,7 +328,7 @@ sets:
           - field_path: variants[0].notes
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -360,7 +360,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -395,7 +395,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -426,7 +426,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -435,6 +435,9 @@ sets:
     species_group: temperate_bass
     covers_species_ids:
       - hybrid-striped-bass
+    zone:
+      key: above-texoma
+      label: Red River except below Lake Texoma including Shawnee Creek
     state: TX
     scope: waterbody
     waterbody_id: tx-red-river
@@ -463,7 +466,7 @@ sets:
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
         notes: "Below Lake Texoma: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body."
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -472,6 +475,9 @@ sets:
     species_group: temperate_bass
     covers_species_ids:
       - hybrid-striped-bass
+    zone:
+      key: below-texoma
+      label: Below Lake Texoma including Shawnee Creek
     state: TX
     scope: waterbody
     waterbody_id: tx-red-river
@@ -504,7 +510,7 @@ sets:
           - field_path: variants[0].notes
             quote: It is unlawful to transport live, non-game fishes from this water body to any other water body. Nongame fishes may be collected and used for bait within the same water body.
             locator: Red River > Note > Below Lake Texoma > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

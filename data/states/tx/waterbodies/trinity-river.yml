@@ -45,7 +45,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -80,7 +80,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -118,7 +118,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -150,7 +150,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -159,6 +159,9 @@ sets:
     species_group: catfish
     covers_species_ids:
       - catfish-blue
+    zone:
+      key: main-stem
+      label: Main stem except Polk and San Jacinto counties
     state: TX
     scope: waterbody
     waterbody_id: tx-trinity-river
@@ -192,13 +195,16 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-trinity-river-catfish-flathead-zone-1
     species_id: catfish-flathead
     species_group: catfish
+    zone:
+      key: main-stem
+      label: Main stem except Polk and San Jacinto counties
     state: TX
     scope: waterbody
     waterbody_id: tx-trinity-river
@@ -224,7 +230,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -233,6 +239,9 @@ sets:
     species_group: catfish
     covers_species_ids:
       - catfish-blue
+    zone:
+      key: livingston-dam-reach
+      label: Lake Livingston dam downstream to FM 3278 bridge
     state: TX
     scope: waterbody
     waterbody_id: tx-trinity-river
@@ -267,13 +276,16 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-trinity-river-catfish-flathead-zone-2
     species_id: catfish-flathead
     species_group: catfish
+    zone:
+      key: livingston-dam-reach
+      label: Lake Livingston dam downstream to FM 3278 bridge
     state: TX
     scope: waterbody
     waterbody_id: tx-trinity-river
@@ -299,7 +311,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -334,13 +346,16 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-trinity-river-gar-alligator-zone-1
     species_id: gar-alligator
     species_group: gar
+    zone:
+      key: outside-dallas-chambers-reach
+      label: Trinity River outside the Dallas-to-Chambers reach
     state: TX
     scope: waterbody
     waterbody_id: tx-trinity-river
@@ -372,13 +387,16 @@ sets:
           - field_path: variants[0].notes
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-trinity-river-gar-alligator-zone-2
     species_id: gar-alligator
     species_group: gar
+    zone:
+      key: dallas-chambers-reach
+      label: I-30 bridge in Dallas downstream to I-10 bridge in Chambers County
     state: TX
     scope: waterbody
     waterbody_id: tx-trinity-river
@@ -411,7 +429,7 @@ sets:
           - field_path: variants[0].notes
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -443,7 +461,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -477,7 +495,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -512,7 +530,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -543,7 +561,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -584,7 +602,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Trinity River > Note > Sections in DFW and Southeast Texas > dd
         notes: "Sections in DFW and Southeast Texas: Fish consumption advisory in effect. Get details"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

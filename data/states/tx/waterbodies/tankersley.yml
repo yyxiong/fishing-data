@@ -45,7 +45,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -80,7 +80,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -118,7 +118,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -150,7 +150,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -191,7 +191,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -222,7 +222,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -257,7 +257,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -296,7 +296,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -328,7 +328,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -363,7 +363,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -394,7 +394,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -431,7 +431,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Use of juglines, throwlines, and trotlines is prohibited.
             locator: Tankersley > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

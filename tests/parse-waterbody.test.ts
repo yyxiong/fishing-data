@@ -204,6 +204,10 @@ describe("parseWaterbody", () => {
       "tx-test-lake-trout-zone-2",
       "tx-test-lake-trout-zone-3",
     ]);
+    expect(result.sets[0].zone).toEqual({
+      key: "zone-1",
+      label: "Outside special trout zones",
+    });
     expect(result.sets[0].variants[0]).toMatchObject({
       conditions: { date_window: "year_round", note: "Outside special trout zones" },
       size: { min: null, unit: "in" },

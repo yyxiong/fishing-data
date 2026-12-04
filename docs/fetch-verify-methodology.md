@@ -128,7 +128,7 @@ Use the existing YAML patterns in `data/states/tx/waterbodies/` and the field co
 npm run verify:data
 ```
 
-`verify:evidence` checks every published set against the raw snapshot selected by `source_id`:
+`verify:evidence` checks every published and draft set against the raw snapshot selected by `source_id` (`verify:data` passes `--include-draft`):
 
 - confirms that each evidence quote appears in the current raw page after whitespace/typography normalization;
 - confirms each data file's recorded `snapshot.sha256` matches its raw snapshot;
@@ -188,7 +188,7 @@ Do not commit, push, merge, or deploy unless the owner explicitly asks.
 | Numeric sublimit | Keep the base daily/possession number; put the sublimit in `bag.note` |
 | Combined section | One set with `covers_species_ids`; also give coverage its own exact set or leave fallback visible |
 | Combined bag | `combination_key` is display context only; the keeper does not sum mixed catches |
-| Gear/bait/angler | Store in `conditions`; surfaced to users but not evaluated as a decision condition |
+| Gear/bait/angler | Store in `conditions`; set `decision_impact: blocking` only when the condition can change whether harvest is allowed (the keeper then fails closed), otherwise leave it advisory |
 | Missing species | Do not infer. Document the fallback or coverage gap in the verification record |
 | Unloaded waterbody | Keep index-only; fail closed rather than apply statewide rules |
 

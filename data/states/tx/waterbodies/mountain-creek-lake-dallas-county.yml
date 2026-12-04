@@ -46,7 +46,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -81,7 +81,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -119,7 +119,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -151,7 +151,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -192,7 +192,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -223,7 +223,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -258,7 +258,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -296,7 +296,7 @@ sets:
           - field_path: variants[0].notes
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -328,7 +328,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -363,7 +363,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -394,7 +394,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -431,7 +431,7 @@ sets:
             quote: Fish consumption advisory in effect. Get details
             locator: Mountain Creek Lake (Dallas County) > Note > dd
         notes: Fish consumption advisory in effect. Get details
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

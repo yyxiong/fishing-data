@@ -1,6 +1,6 @@
 # TX verification record — 2026-12-04 batch waterbodies
 
-Scope: 91 standalone Texas waterbodies not previously curated, effective 2026-09-01 through 2027-08-31. All 1,197 modeled sets were promoted into `data/states/tx/waterbodies/` as `status: draft` only. Nothing in this batch is published.
+Scope: 91 standalone Texas waterbodies not previously curated, effective 2026-09-01 through 2027-08-31. All 1,197 modeled sets were promoted into `data/states/tx/waterbodies/` as `status: draft` only, then published later the same day after the evidence gate and zone-aware keeper checks: see [`2026-12-04-tx-batch-waterbodies-publish.md`](./2026-12-04-tx-batch-waterbodies-publish.md). The draft-stage findings below are preserved as the review record.
 
 ## Sources checked
 
@@ -142,7 +142,7 @@ Five pages stack multiple `<dd>` blocks under one heading. Each block is modeled
 - Pages with 2–4 sections and 11–22 sets are general-note pages (e.g. a single all-species bag note plus exceptions); the expansion is intentional and was reviewed.
 - Red River emits the parser warning: the May closure is modeled as a zoned rule, and the geographic scope plus the rule outside May should be re-read before publishing that set. Resolved in the [keeper spot-check record](./2026-12-04-tx-keeper-spotcheck.md): May is a date-window closure, outside May is 1/day any size, and the six-county scope includes Lake Texoma. The warning remains as a regeneration prompt.
 - The statewide snapshot hash in `data/states/tx/statewide.yml` differed from the newest raw snapshot at promotion time. Resolved on 2026-12-04 by a stable re-fetch: all 16 statewide rules re-parsed identically and the snapshot hash was updated; `verify:data` is clean.
-- `npm run verify:evidence` only checks published sets, so it does not cover these drafts. Draft evidence was checked by `raw/tx/review-proposals.ts` instead.
+- At draft-promotion time, `npm run verify:evidence` only checked published sets. This gap is closed: the verifier now supports `--include-draft`, and `verify:data` runs it, covering all 3,872 quotes after publication.
 - All promoted sets remain `draft`. Keeper behavior is unchanged: the build still ships 141 published sets, and these waterbodies keep failing closed for uncovered species until published.
 - Keeper spot checks are in the [spot-check record](./2026-12-04-tx-keeper-spotcheck.md): 86 draft waterbodies are keeper-clean; five pages with same-window geographic sub-zones (Clear Creek, Devils River, Guadalupe River, Red River striped bass, Trinity River channel catfish) are held until the keeper can select a zone or fail closed.
 

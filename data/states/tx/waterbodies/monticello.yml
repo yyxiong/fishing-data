@@ -42,7 +42,7 @@ sets:
           - field_path: variants[0].bag.note
             quote: Only one largemouth bass 24 inches or greater may be retained each day.
             locator: Monticello > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -73,7 +73,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Monticello > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -107,7 +107,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Monticello > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -135,7 +135,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length limit or daily bag limit for common carp.
             locator: Monticello > Carp > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -172,7 +172,7 @@ sets:
           - field_path: variants[0].bag.note
             quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
             locator: Monticello > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -199,7 +199,7 @@ sets:
           - field_path: variants[0]
             quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
             locator: Monticello > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -230,7 +230,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit = 25 in any combination.
             locator: Monticello > Crappie > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -265,7 +265,7 @@ sets:
           - field_path: variants[0].notes
             quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
             locator: Monticello > Gar > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -293,7 +293,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
             locator: Monticello > Sunfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -324,7 +324,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
             locator: Monticello > Trout > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -351,7 +351,7 @@ sets:
           - field_path: variants[0]
             quote: For white bass, minimum length = 10 inches and daily bag is 25.
             locator: Monticello > White bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -384,7 +384,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
             locator: Monticello > Striped bass and their Hybrids > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

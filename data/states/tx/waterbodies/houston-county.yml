@@ -42,7 +42,7 @@ sets:
           - field_path: variants[0].bag.note
             quote: Only one bass 21 inches or greater may be retained.
             locator: Houston County > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -74,7 +74,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: No minimum length limit on Alabama, Guadalupe, and spotted bass (if present.) Daily bag limit for all black bass species is 5 in any combination.
             locator: Houston County > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -109,7 +109,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: No minimum length limit on Alabama, Guadalupe, and spotted bass (if present.) Daily bag limit for all black bass species is 5 in any combination.
             locator: Houston County > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -137,7 +137,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length limit or daily bag limit for common carp.
             locator: Houston County > Carp > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -174,7 +174,7 @@ sets:
           - field_path: variants[0].bag.note
             quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
             locator: Houston County > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -201,7 +201,7 @@ sets:
           - field_path: variants[0]
             quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
             locator: Houston County > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -232,7 +232,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit = 25 in any combination.
             locator: Houston County > Crappie > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -267,7 +267,7 @@ sets:
           - field_path: variants[0].notes
             quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
             locator: Houston County > Gar > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -295,7 +295,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
             locator: Houston County > Sunfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -326,7 +326,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
             locator: Houston County > Trout > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -353,7 +353,7 @@ sets:
           - field_path: variants[0]
             quote: For white bass, minimum length = 10 inches and daily bag is 25.
             locator: Houston County > White bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -386,7 +386,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
             locator: Houston County > Striped bass and their Hybrids > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

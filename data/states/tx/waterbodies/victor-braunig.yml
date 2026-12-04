@@ -39,7 +39,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Braunig > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -70,7 +70,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Braunig > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -104,7 +104,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Braunig > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -132,7 +132,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length limit or daily bag limit for common carp.
             locator: Braunig > Carp > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -165,7 +165,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For blue and channel catfish, minimum length = 14 inches and combined daily bag limit = 15 fish.
             locator: Braunig > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -192,7 +192,7 @@ sets:
           - field_path: variants[0]
             quote: For flathead catfish, minimum length = 18 inches and daily bag = 5.
             locator: Braunig > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -223,7 +223,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit = 25 in any combination.
             locator: Braunig > Crappie > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -258,7 +258,7 @@ sets:
           - field_path: variants[0].notes
             quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
             locator: Braunig > Gar > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -286,7 +286,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
             locator: Braunig > Sunfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -313,7 +313,7 @@ sets:
           - field_path: variants[0]
             quote: For red drum, minimum length = 20 inches, with no maximum length limit. Daily bag = 3 fish.
             locator: Braunig > Drum > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -344,7 +344,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
             locator: Braunig > Trout > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -371,7 +371,7 @@ sets:
           - field_path: variants[0]
             quote: For white bass, minimum length = 10 inches and daily bag is 25.
             locator: Braunig > White bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -404,7 +404,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
             locator: Braunig > Striped bass and their Hybrids > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

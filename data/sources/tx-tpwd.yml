@@ -11,3 +11,7 @@ sources:
     publisher: Texas Parks and Wildlife Department
     url_pattern: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water={water_id}
     title: Fishing Regulations by Waterbody
+  - id: tx-tpwd-gar-closure
+    publisher: Texas Parks and Wildlife Department
+    url: https://tpwd.texas.gov/oa/GarClosure
+    title: Alligator Gar Special Restrictions and Reporting

@@ -27,11 +27,13 @@ A set may be `published` only when all of the following are true:
 | --- | --- |
 | State | TX |
 | Season | 2026-09-01 to 2027-08-31 |
-| Published sets | 141 (16 statewide + 125 local across ten waterbodies) |
-| Verified | 2026-12-03, `source-crosscheck` |
-| Records | `docs/verification/2026-12-03-tx*.md` (statewide and one per waterbody) |
-| Waterbodies with local rules | 10 (Lake Fork, Toledo Bend, Sam Rayburn, Texoma, Conroe, Caddo, Livingston, Sabine River, Community Fishing Lakes, Falcon) |
-| Index-only waterbodies | 94 (keeper fails closed; no statewide fallback) |
+| Published sets | 1,338 (16 statewide + 1,322 local across 101 waterbodies) |
+| Verified | 2026-12-03 statewide/curated baseline; 2026-12-04 batch waterbody promotion, both `source-crosscheck` |
+| Records | `docs/verification/2026-12-03-tx*.md` and `docs/verification/2026-12-04-tx-batch-waterbodies*.md` |
+| Waterbodies with local rules | 101 |
+| Index-only waterbodies | 3 (Southeast Texas group, State Parks, Sections of Rivers within State Parks) |
+
+Some waterbody sets also carry an optional `zone: { key, label }` block when the official page gives different rules for different reaches of the same waterbody. Zone metadata is valid only on waterbody sets. When a species has more than one zone, the keeper checker requires the user to pick a zone instead of merging conflicting rules; sets without a zone apply to the whole waterbody.
 
 ## Procedure
 
@@ -57,7 +59,8 @@ npx tsx src/cli.ts diff --base /path/to/previous/data
 #      by: source-crosscheck
 #    and confirm each variant's evidence quote and locator
 
-# 4. Verify published evidence against the raw snapshots
+# 4. Verify evidence against the raw snapshots
+#    The gate covers published and draft sets, so drafts cannot skip evidence checks.
 npm run verify:data
 
 # 5. Record the review

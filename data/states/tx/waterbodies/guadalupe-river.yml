@@ -37,7 +37,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Guadalupe River > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -68,7 +68,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Guadalupe River > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -102,7 +102,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit for all black bass species is 5 in any combination.
             locator: Guadalupe River > Black bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -130,7 +130,7 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length limit or daily bag limit for common carp.
             locator: Guadalupe River > Carp > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -167,7 +167,7 @@ sets:
           - field_path: variants[0].bag.note
             quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length).
             locator: Guadalupe River > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -194,7 +194,7 @@ sets:
           - field_path: variants[0]
             quote: For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
             locator: Guadalupe River > Catfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -225,7 +225,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: Daily bag limit = 25 in any combination.
             locator: Guadalupe River > Crappie > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -260,7 +260,7 @@ sets:
           - field_path: variants[0].notes
             quote: Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur.
             locator: Guadalupe River > Gar > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -288,13 +288,16 @@ sets:
           - field_path: variants[0]
             quote: There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish.
             locator: Guadalupe River > Sunfish > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-guadalupe-river-trout-zone-1
     species_id: trout
     species_group: trout
+    zone:
+      key: outside-trout-zones
+      label: Outside special trout zones
     state: TX
     scope: waterbody
     waterbody_id: tx-guadalupe-river
@@ -320,13 +323,16 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination.
             locator: Guadalupe River > Trout > Outside special trout zones > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-guadalupe-river-trout-zone-2
     species_id: trout
     species_group: trout
+    zone:
+      key: trout-zone-1
+      label: "Trout Zone 1: 800 yards downstream from Canyon Dam release to east bridge on Hwy 306"
     state: TX
     scope: waterbody
     waterbody_id: tx-guadalupe-river
@@ -339,6 +345,7 @@ sets:
         conditions:
           date_window: year_round
           gear: Harvest of trout is by artificial lures only.
+          decision_impact: blocking
           note: "Trout Zone 1: 800 yards downstream from Canyon Dam release downstream to east bridge on Hwy 306"
         size:
           slot_min: 12
@@ -361,13 +368,16 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Harvest of trout is by artificial lures only.
             locator: "Guadalupe River > Trout > Trout Zone 1: 800 yards downstream from Canyon Dam release downstream to east bridge on Hwy 306 > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
   - id: tx-guadalupe-river-trout-zone-3
     species_id: trout
     species_group: trout
+    zone:
+      key: trout-zone-2
+      label: "Trout Zone 2: East Hwy 306 bridge crossing to 2nd crossing on River Road"
     state: TX
     scope: waterbody
     waterbody_id: tx-guadalupe-river
@@ -380,6 +390,7 @@ sets:
         conditions:
           date_window: year_round
           gear: Harvest of trout is by artificial lures only.
+          decision_impact: blocking
           note: "Trout Zone 2: From east Hwy 306 bridge crossing downstream to 2nd crossing on River Road"
         size:
           min: 18
@@ -397,7 +408,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Harvest of trout is by artificial lures only.
             locator: "Guadalupe River > Trout > Trout Zone 2: From east Hwy 306 bridge crossing downstream to 2nd crossing on River Road > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -424,7 +435,7 @@ sets:
           - field_path: variants[0]
             quote: For white bass, minimum length = 10 inches and daily bag is 25.
             locator: Guadalupe River > White bass > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -457,7 +468,7 @@ sets:
           - field_path: variants[0].bag.daily
             quote: For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination.
             locator: Guadalupe River > Striped bass and their Hybrids > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

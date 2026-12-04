@@ -10,6 +10,7 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 | `data/states/<code>/statewide.yml` | Statewide regulation sets + source snapshot |
 | `data/states/<code>/waterbodies/index.yml` | Official waterbody ids from the exceptions list (index-only entries) |
 | `data/states/<code>/waterbodies/<slug>.yml` | Curated waterbody regulation sets + source snapshot |
+| `data/states/<code>/notices.yml` | Dated temporary closures, emergency orders, and restrictions |
 | `data/species/core.yml` | Species catalog: id, common name, scientific name, aliases, group |
 | `data/sources/<id>.yml` | Source registry: publisher, URL or URL pattern, snapshot hash |
 | `data/changelog/YYYY-MM-DD.yml` | User-facing changelog entries |
@@ -48,7 +49,8 @@ A set must define at least one of `species_id` or `species_group`. A `statewide`
 | --- | --- |
 | `id` | Unique inside the set. Convention: `<set-id>:default` or `<set-id>:<season>` |
 | `conditions.date_window` | `year_round`, `MM-DD..MM-DD`, or `MM-DD..MM-last` |
-| `conditions.gear` / `.bait` / `.angler_type` | Surfaced on rule pages and keeper details; informational, not evaluated as decision conditions |
+| `conditions.gear` / `.bait` / `.angler_type` | Gear, bait, or angler restrictions. Displayed on rule pages; assessed by the keeper only through `decision_impact`. |
+| `conditions.decision_impact` | Optional `advisory` (default) or `blocking`. `blocking` means the condition can change whether harvest is allowed, so the keeper returns “check the source” when a passing fish depends on it. Requires at least one of `gear`, `bait`, or `angler_type`. |
 | `size` | See size semantics below |
 | `bag` | See bag semantics below |
 | `season` | Free-form type + dates, for display when a date window is not modeled |
@@ -93,6 +95,38 @@ Every published variant needs evidence:
 - `quote` is a short verbatim passage from the official page, not a paraphrase.
 - `locator` names the page section and element so a reviewer can find the passage again.
 
+## Notices
+
+A notice is a dated overlay for a temporary closure, emergency order, or restriction. Notices do not replace regulation sets; the keeper checks them first and fails closed when one matches the selected water, species, and date.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `id` | yes | Unique within the state; convention `tx-notice-<date>-<slug>` |
+| `state` | yes | Must match the file's state |
+| `kind` | yes | `closure`, `emergency-order`, or `restriction` |
+| `title` / `summary` | yes | Short label and a plain-language description |
+| `effective.from` | yes | Start date, inclusive |
+| `effective.to` | no | End date, inclusive. Omit for an open-ended notice. |
+| `effective.announced` | no | Announcement date when it differs from the effective date |
+| `scope` | yes | `statewide` or `waterbody` |
+| `waterbody_id` | waterbody only | Must exist in the state waterbody index; forbidden on statewide notices |
+| `zone_key` | no | Matches one geographic zone; waterbody scope only |
+| `species_ids` | no | Limits the notice to listed species. Omit to cover every species. |
+| `source_id` | yes | Must exist in the source registry |
+| `evidence` | yes | Field path, verbatim quote, and locator |
+| `status` | yes | `draft` or `published`; published builds omit drafts |
+| `verified` | published | Required for `published` |
+
+Matching rules:
+
+- The date is inclusive of both `effective.from` and `effective.to`.
+- A missing `effective.to` keeps the notice active after its start date.
+- A `waterbody` notice matches only the selected waterbody; a `statewide` notice matches any waterbody or the statewide check.
+- When a zone is selected, a `zone_key` notice matches only that zone. If no zone is selected, the notice still matches so the keeper fails closed rather than skipping it.
+- A missing `species_ids` matches every species; otherwise the selected species must be listed.
+
+A matching notice returns “check the source” before the keeper evaluates size, bag, or seasonal windows.
+
 ## Validation rules
 
 Errors block `npm run build`. Warnings are reported but do not block.
@@ -111,6 +145,14 @@ Errors block `npm run build`. Warnings are reported but do not block.
 | Draft variant without evidence | warning |
 | Published set without `verified` | error |
 | Draft set without `verified` | warning |
+| Duplicate notice id within a state | error |
+| Notice state differs from its file's state | error |
+| Notice references an unknown source or species | error |
+| Notice `waterbody_id` missing from the state index | error |
+| Notice `zone_key` not found on that waterbody | warning |
+| Notice effective window outside the state window | warning |
+| Published notice without `verified` | error |
+| Draft notice without `verified` | warning |
 | Unknown id in `state.source_ids` | error |
 | Duplicate `official_water_id` in an index | error |
 | Duplicate waterbody name in an index | warning |
@@ -127,7 +169,7 @@ Errors block `npm run build`. Warnings are reported but do not block.
 | File | Shape |
 | --- | --- |
 | `index.json` | `schema_version`, `counts` (states, species, sources, sets, waterbodies), per-state summary (codes, name, agency, effective, counts, published), `files` |
-| `states/<code>.json` | `schema_version`, `state`, `species`, `sources`, `statewide` sets, `waterbodies[]` (`waterbody` meta + `sets`) |
+| `states/<code>.json` | `schema_version`, `state`, `species`, `sources`, `statewide` sets, `waterbodies[]` (`waterbody` meta + `sets`), `notices[]` |
 | `changelog.json` | `schema_version`, `entries` |
 
 `counts.sets` counts visible regulation sets. Each state's `published` counts published sets across statewide and waterbody files.

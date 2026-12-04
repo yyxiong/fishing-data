@@ -47,7 +47,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -82,7 +82,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -120,7 +120,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -152,7 +152,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -193,7 +193,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -224,7 +224,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -259,7 +259,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -298,7 +298,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -330,7 +330,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -365,7 +365,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -396,7 +396,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -433,7 +433,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only.
             locator: Pflugerville > Gear restrictions > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

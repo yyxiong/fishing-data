@@ -122,6 +122,69 @@ export function validateDataset(ds: Dataset): Issue[] {
     }
   }
 
+  const seenNoticeIds = new Map<string, string>();
+  for (const [stateCode, notices] of ds.notices) {
+    for (const notice of notices) {
+      const where = `notice ${notice.id}`;
+      if (notice.state !== stateCode) {
+        error(`${where}.state`, `notice belongs to ${notice.state}, file says ${stateCode}`);
+      }
+      if (seenNoticeIds.has(notice.id)) {
+        error(`${where}.id`, `duplicate notice id (also in ${seenNoticeIds.get(notice.id)})`);
+      } else {
+        seenNoticeIds.set(notice.id, stateCode);
+      }
+      if (!ds.sources.has(notice.source_id)) {
+        error(`${where}.source_id`, `unknown source ${notice.source_id}`);
+      }
+      for (const speciesId of notice.species_ids ?? []) {
+        if (!ds.species.has(speciesId)) {
+          error(`${where}.species_ids`, `unknown species ${speciesId}`);
+        }
+      }
+      if (notice.waterbody_id) {
+        const meta = ds.waterbodies.get(notice.waterbody_id);
+        if (!meta) {
+          error(`${where}.waterbody_id`, `unknown waterbody ${notice.waterbody_id}`);
+        } else if (meta.state !== notice.state) {
+          error(
+            `${where}.waterbody_id`,
+            `waterbody belongs to ${meta.state}, not ${notice.state}`,
+          );
+        } else if (notice.zone_key) {
+          const zones = new Set<string>();
+          for (const set of ds.waterbodyFiles.get(meta.id)?.sets ?? []) {
+            if (set.zone) zones.add(set.zone.key);
+          }
+          if (!zones.has(notice.zone_key)) {
+            warn(
+              `${where}.zone_key`,
+              `zone ${notice.zone_key} is not defined on waterbody ${meta.id}`,
+            );
+          }
+        }
+      }
+      const state = ds.states.get(notice.state);
+      if (state) {
+        if (
+          notice.effective.from < state.effective.from ||
+          (notice.effective.to && notice.effective.to > state.effective.to)
+        ) {
+          warn(
+            `${where}.effective`,
+            `window is outside state window ${state.effective.from}..${state.effective.to}`,
+          );
+        }
+      }
+      if (notice.status === "published" && !notice.verified) {
+        error(`${where}.verified`, "published notice is missing verified_at/by");
+      }
+      if (notice.status === "draft" && !notice.verified) {
+        warn(`${where}.verified`, "draft notice has no verified_at/by");
+      }
+    }
+  }
+
   for (const state of ds.states.values()) {
     for (const sourceId of state.source_ids ?? []) {
       if (!ds.sources.has(sourceId)) {

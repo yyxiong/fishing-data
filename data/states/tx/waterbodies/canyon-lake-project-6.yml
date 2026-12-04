@@ -52,7 +52,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -91,7 +91,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -133,7 +133,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -175,7 +175,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -214,7 +214,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -253,7 +253,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -296,7 +296,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -335,7 +335,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -374,7 +374,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -413,7 +413,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -452,7 +452,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -491,7 +491,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -530,7 +530,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -569,7 +569,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -608,7 +608,7 @@ sets:
           - field_path: variants[0].conditions.gear
             quote: Fishing is by pole and line only. Anglers may use no more than two poles while fishing.
             locator: "Canyon Lake Project #6 > Gear restrictions > dd"
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck

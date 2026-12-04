@@ -99,6 +99,70 @@ export const evidenceSchema = z
   })
   .strict();
 
+export const NOTICE_KIND = ["closure", "emergency-order", "restriction"] as const;
+export const noticeKind = z.enum(NOTICE_KIND);
+
+export const noticeWindowSchema = z
+  .object({
+    from: isoDate,
+    to: isoDate.optional(),
+    announced: isoDate.optional(),
+  })
+  .strict()
+  .refine((v) => !v.to || v.from <= v.to, {
+    message: "notice effective.from must be <= effective.to",
+    path: ["to"],
+  });
+
+export const noticeSchema = z
+  .object({
+    id: z.string().min(1),
+    state: stateCode,
+    kind: noticeKind,
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    effective: noticeWindowSchema,
+    scope: z.enum(["statewide", "waterbody"]),
+    waterbody_id: z.string().min(1).optional(),
+    zone_key: z.string().min(1).optional(),
+    species_ids: z.array(z.string().min(1)).min(1).optional(),
+    source_id: z.string().min(1),
+    evidence: evidenceSchema,
+    status,
+    verified: z
+      .object({ at: isoDate, by: z.string().min(1) })
+      .strict()
+      .optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (v.scope === "statewide" && v.waterbody_id) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "statewide notice cannot have waterbody_id",
+      });
+    }
+    if (v.scope === "waterbody" && !v.waterbody_id) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "waterbody notice needs waterbody_id",
+      });
+    }
+    if (v.zone_key && v.scope !== "waterbody") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "zone_key is only valid on waterbody notices",
+      });
+    }
+    const species = v.species_ids ?? [];
+    if (new Set(species).size !== species.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "species_ids cannot contain duplicates",
+      });
+    }
+  });
+
 export const sizeSchema = z
   .object({
     min: z.number().min(0).max(100).nullable().optional(),
@@ -144,15 +208,32 @@ export const bagSchema = z
   })
   .strict();
 
+export const CONDITION_IMPACT = ["advisory", "blocking"] as const;
+export const conditionImpact = z.enum(CONDITION_IMPACT);
+
 export const conditionsSchema = z
   .object({
     date_window: dateWindow.optional(),
     gear: z.string().optional(),
     bait: z.string().optional(),
     angler_type: z.string().optional(),
+    decision_impact: conditionImpact.optional(),
     note: z.string().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((v, ctx) => {
+    if (
+      v.decision_impact &&
+      !v.gear &&
+      !v.bait &&
+      !v.angler_type
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "decision_impact requires gear, bait, or angler_type",
+      });
+    }
+  });
 
 export const seasonSchema = z
   .object({
@@ -182,6 +263,13 @@ export const variantSchema = z
     }
   });
 
+export const zoneSchema = z
+  .object({
+    key: z.string().min(1),
+    label: z.string().min(1),
+  })
+  .strict();
+
 export const pageSchema = z
   .object({
     slug: z.string().min(1),
@@ -200,6 +288,7 @@ export const regulationSetSchema = z
     species_id: z.string().min(1).optional(),
     species_group: speciesGroup.optional(),
     covers_species_ids: z.array(z.string().min(1)).optional(),
+    zone: zoneSchema.optional(),
     effective: effectiveSchema,
     status,
     source_id: z.string().min(1),
@@ -218,6 +307,9 @@ export const regulationSetSchema = z
     }
     if (v.scope === "waterbody" && !v.waterbody_id) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "waterbody set needs waterbody_id" });
+    }
+    if (v.zone && v.scope !== "waterbody") {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "zone is only valid on waterbody sets" });
     }
     if (!v.species_id && !v.species_group) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "set needs species_id or species_group" });
@@ -293,6 +385,13 @@ export const waterbodyFileSchema = z
   })
   .strict();
 
+export const noticesFileSchema = z
+  .object({
+    state: stateCode,
+    notices: z.array(noticeSchema),
+  })
+  .strict();
+
 export const sourcesFileSchema = z
   .object({
     sources: z.array(sourceSchema),
@@ -331,6 +430,9 @@ export type Effective = z.infer<typeof effectiveSchema>;
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;
+export type NoticeKind = z.infer<typeof noticeKind>;
+export type NoticeWindow = z.infer<typeof noticeWindowSchema>;
+export type Notice = z.infer<typeof noticeSchema>;
 export type Size = z.infer<typeof sizeSchema>;
 export type Bag = z.infer<typeof bagSchema>;
 export type Conditions = z.infer<typeof conditionsSchema>;

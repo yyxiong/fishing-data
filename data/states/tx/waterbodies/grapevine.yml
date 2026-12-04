@@ -49,7 +49,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -84,7 +84,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -116,7 +116,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -157,7 +157,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -188,7 +188,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -223,7 +223,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -261,7 +261,7 @@ sets:
           - field_path: variants[0].notes
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -293,7 +293,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -328,7 +328,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -359,7 +359,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
@@ -396,7 +396,7 @@ sets:
             quote: Zebra mussels have been found in this reservoir.
             locator: Grapevine > Note > dd
         notes: Zebra mussels have been found in this reservoir.
-    status: draft
+    status: published
     verified:
       at: 2026-12-04
       by: source-crosscheck
