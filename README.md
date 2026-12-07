@@ -181,4 +181,8 @@ Raw HTML/PDF is never committed. `raw/` holds snapshots locally/CI only; the pub
 
 ## License
 
-Code: MIT. Data: facts extracted from official state publications with attribution; official text, images and logos remain the property of the respective agencies. This project is not affiliated with or endorsed by any agency.
+- **Code:** MIT; see [`LICENSE`](LICENSE).
+- **Structured derived dataset:** CC BY 4.0; see [`LICENSE-DATA`](LICENSE-DATA) for the scope, full legal code, and attribution requirements.
+- **Not covered:** official regulation text, agency publications, short evidence quotations, agency names/marks/logos, images, the Creelwise name/logo/site design, and third-party marks. Official material remains with the agency that issued it.
+
+Suggested attribution: “Regulation data from Creelwise (https://creelwise.com), derived from official agency publications. CC BY 4.0. Retrieved YYYY-MM-DD. Changes: describe any modifications.” See [`NOTICE`](NOTICE) for details. This project is not affiliated with or endorsed by any agency.

@@ -44,4 +44,4 @@ npm run validate
 
 ## Licensing
 
-Code is MIT. Data is factual extraction with attribution; official text, images, and logos remain the property of the agencies. See `LICENSE` and `NOTICE`.
+Code is MIT (`LICENSE`). The structured derived dataset is CC BY 4.0 (`LICENSE-DATA`), including the attribution requirements and exclusions for official text, evidence quotations, agency marks, and logos. See `NOTICE` for source attribution.

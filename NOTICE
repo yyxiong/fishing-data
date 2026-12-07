@@ -1,18 +1,44 @@
-Data notice
-===========
+Data notice and attribution
+===========================
 
-This repository contains normalized factual data (species, size limits, bag limits,
-seasons, waterbody identifiers) extracted from official state publications, together
-with short verbatim quotations used as evidence and links to the original sources.
+This repository contains a structured, derived dataset (species identifiers,
+size limits, bag limits, seasons, waterbody identifiers) extracted from
+official state publications, together with short verbatim quotations used as
+evidence and links to the original sources.
 
-Official publications, page text, images, illustrations and agency marks remain the
-property of the respective agencies. This repository does not redistribute whole
-official pages or PDFs, does not use agency logos, and does not imply endorsement.
+Dataset license
+---------------
+The structured derived dataset is licensed under the Creative Commons
+Attribution 4.0 International license (CC BY 4.0). The operative license text
+and scope are in LICENSE-DATA.
+
+The repository's software code is licensed separately under the MIT License in
+LICENSE. Official material is not relicensed by Creelwise.
+
+Attribution
+-----------
+When reusing the dataset, use attribution such as:
+
+  Regulation data from Creelwise (https://creelwise.com), derived from official
+  agency publications. CC BY 4.0. Retrieved YYYY-MM-DD. Changes: describe any
+  modifications.
+
+Give appropriate credit, link to the license, and indicate changes. Do not
+imply that Creelwise or any agency endorses your use.
+
+What is not covered
+-------------------
+Official publications, page text, images, illustrations, seals, logos, and
+agency marks remain the property of the respective agencies. Short quotations
+remain with the agency and are included only as evidence and attribution. This
+repository does not redistribute whole official pages or PDFs, does not use
+agency logos, and does not imply endorsement.
 
 Texas data source: Texas Parks and Wildlife Department (TPWD), Outdoor Annual.
   https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/
 
 The data is provided for informational purposes only and is not legal advice.
-Always verify against the current official publication before relying on a limit.
+Always verify against the current official publication before relying on a
+limit.
 
 If you are an agency and want a correction or removal, open an issue.
