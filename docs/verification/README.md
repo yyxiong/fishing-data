@@ -85,7 +85,7 @@ Coverage audits are planning artifacts, not verification records. They classify 
 | [`2026-12-03-tx.md`](./2026-12-03-tx.md) | TX statewide (16) + Lake Fork (12), 2026-09-01 to 2027-08-31 |
 | [`2026-12-03-tx-toledo-bend.md`](./2026-12-03-tx-toledo-bend.md) | Toledo Bend (12) |
 | [`2026-12-03-tx-sam-rayburn.md`](./2026-12-03-tx-sam-rayburn.md) | Sam Rayburn (12) |
-| [`2026-12-03-tx-texoma.md`](./2026-12-03-tx-texoma.md) | Lake Texoma (17) |
+| [`2026-12-03-tx-texoma.md`](./2026-12-03-tx-texoma.md) | Lake Texoma (17); amended 2026-12-07 for the alligator gar year-round default and finite-window precedence |
 | [`2026-12-03-tx-conroe.md`](./2026-12-03-tx-conroe.md) | Lake Conroe (13) |
 | [`2026-12-03-tx-exception-waters.md`](./2026-12-03-tx-exception-waters.md) | Caddo (10), Livingston (11), Sabine River (12), Community Fishing Lakes (14), Falcon (12); amended 2026-12-04 for evidence provenance |
 | [`2026-12-04-tx-batch-waterbodies.md`](./2026-12-04-tx-batch-waterbodies.md) | 91 standalone waterbodies promoted as draft (1,197 sets); zero harness gate failures; Southeast Texas group page and the two State Parks pages excluded |
@@ -94,3 +94,4 @@ Coverage audits are planning artifacts, not verification records. They classify 
 | [`2026-12-04-tx-condition-impact.md`](./2026-12-04-tx-condition-impact.md) | Modeled blocking vs advisory gear conditions; marked the two Guadalupe River trout zones as harvest-blocking so the keeper fails closed |
 | [`2026-12-04-tx-notices-overlay.md`](./2026-12-04-tx-notices-overlay.md) | Dated closure and emergency-order overlay; production ships empty after checking the executive orders and alligator gar pages; keeper matching covered by fixtures |
 | [`2026-12-04-tx-curated-coverage-gaps.md`](./2026-12-04-tx-curated-coverage-gaps.md) | Closed curated-audit gaps (Caddo flathead, CFL red drum, Sabine/Toledo hybrid coverage); parser no longer invents zones from unlabeled sibling blocks; 1,340 published sets |
+| [`2026-12-07-tx-red-river-gar-set-ids.md`](./2026-12-07-tx-red-river-gar-set-ids.md) | Naming-only correction for Red River alligator gar: year-round and May-closure set IDs no longer use misleading zone suffixes; parser emits the same date-split names |

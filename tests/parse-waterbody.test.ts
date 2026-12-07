@@ -266,9 +266,11 @@ describe("parseWaterbody", () => {
     );
 
     expect(result.sets.map((set) => set.id)).toEqual([
-      "tx-test-lake-gar-alligator-zone-1",
-      "tx-test-lake-gar-alligator-zone-2",
+      "tx-test-lake-gar-alligator",
+      "tx-test-lake-gar-alligator-may-closure",
     ]);
+    expect(result.sets[0].zone).toBeUndefined();
+    expect(result.sets[1].zone).toBeUndefined();
     expect(result.sets[0].variants[0]).toMatchObject({
       conditions: { date_window: "year_round" },
       bag: { daily: 1 },

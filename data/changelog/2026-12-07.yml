@@ -1,0 +1,13 @@
+entries:
+  - id: 2026-12-07-tx-red-river-gar-set-ids
+    date: "2026-12-07"
+    state: TX
+    type: correction
+    summary: Renamed the two Red River alligator gar set IDs to distinguish the year-round rule from the May closure instead of using misleading zone numbers. Updated the parser to emit the same date-split naming so regeneration does not restore the old IDs. No limits, evidence, sources, effective dates, or keeper decisions changed.
+    status: published
+  - id: 2026-12-07-tx-texoma-gar-window
+    date: "2026-12-07"
+    state: TX
+    type: correction
+    summary: Replaced Lake Texoma's alligator gar default window of June 1 through April's last day with year_round, leaving the May closure as a finite-window override. The keeper now evaluates only a matching finite window when a year-round rule also matches, so May still releases with no conflicting 1-per-day detail and June keeps the normal 1-per-day rule. No limits, evidence, sources, effective dates, or non-May keeper decisions changed.
+    status: published

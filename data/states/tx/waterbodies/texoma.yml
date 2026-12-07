@@ -295,7 +295,7 @@ sets:
     variants:
       - id: tx-texoma-gar-alligator-default:default
         conditions:
-          date_window: 06-01..04-last
+          date_window: year_round
         bag:
           daily: 1
         size:

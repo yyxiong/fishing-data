@@ -159,3 +159,7 @@ Five pages stack multiple `<dd>` blocks under one heading. Each block is modeled
 - Requested by: project owner (batch promotion into `data/`, not publication).
 - Verification method: `source-crosscheck` via the section-level proposal harness plus manual template review on 2026-12-04.
 - Remaining before publication: per-waterbody keeper spot checks are complete (see the [spot-check record](./2026-12-04-tx-keeper-spotcheck.md)); five zone-dependent pages remain held, and explicit owner instruction is still required per waterbody.
+
+## Amendment 2026-12-07
+
+The Red River May closure is no longer modeled with generic zone suffixes. The parser treats a general rule plus one labeled May closure as a date split, and the published IDs are now `tx-red-river-gar-alligator` and `tx-red-river-gar-alligator-may-closure`. No rule, evidence, source, effective date, or keeper decision changed. See [`2026-12-07-tx-red-river-gar-set-ids.md`](./2026-12-07-tx-red-river-gar-set-ids.md).

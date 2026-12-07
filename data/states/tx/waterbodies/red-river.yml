@@ -261,7 +261,7 @@ sets:
     verified:
       at: 2026-12-04
       by: source-crosscheck
-  - id: tx-red-river-gar-alligator-zone-1
+  - id: tx-red-river-gar-alligator
     species_id: gar-alligator
     species_group: gar
     state: TX
@@ -272,7 +272,7 @@ sets:
       from: 2026-09-01
       to: 2027-08-31
     variants:
-      - id: tx-red-river-gar-alligator-zone-1:default
+      - id: tx-red-river-gar-alligator:default
         conditions:
           date_window: year_round
         size:
@@ -299,7 +299,7 @@ sets:
     verified:
       at: 2026-12-04
       by: source-crosscheck
-  - id: tx-red-river-gar-alligator-zone-2
+  - id: tx-red-river-gar-alligator-may-closure
     species_id: gar-alligator
     species_group: gar
     state: TX
@@ -310,7 +310,7 @@ sets:
       from: 2026-09-01
       to: 2027-08-31
     variants:
-      - id: tx-red-river-gar-alligator-zone-2:may
+      - id: tx-red-river-gar-alligator-may-closure:may
         conditions:
           date_window: 05-01..05-last
           note: Below Lake Texoma

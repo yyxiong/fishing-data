@@ -180,3 +180,7 @@ npm run typecheck
 npx vitest run tests/parse-waterbody.test.ts
 npm run verify:data
 ```
+
+## Amendment 2026-12-07
+
+The Red River alligator gar IDs were renamed from `tx-red-river-gar-alligator-zone-1` / `-zone-2` to `tx-red-river-gar-alligator` / `-may-closure`. The parser now recognizes the general-rule-plus-May-closure pattern as a date split rather than geographic zones, so regeneration keeps the clearer IDs. No values, evidence, sources, effective dates, or keeper decisions changed. See [`2026-12-07-tx-red-river-gar-set-ids.md`](./2026-12-07-tx-red-river-gar-set-ids.md).

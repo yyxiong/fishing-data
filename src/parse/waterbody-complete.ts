@@ -211,6 +211,17 @@ export function parseWaterbodyComplete(
       dds.length > 1 && !hasLabels
         ? [{ dds, label: undefined as string | undefined }]
         : dds.map((dd) => ({ dds: [dd], label: labelOf(dd) }));
+    // A general rule plus one labeled May closure is a date split, not
+    // geographic zones; keep the label for the note but drop the zone key.
+    const dateSplitGar =
+      sectionCategory(heading) === "gar" &&
+      groups.length === 2 &&
+      groups.filter((group) => group.label).length === 1 &&
+      groups.some((group) =>
+        group.dds.some((dd) =>
+          /During May, no person shall take alligator gar/i.test(cleanText(dd.text())),
+        ),
+      );
     groups.forEach((group, index) => {
       const paragraphs = group.dds.flatMap(paragraphsOf);
       const prose = paragraphs.length
@@ -226,7 +237,7 @@ export function parseWaterbodyComplete(
         prose,
         locator: `${name} > ${headingLabel}${zoneLabel ? ` > ${zoneLabel}` : ""} > dd`,
         ...(zoneLabel ? { zoneLabel } : {}),
-        ...(zoned ? { zoneKey: `zone-${index + 1}` } : {}),
+        ...(zoned && !dateSplitGar ? { zoneKey: `zone-${index + 1}` } : {}),
       });
     });
   });
@@ -947,7 +958,7 @@ function parseGar(
   if (/During May, no person shall take alligator gar/i.test(prose)) {
     const quote = sentenceWith(prose, /During May, no person shall take alligator gar/i);
     pushSet(ctx, sets, usedKeys, warnings, {
-      key: "gar-alligator",
+      key: "gar-alligator-may-closure",
       species_id: "gar-alligator",
       species_group: "gar",
       variants: [
