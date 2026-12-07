@@ -33,6 +33,20 @@ A set may be `published` only when all of the following are true:
 | Waterbodies with local rules | 101 |
 | Index-only waterbodies | 3 (Southeast Texas group, State Parks, Sections of Rivers within State Parks) |
 
+## Season review schedule
+
+The current Texas season runs **2026-09-01 through 2027-08-31**. Review is due **2027-07-31**, one month before expiry. A durable one-shot reminder is scheduled for that date.
+
+Before the window closes:
+
+1. Re-fetch the TPWD statewide bag/length page, the exceptions index, the executive orders index, the alligator gar closure page, and all published waterbody pages.
+2. Run `npm run verify:data` and diff the parsed values against the committed YAML.
+3. Apply changes as YAML edits with a `correction` or `rule-change` changelog entry and a verification record.
+4. Run the data gate (`typecheck`, `test`, `validate`, `build`), then the site gate (`sync:data:published`, `check`, `test`, `build`, `test:e2e`).
+5. Only after owner approval, publish, push, and deploy.
+
+Do not let the site run past 2027-08-31 on stale rules without re-verifying the effective window.
+
 Some waterbody sets also carry an optional `zone: { key, label }` block when the official page gives different rules for different reaches of the same waterbody. Zone metadata is valid only on waterbody sets. When a species has more than one zone, the keeper checker requires the user to pick a zone instead of merging conflicting rules; sets without a zone apply to the whole waterbody.
 
 ## Procedure
