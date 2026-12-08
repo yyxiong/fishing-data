@@ -30,6 +30,19 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 
 Region pages are the assignment source; county text is taken from the lake page's Location line. The site groups related waters by county, then region, then water type, and never upgrades a missing region or county by guessing.
 
+### Waterbody map metadata (schema v2)
+
+These optional fields support discovery and map pages. They never change keeper decisions.
+
+| Field | Notes |
+| --- | --- |
+| `geo` | `center.lat`/`center.lon`, optional `bounds` (`north`, `south`, `east`, `west`), `source_id`, and `verified`. The center must fall inside the bounds, and bounds need `north > south` and `east > west`. |
+| `access_points` | Non-empty list of `name`, `kind` (`boat_ramp`, `bank_access`, `pier`, `other`), `lat`, `lon`, optional `url` and `note`, `source_id`, and `verified`. |
+| `stocking` | Non-empty list of `species_id`, `date`, optional `count` and `note`, `source_id`, and `verified`. |
+| `attractors` | Non-empty list of `name`, `kind` (`brush_pile`, `reef`, `other`), `lat`, `lon`, optional `depth_ft` and `note`, `source_id`, and `verified`. |
+
+Every block carries its own source and verification date so a stale coordinate or stocking record can be re-checked independently. Coordinates are decimal degrees; `depth_ft` is feet. The validator rejects unknown source ids, unknown stocking species, out-of-range coordinates, empty lists, and a center outside its bounds.
+
 ## RegulationSet
 
 A set is one species (or group) x scope x effective window. Units of publication and of the keeper checker are the **variant**, not the set.
@@ -165,6 +178,9 @@ Errors block `npm run build`. Warnings are reported but do not block.
 | Published notice without `verified` | error |
 | Draft notice without `verified` | warning |
 | Unknown id in `state.source_ids` | error |
+| Unknown source in waterbody `geo`, `access_points`, or `attractors` | error |
+| Unknown source or species in waterbody `stocking` | error |
+| Geo center outside bounds, or degenerate bounds | schema error |
 | Duplicate `official_water_id` in an index | error |
 | Duplicate waterbody name in an index | warning |
 | Size mixes `slot_*` with `min`/`max` | schema error |

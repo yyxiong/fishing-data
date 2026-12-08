@@ -213,6 +213,42 @@ export function validateDataset(ds: Dataset): Issue[] {
     }
   }
 
+  for (const meta of ds.waterbodies.values()) {
+    if (meta.geo && !ds.sources.has(meta.geo.source_id)) {
+      error(`${meta.id}.geo.source_id`, `unknown source ${meta.geo.source_id}`);
+    }
+    (meta.access_points ?? []).forEach((point, index) => {
+      if (!ds.sources.has(point.source_id)) {
+        error(
+          `${meta.id}.access_points[${index}].source_id`,
+          `unknown source ${point.source_id}`,
+        );
+      }
+    });
+    (meta.stocking ?? []).forEach((record, index) => {
+      if (!ds.species.has(record.species_id)) {
+        error(
+          `${meta.id}.stocking[${index}].species_id`,
+          `unknown species ${record.species_id}`,
+        );
+      }
+      if (!ds.sources.has(record.source_id)) {
+        error(
+          `${meta.id}.stocking[${index}].source_id`,
+          `unknown source ${record.source_id}`,
+        );
+      }
+    });
+    (meta.attractors ?? []).forEach((attractor, index) => {
+      if (!ds.sources.has(attractor.source_id)) {
+        error(
+          `${meta.id}.attractors[${index}].source_id`,
+          `unknown source ${attractor.source_id}`,
+        );
+      }
+    });
+  }
+
   for (const [state, list] of ds.waterbodyIndex) {
     const officialIds = new Set<string>();
     const names = new Set<string>();

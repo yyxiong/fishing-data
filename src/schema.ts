@@ -327,6 +327,103 @@ export const regulationSetSchema = z
     }
   });
 
+export const verifiedSchema = z
+  .object({
+    at: isoDate,
+    by: z.string().min(1),
+  })
+  .strict();
+
+export const latitude = z.number().min(-90).max(90);
+export const longitude = z.number().min(-180).max(180);
+
+export const coordinateSchema = z
+  .object({
+    lat: latitude,
+    lon: longitude,
+  })
+  .strict();
+
+export const geoBoundsSchema = z
+  .object({
+    north: latitude,
+    south: latitude,
+    east: longitude,
+    west: longitude,
+  })
+  .strict()
+  .refine((v) => v.north > v.south && v.east > v.west, {
+    message: "geo bounds need north > south and east > west",
+  });
+
+export const waterbodyGeoSchema = z
+  .object({
+    center: coordinateSchema,
+    bounds: geoBoundsSchema.optional(),
+    source_id: z.string().min(1),
+    verified: verifiedSchema,
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (!v.bounds) return;
+    const { center, bounds } = v;
+    if (
+      center.lat < bounds.south ||
+      center.lat > bounds.north ||
+      center.lon < bounds.west ||
+      center.lon > bounds.east
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "geo center must fall inside geo bounds",
+        path: ["center"],
+      });
+    }
+  });
+
+export const ACCESS_KIND = ["boat_ramp", "bank_access", "pier", "other"] as const;
+export const accessKind = z.enum(ACCESS_KIND);
+
+export const accessPointSchema = z
+  .object({
+    name: z.string().min(1),
+    kind: accessKind,
+    lat: latitude,
+    lon: longitude,
+    url: z.string().url().optional(),
+    note: z.string().optional(),
+    source_id: z.string().min(1),
+    verified: verifiedSchema,
+  })
+  .strict();
+
+export const stockingRecordSchema = z
+  .object({
+    species_id: z.string().min(1),
+    date: isoDate,
+    count: z.number().int().min(0).optional(),
+    note: z.string().optional(),
+    source_id: z.string().min(1),
+    verified: verifiedSchema,
+  })
+  .strict();
+
+export const ATTRACTOR_KIND = ["brush_pile", "reef", "other"] as const;
+export const attractorKind = z.enum(ATTRACTOR_KIND);
+
+export const attractorSchema = z
+  .object({
+    name: z.string().min(1),
+    kind: attractorKind,
+    lat: latitude,
+    lon: longitude,
+    depth_ft: z.number().min(0).max(500).optional(),
+    note: z.string().optional(),
+    source_id: z.string().min(1),
+    verified: verifiedSchema,
+  })
+  .strict();
+
 export const waterbodyMetaSchema = z
   .object({
     id: z.string().min(1),
@@ -338,6 +435,10 @@ export const waterbodyMetaSchema = z
     county: z.string().min(1).optional(),
     region: region.optional(),
     aliases: z.array(z.string()).optional(),
+    geo: waterbodyGeoSchema.optional(),
+    access_points: z.array(accessPointSchema).min(1).optional(),
+    stocking: z.array(stockingRecordSchema).min(1).optional(),
+    attractors: z.array(attractorSchema).min(1).optional(),
   })
   .strict();
 
@@ -450,6 +551,15 @@ export type Bag = z.infer<typeof bagSchema>;
 export type Conditions = z.infer<typeof conditionsSchema>;
 export type Variant = z.infer<typeof variantSchema>;
 export type RegulationSet = z.infer<typeof regulationSetSchema>;
+export type Verified = z.infer<typeof verifiedSchema>;
+export type Coordinate = z.infer<typeof coordinateSchema>;
+export type GeoBounds = z.infer<typeof geoBoundsSchema>;
+export type WaterbodyGeo = z.infer<typeof waterbodyGeoSchema>;
+export type AccessKind = z.infer<typeof accessKind>;
+export type AccessPoint = z.infer<typeof accessPointSchema>;
+export type StockingRecord = z.infer<typeof stockingRecordSchema>;
+export type AttractorKind = z.infer<typeof attractorKind>;
+export type Attractor = z.infer<typeof attractorSchema>;
 export type WaterbodyMeta = z.infer<typeof waterbodyMetaSchema>;
 export type PageNote = z.infer<typeof pageNoteSchema>;
 export type Species = z.infer<typeof speciesSchema>;

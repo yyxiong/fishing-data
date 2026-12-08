@@ -4,7 +4,7 @@ import type { Dataset } from "./load";
 import { writeJson } from "./io";
 import type { Notice, RegulationSet, WaterbodyMeta } from "./schema";
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 export interface BuildOptions {
   includeDraft?: boolean;
