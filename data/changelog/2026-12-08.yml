@@ -1,0 +1,7 @@
+entries:
+  - id: 2026-12-08-tx-waterbody-region-county
+    date: "2026-12-08"
+    state: TX
+    type: structure
+    summary: Added optional TPWD Lake Finder region metadata to 66 indexed waterbodies and county text to 38, sourced from official TPWD region and lake pages. No limits, evidence, effective dates, or keeper decisions changed.
+    status: published

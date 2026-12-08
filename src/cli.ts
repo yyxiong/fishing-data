@@ -126,6 +126,7 @@ function reconcileIndexNames(
     meta.url = existing.waterbody.url;
     meta.type = existing.waterbody.type;
     if (existing.waterbody.county) meta.county = existing.waterbody.county;
+    if (existing.waterbody.region) meta.region = existing.waterbody.region;
   }
 }
 
@@ -246,6 +247,7 @@ async function cmdParse(values: CliValues): Promise<void> {
         indexEntry.url = waterbodyOutput.waterbody.url;
         indexEntry.type = waterbodyOutput.waterbody.type;
         if (waterbodyOutput.waterbody.county) indexEntry.county = waterbodyOutput.waterbody.county;
+        if (waterbodyOutput.waterbody.region) indexEntry.region = waterbodyOutput.waterbody.region;
       } else {
         console.log(
           `  proposal name "${waterbodyOutput.waterbody.name}" differs from index "${indexEntry.name}"; index unchanged`,

@@ -5,6 +5,7 @@ waterbody:
   official_water_id: "0566"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0566
+  region: Prairies & Lakes
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0566
   fetched_at: 2026-12-04T01:24:14.941Z

@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0688"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0688
+  region: Panhandle Plains
+  county: Concho, Coleman, and Runnels counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0688
   fetched_at: 2026-12-04T01:24:13.078Z

@@ -7,6 +7,7 @@ waterbody:
   official_water_id: "0001"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0001
+  region: Panhandle Plains
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0001
   fetched_at: 2026-12-04T01:22:41.010Z

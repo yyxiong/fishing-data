@@ -5,6 +5,7 @@ waterbody:
   official_water_id: "0694"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0694
+  region: Pineywoods
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0694
   fetched_at: 2026-12-04T01:22:42.292Z

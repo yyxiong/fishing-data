@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0278"
   type: reservoir
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278
+  region: South Texas Plains
+  county: Zapata and Starr counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278
   fetched_at: '2026-12-03T15:03:18.753Z'

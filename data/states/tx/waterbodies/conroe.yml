@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0192"
   type: reservoir
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0192
+  region: Pineywoods
+  county: Montgomery and Walker counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0192
   fetched_at: 2026-12-03T10:23:06.171Z

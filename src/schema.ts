@@ -27,6 +27,17 @@ export const WATER_TYPE = [
 ] as const;
 export const waterType = z.enum(WATER_TYPE);
 
+export const REGION = [
+  "Panhandle Plains",
+  "Prairies & Lakes",
+  "Pineywoods",
+  "Gulf Coast",
+  "South Texas Plains",
+  "Hill Country",
+  "Big Bend Country",
+] as const;
+export const region = z.enum(REGION);
+
 export const SPECIES_GROUP = [
   "black_bass",
   "temperate_bass",
@@ -324,7 +335,8 @@ export const waterbodyMetaSchema = z
     official_water_id: z.string().min(1),
     type: waterType,
     url: z.string().url(),
-    county: z.string().optional(),
+    county: z.string().min(1).optional(),
+    region: region.optional(),
     aliases: z.array(z.string()).optional(),
   })
   .strict();

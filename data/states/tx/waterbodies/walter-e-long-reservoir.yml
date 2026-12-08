@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0235"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0235
+  region: Hill Country
+  county: Travis County
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0235
   fetched_at: 2026-12-04T01:24:50.481Z

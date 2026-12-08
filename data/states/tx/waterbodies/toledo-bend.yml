@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0734"
   type: reservoir
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0734
+  region: Pineywoods
+  county: Shelby, Sabine, and Newton counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0734
   fetched_at: 2026-12-03T10:18:33.956Z

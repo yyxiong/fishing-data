@@ -19,6 +19,17 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 
 `name` is the waterbody's TPWD detail-page H1 (for example, "Tucker"). `aliases` holds the label from the TPWD exceptions index when it differs (for example, "Tucker Lake"). Keep scope sentences out of `name`; store them in `page_notes` or rule notes instead. The site displays the longest of `name` and `aliases`, so the fuller list label stays visible while the canonical H1 remains the stable id source.
 
+### Waterbody location metadata
+
+`county` and `region` are optional display and grouping fields on the waterbody meta. They do not change keeper behavior.
+
+| Field | Notes |
+| --- | --- |
+| `county` | County or counties from the official TPWD Lake Finder page. Multi-county values use a readable list, for example `Hopkins, Rains, and Wood counties`. Leave empty when the official page does not state a county. |
+| `region` | TPWD Lake Finder region: `Panhandle Plains`, `Prairies & Lakes`, `Pineywoods`, `Gulf Coast`, `South Texas Plains`, `Hill Country`, or `Big Bend Country`. Leave empty for community lakes, rivers, and other waters not listed in the Lake Finder. |
+
+Region pages are the assignment source; county text is taken from the lake page's Location line. The site groups related waters by county, then region, then water type, and never upgrades a missing region or county by guessing.
+
 ## RegulationSet
 
 A set is one species (or group) x scope x effective window. Units of publication and of the keeper checker are the **variant**, not the set.

@@ -8,30 +8,37 @@ waterbodies:
     official_water_id: "0001"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0001
+    region: Panhandle Plains
   - id: tx-alan-henry
     state: TX
     name: Alan Henry
     official_water_id: "0006"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0006
+    region: Panhandle Plains
   - id: tx-athens
     state: TX
     name: Athens
     official_water_id: "0031"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0031
+    region: Prairies & Lakes
+    county: Henderson County
   - id: tx-b-a-steinhagen
     state: TX
     name: B. A. Steinhagen
     official_water_id: "0694"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0694
+    region: Pineywoods
   - id: tx-bastrop
     state: TX
     name: Bastrop
     official_water_id: "0046"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0046
+    region: Prairies & Lakes
+    county: Bastrop County
   - id: tx-bellwood
     state: TX
     name: Bellwood
@@ -44,12 +51,16 @@ waterbodies:
     official_water_id: "0061"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0061
+    region: Prairies & Lakes
+    county: Bell and Coryell counties
   - id: tx-bob-sandlin
     state: TX
     name: Bob Sandlin
     official_water_id: "0646"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0646
+    region: Pineywoods
+    county: Titus, Camp, and Franklin counties
   - id: tx-boerne-city-park-lake
     state: TX
     name: Boerne City Park Lake
@@ -64,6 +75,8 @@ waterbodies:
     official_water_id: "2067"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2067
+    region: Prairies & Lakes
+    county: Fannin County
   - id: tx-victor-braunig
     state: TX
     name: Victor Braunig
@@ -72,6 +85,8 @@ waterbodies:
     official_water_id: "0106"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0106
+    region: South Texas Plains
+    county: Bexar County
   - id: tx-brushy-creek-lake-and-brushy-creek
     state: TX
     name: Brushy Creek Lake and Brushy Creek
@@ -86,6 +101,8 @@ waterbodies:
     official_water_id: "0886"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0886
+    region: Prairies & Lakes
+    county: Brazos County
   - id: tx-buck-lake
     state: TX
     name: Buck Lake
@@ -98,18 +115,23 @@ waterbodies:
     official_water_id: "0128"
     type: lake
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0128
+    region: Pineywoods
+    county: Harrison and Marion counties
   - id: tx-calaveras
     state: TX
     name: Calaveras
     official_water_id: "0131"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0131
+    region: South Texas Plains
   - id: tx-canyon
     state: TX
     name: Canyon
     official_water_id: "0143"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0143
+    region: Hill Country
+    county: Comal County
   - id: tx-canyon-lake-project-6
     state: TX
     name: "Canyon Lake Project #6"
@@ -122,12 +144,15 @@ waterbodies:
     official_water_id: "0149"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0149
+    region: South Texas Plains
   - id: tx-choke-canyon-reservoir
     state: TX
     name: Choke Canyon Reservoir
     official_water_id: "0164"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0164
+    region: South Texas Plains
+    county: Live Oak and McMullen counties
   - id: tx-clear-creek
     state: TX
     name: Clear Creek
@@ -152,12 +177,15 @@ waterbodies:
     official_water_id: "0176"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0176
+    region: Prairies & Lakes
+    county: Johnson County
   - id: tx-coffee-mill
     state: TX
     name: Coffee Mill
     official_water_id: "0178"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0178
+    region: Prairies & Lakes
   - id: tx-community-fishing-lakes
     state: TX
     name: Community Fishing Lakes
@@ -194,12 +222,16 @@ waterbodies:
     official_water_id: "0192"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0192
+    region: Pineywoods
+    county: Montgomery and Walker counties
   - id: tx-davy-crockett
     state: TX
     name: Davy Crockett
     official_water_id: "0230"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0230
+    region: Prairies & Lakes
+    county: Fannin County
   - id: tx-deputy-darren-goforth-park-lake
     state: TX
     name: Deputy Darren Goforth Park Lake
@@ -224,12 +256,16 @@ waterbodies:
     official_water_id: "0278"
     type: reservoir
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278
+    region: South Texas Plains
+    county: Zapata and Starr counties
   - id: tx-fayette-county
     state: TX
     name: Fayette County
     official_water_id: "0282"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0282
+    region: Prairies & Lakes
+    county: Fayette County
   - id: tx-forest-park-denton
     state: TX
     name: Forest Park (Denton)
@@ -244,12 +280,15 @@ waterbodies:
     official_water_id: "0433"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0433
+    region: Pineywoods
+    county: Hopkins, Rains, and Wood counties
   - id: tx-fort-parker-state-park
     state: TX
     name: Fort Parker State Park
     official_water_id: "0291"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0291
+    region: Prairies & Lakes
   - id: tx-generations-park
     state: TX
     name: Generations Park
@@ -262,12 +301,15 @@ waterbodies:
     official_water_id: "1778"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1778
+    region: Pineywoods
   - id: tx-grapevine
     state: TX
     name: Grapevine
     official_water_id: "0320"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0320
+    region: Prairies & Lakes
+    county: Tarrant and Denton counties
   - id: tx-guadalupe-river
     state: TX
     name: Guadalupe River
@@ -280,36 +322,45 @@ waterbodies:
     official_water_id: "0369"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0369
+    region: Pineywoods
+    county: Houston County
   - id: tx-hubbard-creek-reservoir
     state: TX
     name: Hubbard Creek Reservoir
     official_water_id: "0372"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0372
+    region: Panhandle Plains
+    county: Stephens County
   - id: tx-jacksonville
     state: TX
     name: Jacksonville
     official_water_id: "0389"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0389
+    region: Pineywoods
   - id: tx-joe-pool
     state: TX
     name: Joe Pool
     official_water_id: "0582"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0582
+    region: Prairies & Lakes
+    county: Tarrant, Ellis, and Dallas counties
   - id: tx-kirby
     state: TX
     name: Kirby
     official_water_id: "0416"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0416
+    region: Panhandle Plains
   - id: tx-kurth
     state: TX
     name: Kurth
     official_water_id: "0420"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0420
+    region: Pineywoods
   - id: tx-lake-kyle
     state: TX
     name: Lake Kyle
@@ -324,30 +375,38 @@ waterbodies:
     official_water_id: "0737"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737
+    region: Hill Country
   - id: tx-lake-o-the-pines
     state: TX
     name: Lake O' the Pines
     official_water_id: "0428"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0428
+    region: Pineywoods
   - id: tx-lavon
     state: TX
     name: Lavon
     official_water_id: "0434"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0434
+    region: Prairies & Lakes
+    county: Collin County
   - id: tx-lewisville
     state: TX
     name: Lewisville
     official_water_id: "0301"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0301
+    region: Prairies & Lakes
+    county: Denton County
   - id: tx-livingston
     state: TX
     name: Livingston
     official_water_id: "0451"
     type: lake
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0451
+    region: Pineywoods
+    county: Polk, San Jacinto, Trinity, and Walker counties
   - id: tx-lost-maples-lower
     state: TX
     name: Lost Maples - Lower
@@ -372,66 +431,81 @@ waterbodies:
     official_water_id: "0471"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0471
+    region: Prairies & Lakes
   - id: tx-meredith
     state: TX
     name: Meredith
     official_water_id: "0494"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0494
+    region: Panhandle Plains
   - id: tx-mill-creek-lake
     state: TX
     name: Mill Creek Lake
     official_water_id: "0503"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0503
+    region: Prairies & Lakes
+    county: Van Zandt County
   - id: tx-mineral-wells
     state: TX
     name: Mineral Wells
     official_water_id: "0507"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0507
+    region: Prairies & Lakes
   - id: tx-monticello
     state: TX
     name: Monticello
     official_water_id: "0090"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0090
+    region: Pineywoods
+    county: Titus County
   - id: tx-moss
     state: TX
     name: Moss
     official_water_id: "0511"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0511
+    region: Prairies & Lakes
   - id: tx-mountain-creek-lake-dallas-county
     state: TX
     name: Mountain Creek Lake (Dallas County)
     official_water_id: "0513"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0513
+    region: Prairies & Lakes
   - id: tx-murvaul
     state: TX
     name: Murvaul
     official_water_id: "0519"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0519
+    region: Pineywoods
+    county: Panola County
   - id: tx-nacogdoches
     state: TX
     name: Nacogdoches
     official_water_id: "0521"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0521
+    region: Pineywoods
   - id: tx-naconiche
     state: TX
     name: Naconiche
     official_water_id: "2010"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2010
+    region: Pineywoods
   - id: tx-nasworthy
     state: TX
     name: Nasworthy
     official_water_id: "0522"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0522
+    region: Panhandle Plains
+    county: Tom Green County
   - id: tx-neches-river
     state: TX
     name: Neches River
@@ -450,12 +524,15 @@ waterbodies:
     official_water_id: "0688"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0688
+    region: Panhandle Plains
+    county: Concho, Coleman, and Runnels counties
   - id: tx-palestine
     state: TX
     name: Palestine
     official_water_id: "0566"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0566
+    region: Prairies & Lakes
   - id: tx-lake-pflugerville
     state: TX
     name: Lake Pflugerville
@@ -476,18 +553,22 @@ waterbodies:
     official_water_id: "0658"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0658
+    region: Pineywoods
   - id: tx-proctor
     state: TX
     name: Proctor
     official_water_id: "0594"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0594
+    region: Panhandle Plains
+    county: Comanche County
   - id: tx-purtis-creek-state-park-lake
     state: TX
     name: Purtis Creek State Park Lake
     official_water_id: "0593"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0593
+    region: Prairies & Lakes
   - id: tx-ratcliff
     state: TX
     name: Ratcliff
@@ -500,12 +581,16 @@ waterbodies:
     official_water_id: "0599"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0599
+    region: Pineywoods
+    county: Walker County
   - id: tx-ray-hubbard
     state: TX
     name: Ray Hubbard
     official_water_id: "0600"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0600
+    region: Prairies & Lakes
+    county: Collin, Dallas, Rockwall, and Kaufman counties
   - id: tx-red-river
     state: TX
     name: Red River
@@ -520,6 +605,7 @@ waterbodies:
     official_water_id: "0615"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0615
+    region: Prairies & Lakes
   - id: tx-sabine-river
     state: TX
     name: Sabine River
@@ -532,6 +618,8 @@ waterbodies:
     official_water_id: "0640"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0640
+    region: Pineywoods
+    county: Jasper County
   - id: tx-sections-of-rivers-within-state-parks
     state: TX
     name: Sections of Rivers within State Parks
@@ -544,6 +632,8 @@ waterbodies:
     official_water_id: "0667"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0667
+    region: Gulf Coast
+    county: Harris County
   - id: tx-southeast-texas
     state: TX
     name: Southeast Texas
@@ -574,24 +664,30 @@ waterbodies:
     official_water_id: "0714"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0714
+    region: Prairies & Lakes
+    county: Van Zandt, Rains, and Hunt counties
   - id: tx-texoma
     state: TX
     name: Texoma
     official_water_id: "0723"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723
+    region: Prairies & Lakes
   - id: tx-timpson
     state: TX
     name: Timpson
     official_water_id: "0731"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0731
+    region: Pineywoods
   - id: tx-toledo-bend
     state: TX
     name: Toledo Bend
     official_water_id: "0734"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0734
+    region: Pineywoods
+    county: Shelby, Sabine, and Newton counties
   - id: tx-trinity-river
     state: TX
     name: Trinity River
@@ -618,18 +714,23 @@ waterbodies:
     official_water_id: "0763"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0763
+    region: Prairies & Lakes
   - id: tx-walter-e-long-reservoir
     state: TX
     name: Walter E. Long Reservoir
     official_water_id: "0235"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0235
+    region: Hill Country
+    county: Travis County
   - id: tx-welsh
     state: TX
     name: Welsh
     official_water_id: "0867"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0867
+    region: Pineywoods
+    county: Titus County
   - id: tx-west-fork-trinity-river
     state: TX
     name: West Fork Trinity River
@@ -642,9 +743,12 @@ waterbodies:
     official_water_id: "0045"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0045
+    region: Prairies & Lakes
+    county: Somervell County
   - id: tx-worth
     state: TX
     name: Worth
     official_water_id: "0803"
     type: unknown
     url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0803
+    region: Prairies & Lakes

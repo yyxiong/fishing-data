@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0128"
   type: lake
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0128
+  region: Pineywoods
+  county: Harrison and Marion counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0128
   fetched_at: '2026-12-03T15:02:53.200Z'

@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0594"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0594
+  region: Panhandle Plains
+  county: Comanche County
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0594
   fetched_at: 2026-12-04T01:24:20.441Z

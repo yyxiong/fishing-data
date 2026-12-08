@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0600"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0600
+  region: Prairies & Lakes
+  county: Collin, Dallas, Rockwall, and Kaufman counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0600
   fetched_at: 2026-12-04T01:24:26.715Z

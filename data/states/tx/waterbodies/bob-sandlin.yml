@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0646"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0646
+  region: Pineywoods
+  county: Titus, Camp, and Franklin counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0646
   fetched_at: 2026-12-04T01:22:46.998Z

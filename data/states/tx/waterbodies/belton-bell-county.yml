@@ -5,7 +5,8 @@ waterbody:
   official_water_id: "0061"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0061
-  county: Bell County
+  region: Prairies & Lakes
+  county: Bell and Coryell counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0061
   fetched_at: 2026-12-04T01:14:49.921Z

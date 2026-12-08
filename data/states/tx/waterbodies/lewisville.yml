@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0301"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0301
+  region: Prairies & Lakes
+  county: Denton County
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0301
   fetched_at: 2026-12-04T01:23:46.960Z

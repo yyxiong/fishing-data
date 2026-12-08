@@ -7,6 +7,8 @@ waterbody:
   official_water_id: "2067"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2067
+  region: Prairies & Lakes
+  county: Fannin County
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=2067
   fetched_at: 2026-12-04T01:22:49.863Z

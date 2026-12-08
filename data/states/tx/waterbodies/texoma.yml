@@ -5,6 +5,7 @@ waterbody:
   official_water_id: "0723"
   type: reservoir
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723
+  region: Prairies & Lakes
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723
   fetched_at: 2026-12-03T10:22:16.901Z

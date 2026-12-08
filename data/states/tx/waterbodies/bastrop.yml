@@ -5,6 +5,8 @@ waterbody:
   official_water_id: "0046"
   type: unknown
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0046
+  region: Prairies & Lakes
+  county: Bastrop County
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0046
   fetched_at: 2026-12-04T01:22:43.855Z

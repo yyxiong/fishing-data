@@ -5,6 +5,8 @@ waterbody:
   official_water_id: '0451'
   type: lake
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0451
+  region: Pineywoods
+  county: Polk, San Jacinto, Trinity, and Walker counties
 snapshot:
   url: https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0451
   fetched_at: '2026-12-03T15:03:03.049Z'

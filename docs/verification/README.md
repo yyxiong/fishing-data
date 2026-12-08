@@ -70,6 +70,12 @@ Scope: ...
 - Record the review date as `verified.at`; do not backdate.
 - A later correction gets its own record or an amendment section; do not rewrite history silently.
 
+## Metadata reviews
+
+| Record | Scope |
+| --- | --- |
+| [`2026-12-08-tx-waterbody-metadata.md`](./2026-12-08-tx-waterbody-metadata.md) | TPWD Lake Finder region for 66 waterbodies; county text for 38; no regulation values changed |
+
 ## Coverage audits
 
 Coverage audits are planning artifacts, not verification records. They classify index-only waterbodies, count sections, and group rule fingerprints so the next curation batch can be scoped. They do not publish data and do not satisfy the evidence gate for any set.
