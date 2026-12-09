@@ -22,10 +22,16 @@
     "verify:evidence": "tsx .qoder/skills/fetch-verify-regulations/scripts/verify-evidence.ts --include-draft",
     "verify:data": "npm run validate && npm run verify:evidence",
     "audit:coverage": "tsx src/audit/cli.ts",
-    "audit:curated": "tsx src/audit/cli.ts --curated"
+    "audit:curated": "tsx src/audit/cli.ts --curated",
+    "map:fetch": "tsx src/map/cli.ts fetch",
+    "map:stocking": "tsx src/map/cli.ts stocking",
+    "map:build": "tsx src/map/cli.ts build",
+    "map:report": "tsx src/map/cli.ts report",
+    "map:refresh": "tsx src/map/cli.ts refresh"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
+    "fflate": "^0.8.4",
     "yaml": "^2.6.0",
     "zod": "^3.23.8"
   },

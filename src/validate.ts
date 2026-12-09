@@ -213,6 +213,8 @@ export function validateDataset(ds: Dataset): Issue[] {
     }
   }
 
+  const currentYear = new Date().getUTCFullYear();
+
   for (const meta of ds.waterbodies.values()) {
     if (meta.geo && !ds.sources.has(meta.geo.source_id)) {
       error(`${meta.id}.geo.source_id`, `unknown source ${meta.geo.source_id}`);
@@ -225,6 +227,7 @@ export function validateDataset(ds: Dataset): Issue[] {
         );
       }
     });
+    const stockingKeys = new Set<string>();
     (meta.stocking ?? []).forEach((record, index) => {
       if (!ds.species.has(record.species_id)) {
         error(
@@ -238,6 +241,20 @@ export function validateDataset(ds: Dataset): Issue[] {
           `unknown source ${record.source_id}`,
         );
       }
+      if (record.year > currentYear) {
+        error(
+          `${meta.id}.stocking[${index}].year`,
+          `stocking year ${record.year} is after the current year ${currentYear}`,
+        );
+      }
+      const key = `${record.species_id}|${record.year}|${record.size ?? ""}`;
+      if (stockingKeys.has(key)) {
+        error(
+          `${meta.id}.stocking[${index}]`,
+          `duplicate stocking record for ${record.species_id} in ${record.year}`,
+        );
+      }
+      stockingKeys.add(key);
     });
     (meta.attractors ?? []).forEach((attractor, index) => {
       if (!ds.sources.has(attractor.source_id)) {
@@ -247,6 +264,66 @@ export function validateDataset(ds: Dataset): Issue[] {
         );
       }
     });
+
+    const points: { label: string; lat: number; lon: number }[] = [
+      ...(meta.access_points ?? []).map((point, index) => ({
+        label: `access_points[${index}]`,
+        lat: point.lat,
+        lon: point.lon,
+      })),
+      ...(meta.attractors ?? []).map((point, index) => ({
+        label: `attractors[${index}]`,
+        lat: point.lat,
+        lon: point.lon,
+      })),
+    ];
+    const seenPoints = new Set<string>();
+    for (const point of points) {
+      const key = `${point.lat.toFixed(4)},${point.lon.toFixed(4)}`;
+      if (seenPoints.has(key)) {
+        error(
+          `${meta.id}.${point.label}`,
+          `duplicate map point at ${point.lat},${point.lon}`,
+        );
+      }
+      seenPoints.add(key);
+    }
+
+    if (meta.state === "TX" && meta.geo) {
+      const { center, bounds } = meta.geo;
+      const inTexas = (lat: number, lon: number) =>
+        lat >= 25.5 && lat <= 36.6 && lon >= -106.7 && lon <= -93.4;
+      if (!inTexas(center.lat, center.lon)) {
+        error(`${meta.id}.geo.center`, `center falls outside the Texas envelope`);
+      }
+      if (bounds) {
+        for (const [label, lat, lon] of [
+          ["north-west", bounds.north, bounds.west],
+          ["north-east", bounds.north, bounds.east],
+          ["south-west", bounds.south, bounds.west],
+          ["south-east", bounds.south, bounds.east],
+        ] as const) {
+          if (!inTexas(lat, lon)) {
+            error(`${meta.id}.geo.bounds`, `${label} corner falls outside the Texas envelope`);
+            break;
+          }
+        }
+        const tolerance = 0.02;
+        for (const point of points) {
+          if (
+            point.lat < bounds.south - tolerance ||
+            point.lat > bounds.north + tolerance ||
+            point.lon < bounds.west - tolerance ||
+            point.lon > bounds.east + tolerance
+          ) {
+            warn(
+              `${meta.id}.${point.label}`,
+              `point ${point.lat},${point.lon} falls outside the geo bounds`,
+            );
+          }
+        }
+      }
+    }
   }
 
   for (const [state, list] of ds.waterbodyIndex) {
@@ -267,6 +344,27 @@ export function validateDataset(ds: Dataset): Issue[] {
         warn(`${state}.waterbodies`, `duplicate waterbody name ${waterbody.name}`);
       }
       names.add(waterbody.name);
+    }
+  }
+
+  for (const [state, manifest] of ds.topLakes) {
+    for (const entry of manifest.waterbodies) {
+      const meta = ds.waterbodies.get(entry.id);
+      const where = `top-lakes ${state} ${entry.id}`;
+      if (!meta) {
+        error(where, `unknown waterbody ${entry.id}`);
+        continue;
+      }
+      if (meta.state !== state) {
+        error(where, `waterbody belongs to ${meta.state}, not ${state}`);
+      }
+      const report = entry.tier === "A" ? error : warn;
+      if (!meta.geo) {
+        report(`${where}.geo`, `tier ${entry.tier} top lake is missing geo metadata`);
+      }
+      if (!meta.access_points || meta.access_points.length === 0) {
+        report(`${where}.access_points`, `tier ${entry.tier} top lake is missing access points`);
+      }
     }
   }
 

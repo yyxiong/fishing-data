@@ -60,7 +60,8 @@ describe("waterbodyMetaSchema", () => {
       stocking: [
         {
           species_id: "largemouth-bass",
-          date: "2026-04-01",
+          year: 2026,
+          size: "Fingerling",
           count: 125000,
           source_id: "tx-tpwd-stocking",
           verified: { at: "2026-12-08", by: "source check" },

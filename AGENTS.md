@@ -1,0 +1,63 @@
+# 数据更新守则
+
+适用于 `fishing-data` 的 YAML 数据、`src/map` 采集构建，以及同步到 `creelwise` 的发布流程。
+
+## 1. 真实性优先
+
+- 只写入官方来源可核对的数据；不编造、不推断坐标、物种、数量或日期。
+- 不确定、存在歧义或无法映射的条目必须剔除，并在 `map:report` 与数据备注中标记。宁可缺数据，不可写错数据。
+- 每个 `geo`、`access_points`、`stocking`、`attractors` 块都必须带 `source_id` 与 `verified`；不得复用模糊来源。
+- `verified.by` 要写清来源与快照日期；Wayback 抓取时记录快照日期。
+
+## 2. 放养记录（stocking）
+
+- 记录粒度为 `species_id` + `year` + 可选 `size`；同物种/年/规格聚合 `count`。
+- TPWD 标签必须先在 `data/states/tx/map/stocking-species.yml` 显式映射，不得运行时猜测。
+- 已核实的语义：
+  - `Bass, Palmetto`、`Bass, Sunshine` → `hybrid-striped-bass`（TPWD 将 Palmetto/Sunshine 定义为杂交条纹鲈）。
+  - `Bass, Largemouth`、`Kemp's Largemouth`、`Mixed Largemouth`、`Florida Largemouth`、`Lone Star`、`Northern Largemouth`、`ShareLunker largemouth` → `largemouth-bass`。
+  - `Black crappie x White crappie` → `crappie`；`Sunfish, Green x Redear` 等太阳鱼变种 → `sunfish`；`Trout, Rainbow` / `Trout, Brown` → `trout`。
+- 目录中无对应物种的标签（如 Rock Bass、Grass Carp、Yellow Perch、Tarpon）：不写入记录，保留在 `stocking_note` 的省略清单里，并让 `map:report` 标记 `unmapped-species`。
+- 快照没有放养表：不生成 `stocking`，写入 `stocking_note: "Stocking history unavailable: ..."`；`map:report` 标记 `missing`。
+- 覆盖完整的湖不写 `stocking_note`。备注只解释缺失/省略，不得改变或补全记录。
+- 规格文本统一 Title Case（`fingerling` / `FINGERLING` → `Fingerling`）。
+- 年份范围 1900..当前 UTC 年；未来年份丢弃。
+
+## 3. 鱼礁分类（attractors）
+
+- 只做保守归类：明确天然木质（brush、cedar、timber、juniper、pallet、crib、christmas tree）→ `brush_pile`；明确石质/混凝土（concrete、stone、gravel、rubble）→ `reef`。
+- 含 artificial、PVC、pipe、Mossback、Fishiding、cube 或混合描述 → 一律 `other`。无法确定时选 `other`，不得为了好看归类。
+
+## 4. 准入点（access_points）
+
+- 只接受 `AccessType = Lake/Reservoir`；其他类型（River/Stream 等）排除并在报告中列出。
+- 超出湖泊边界 0.02° 容差的点、同一湖内重复坐标（4 位小数）剔除并列出，不得静默删除。
+- TPWD 坡道层没有坡道名，名称使用 TPWAID（`Public boat ramp (TPWD ...)`），不得编造名称。
+- 边界来自 TPWD Lakes 图层的 extent，中心点也来自官方图层。
+
+## 5. 构建与验证门禁
+
+每次数据变更必须全部通过：
+
+1. `npm run typecheck`
+2. `npm test`（含 `map-parse`、`waterbody-map-schema`）
+3. `npm run validate`：0 errors / 0 warnings
+4. `npm run map:build` 连续运行两次，`map.yml` sha256 相同（确定性）
+5. `npm run map:report`：确认无未解释的 issue；核对 `stocking_note` 数量 = `missing` + `unmapped-species` 湖数
+6. 站点：`npm run sync:data:published` → `npm run check` → `npm test` → `PUBLIC_INDEXABLE=true npm run build` → `npm run verify:indexing` → `npx playwright test`
+
+Wayback 抓取说明：`web.archive.org` 对 undici/fetch 可能返回 429，使用 `node:https` 下载；保持 8 秒间隔与 429 退避，不伪造 User-Agent。
+
+## 6. 部署后核对
+
+- 记录本次 deployment ID 与线上 URL。
+- 从生产环境抓取 keeper 页面，确认包含 `stocking_note` 文本（Canyon/Proctor/Ray Hubbard 为 unavailable；Lake Fork/Conroe/Texoma/Meredith/Victor Braunig 为 partial）。
+- 确认 Palmetto 湖泊（Victor Braunig、Casa Blanca、Conroe、Walter E. Long、Falcon、Lewisville、Grapevine、Hubbard Creek、O' the Pines、Lavon、Nasworthy、Palestine、Richland-Chambers、Sam Rayburn、Tawakoni、Waco）的 `hybrid-striped-bass` 记录与原始聚合一致；不得再出现 Palmetto 计入 `largemouth-bass`。
+- 线上资源与本地构建一致（页面数、sitemap、hreflang、deployment 版本）。
+
+## 7. 流程与安全
+
+- 不得打印 `.env`、API token 或任何密钥。
+- 未经明确授权，不 commit、不 push、不部署。
+- 提交时只包含本次数据改动；不要改写无关的 `data/changelog/*` 或其他进行中的修改。
+- 数据源 URL、快照与原始缓存（`raw/`）仅本地使用；`raw/` 不入库。

@@ -15,3 +15,19 @@ sources:
     publisher: Texas Parks and Wildlife Department
     url: https://tpwd.texas.gov/oa/GarClosure
     title: Alligator Gar Special Restrictions and Reporting
+  - id: tx-tpwd-lakes
+    publisher: Texas Parks and Wildlife Department
+    url: https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Lakes/FeatureServer/0
+    title: TPWD Lakes and Bays Geometry
+  - id: tx-tpwd-boat-ramps
+    publisher: Texas Parks and Wildlife Department
+    url: https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0
+    title: Public Boat Ramps
+  - id: tx-tpwd-fish-habitat
+    publisher: Texas Parks and Wildlife Department
+    url: https://tpwd.texas.gov/fishboat/fish/recreational/lakes/media/Habitat_Structures_Data_Download.zip
+    title: Texas Fish Habitat Structures
+  - id: tx-tpwd-stocking-history
+    publisher: Texas Parks and Wildlife Department
+    url_pattern: https://tpwd.texas.gov/fishboat/fish/action/stock_bywater.php?WB_code={water_id}
+    title: Fish Stocking History by Waterbody

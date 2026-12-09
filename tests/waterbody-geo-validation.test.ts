@@ -29,7 +29,7 @@ describe("waterbody map metadata validation", () => {
       stocking: [
         {
           species_id: "missing-species",
-          date: "2026-04-01",
+          year: 2026,
           source_id: "missing-source-2",
           verified,
         },

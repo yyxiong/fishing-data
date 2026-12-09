@@ -1,0 +1,216 @@
+state: TX
+version: 1
+selected_at: 2026-12-09
+waterbodies:
+  - id: tx-toledo-bend
+    tier: A
+    rationale: Largest Texas reservoir by surface area with cross-state fishing pressure.
+    lake_name: Toledo Bend Reservoir
+    ramp_names:
+      - Toledo Bend
+      - Toledo Bend Reservoir
+    habitat_names:
+      - Toledo Bend
+  - id: tx-sam-rayburn
+    tier: A
+    rationale: Major East Texas reservoir and a top bass and crappie destination.
+    lake_name: Sam Rayburn Reservoir
+    ramp_names:
+      - Sam Rayburn
+      - Lake Sam Rayburn
+    habitat_names:
+      - Sam Rayburn
+  - id: tx-lake-fork
+    tier: A
+    rationale: Nationally known trophy largemouth bass lake.
+    lake_name: Lake Fork Reservoir
+    ramp_names:
+      - Lake Fork
+    habitat_names:
+      - Lake Fork
+  - id: tx-lake-o-the-pines
+    tier: A
+    rationale: Large Pineywoods reservoir with year-round bass and crappie traffic.
+    lake_name: Lake O' the Pines
+    ramp_names:
+      - Lake O' the Pines
+    habitat_names:
+      - Lake O' the Pines
+  - id: tx-livingston
+    tier: A
+    rationale: Large reservoir north of Houston with heavy bass and catfish use.
+    lake_name: Livingston Reservoir
+    ramp_names:
+      - Lake Livingston
+    habitat_names:
+      - Livingston
+  - id: tx-conroe
+    tier: A
+    rationale: High-traffic Houston-area lake with strong bass and crappie demand.
+    lake_name: Lake Conroe
+    ramp_names:
+      - Lake Conroe
+    habitat_names:
+      - Conroe
+  - id: tx-caddo
+    tier: A
+    rationale: Border lake with distinctive hydrilla and largemouth bass fishery.
+    lake_name: Caddo Lake
+    ramp_names:
+      - Caddo Lake
+  - id: tx-texoma
+    tier: A
+    rationale: Large border reservoir and one of the state's most visited lakes.
+    lake_name: Lake Texoma
+    ramp_names:
+      - Lake Texoma
+  - id: tx-lewisville
+    tier: A
+    rationale: Dallas-Fort Worth metro lake with consistent bass and catfish fishing.
+    lake_name: Lewisville Lake
+    ramp_names:
+      - Lake Lewisville
+  - id: tx-richland-chambers
+    tier: A
+    rationale: Large East Texas reservoir with strong crappie and catfish fisheries.
+    lake_name: Richland-Chambers Reservoir
+    ramp_names:
+      - Richland Chambers Reservoir
+  - id: tx-tawakoni
+    tier: A
+    rationale: East Texas reservoir known for blue catfish and hybrid striped bass.
+    lake_name: Lake Tawakoni
+    ramp_names:
+      - Lake Tawakoni
+  - id: tx-lavon
+    tier: A
+    rationale: DFW metro lake with high bank and boat fishing pressure.
+    lake_name: Lavon Lake
+    ramp_names:
+      - Lake Lavon
+      - lake Lavon
+  - id: tx-palestine
+    tier: A
+    rationale: East Texas reservoir with popular bass and crappie fisheries.
+    lake_name: Lake Palestine
+    ramp_names:
+      - Lake Palestine
+  - id: tx-canyon
+    tier: A
+    rationale: Hill Country reservoir with clear water and steady bass pressure.
+    lake_name: Canyon Lake
+    ramp_names:
+      - Canyon Lake
+    habitat_names:
+      - Canyon
+  - id: tx-walter-e-long-reservoir
+    tier: A
+    rationale: Austin-area power plant lake with year-round fishing interest.
+    lake_name: Walter E Long Lake
+    ramp_names:
+      - Walter E. Long
+  - id: tx-falcon
+    tier: A
+    rationale: Rio Grande reservoir and a major South Texas bass destination.
+    lake_name: International Falcon Reservoir
+    ramp_names:
+      - Falcon Lake
+      - International Falcon Reservoir
+  - id: tx-choke-canyon-reservoir
+    tier: A
+    rationale: South Texas reservoir with bass, catfish, and alligator gar fishing.
+    lake_name: Choke Canyon Reservoir
+    ramp_names:
+      - Choke Canyon Reservoir
+  - id: tx-meredith
+    tier: A
+    rationale: Panhandle reservoir with walleye, bass, and catfish demand.
+    lake_name: Lake Meredith
+    ramp_names:
+      - Lake Meredith
+  - id: tx-proctor
+    tier: A
+    rationale: Central Texas reservoir with steady bass and catfish pressure.
+    lake_name: Proctor Lake
+    ramp_names:
+      - Lake Proctor
+    habitat_names:
+      - Proctor
+  - id: tx-nasworthy
+    tier: A
+    rationale: San Angelo-area lake with accessible bank and boat fishing.
+    lake_name: Lake Nasworthy
+    ramp_names:
+      - Lake Nasworthy
+    habitat_names:
+      - Nasworthy
+  - id: tx-bob-sandlin
+    tier: B
+    rationale: East Texas reservoir paired with Lake Fork traffic.
+    lake_name: Lake Bob Sandlin
+    ramp_names:
+      - Lake Bob Sandlin
+    habitat_names:
+      - Bob Sandlin
+  - id: tx-waco
+    tier: B
+    rationale: Waco-area reservoir with bass and catfish fishing demand.
+    lake_name: Lake Waco
+    ramp_names:
+      - Lake Waco
+    habitat_names:
+      - Lake Waco
+  - id: tx-grapevine
+    tier: B
+    rationale: DFW metro lake with consistent recreation and fishing traffic.
+    lake_name: Grapevine Lake
+    ramp_names:
+      - Lake Grapevine
+  - id: tx-ray-hubbard
+    tier: B
+    rationale: Large DFW metro reservoir with bass and catfish pressure.
+    lake_name: Lake Ray Hubbard
+    ramp_names:
+      - Lake Ray Hubbard
+  - id: tx-joe-pool
+    tier: B
+    rationale: DFW metro lake with high bank and boat access.
+    lake_name: Joe Pool Lake
+    ramp_names:
+      - Joe Pool Lake
+  - id: tx-murvaul
+    tier: B
+    rationale: East Texas reservoir with local bass and crappie demand.
+    lake_name: Lake Murvaul
+    ramp_names:
+      - Lake Murvaul
+      - Lakw Murvaul
+    habitat_names:
+      - Murvaul
+  - id: tx-nacogdoches
+    tier: B
+    rationale: East Texas reservoir serving the Nacogdoches area.
+    lake_name: Lake Nacogdoches
+    ramp_names:
+      - Lake Nacogdoches
+    habitat_names:
+      - Nacogdoches
+  - id: tx-hubbard-creek-reservoir
+    tier: B
+    rationale: West Texas reservoir with bass and catfish fishing demand.
+    lake_name: Hubbard Creek Reservoir
+    ramp_names:
+      - Hubbard Creek Lake
+      - Hubbard Creek Reservoir
+  - id: tx-victor-braunig
+    tier: B
+    rationale: San Antonio power plant lake with year-round fishing interest.
+    lake_name: Braunig Lake
+    ramp_names:
+      - Braunig Lake
+  - id: tx-casa-blanca
+    tier: B
+    rationale: Laredo-area lake with accessible bank and boat fishing.
+    lake_name: Lake Casa Blanca
+    ramp_names:
+      - Casa Blanca Lake

@@ -38,10 +38,15 @@ These optional fields support discovery and map pages. They never change keeper 
 | --- | --- |
 | `geo` | `center.lat`/`center.lon`, optional `bounds` (`north`, `south`, `east`, `west`), `source_id`, and `verified`. The center must fall inside the bounds, and bounds need `north > south` and `east > west`. |
 | `access_points` | Non-empty list of `name`, `kind` (`boat_ramp`, `bank_access`, `pier`, `other`), `lat`, `lon`, optional `url` and `note`, `source_id`, and `verified`. |
-| `stocking` | Non-empty list of `species_id`, `date`, optional `count` and `note`, `source_id`, and `verified`. |
+| `stocking` | Non-empty list of `species_id`, `year`, optional `size`, `count`, and `note`, `source_id`, and `verified`. |
+| `stocking_note` | Optional reader-facing caveat when stocking coverage is incomplete: a missing archived snapshot or TPWD labels omitted because they have no catalog species. The field never adds or changes records. |
 | `attractors` | Non-empty list of `name`, `kind` (`brush_pile`, `reef`, `other`), `lat`, `lon`, optional `depth_ft` and `note`, `source_id`, and `verified`. |
 
-Every block carries its own source and verification date so a stale coordinate or stocking record can be re-checked independently. Coordinates are decimal degrees; `depth_ft` is feet. The validator rejects unknown source ids, unknown stocking species, out-of-range coordinates, empty lists, and a center outside its bounds.
+Map metadata lives in `data/states/<state>/waterbodies/map.yml`, not inline in the curated waterbody files. The loader merges each overlay entry onto the matching waterbody meta and index entry; an inline `geo`, `access_points`, `stocking`, `stocking_note`, or `attractors` block is rejected. A map entry must provide at least one of the four data blocks and may only reference a waterbody that already exists in the index or a detail file.
+
+Every block carries its own source and verification date so a stale coordinate or stocking record can be re-checked independently. Coordinates are decimal degrees; `depth_ft` is feet. The validator rejects unknown source ids, unknown stocking species, duplicate stocking records for the same species/year/size, stocking years outside 1900..current year, out-of-range coordinates, empty lists, duplicate map points, a center outside its bounds, and points outside the bounds by more than 0.02 degrees.
+
+The top-lakes selection lives in `data/states/<state>/map/top-lakes.yml`. `map:fetch` downloads the TPWD boat-ramp, lake-geometry, habitat-structure, and stocking-history sources into the gitignored `raw/` cache; `map:build` materializes `waterbodies/map.yml`; `map:report` prints per-lake coverage and issues; `map:refresh` runs fetch, build, and report. Points outside a lake's bounds (plus the 0.02-degree tolerance) and duplicate coordinates are dropped and counted as skipped. The TPWD boat-ramp layer publishes no ramp names, so access points are labeled with the TPWAID site identifier. Stocking rows whose TPWD label has no catalog species are omitted rather than guessed; `map:report` reports those lakes as `unmapped-species`, and the build attaches a `stocking_note` so the page can say the history is partial. Lakes whose archived snapshot has no stocking table are reported as `missing` and receive a `stocking_note` saying history is unavailable. Fully covered lakes get no note. The stocking `verified.by` string records the Wayback snapshot date used for the build.
 
 ## RegulationSet
 

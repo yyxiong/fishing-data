@@ -400,7 +400,8 @@ export const accessPointSchema = z
 export const stockingRecordSchema = z
   .object({
     species_id: z.string().min(1),
-    date: isoDate,
+    year: z.number().int().min(1900).max(2100),
+    size: z.string().min(1).optional(),
     count: z.number().int().min(0).optional(),
     note: z.string().optional(),
     source_id: z.string().min(1),
@@ -438,9 +439,72 @@ export const waterbodyMetaSchema = z
     geo: waterbodyGeoSchema.optional(),
     access_points: z.array(accessPointSchema).min(1).optional(),
     stocking: z.array(stockingRecordSchema).min(1).optional(),
+    stocking_note: z.string().min(1).optional(),
     attractors: z.array(attractorSchema).min(1).optional(),
   })
   .strict();
+
+export const waterbodyMapEntrySchema = z
+  .object({
+    id: z.string().min(1),
+    geo: waterbodyGeoSchema.optional(),
+    access_points: z.array(accessPointSchema).min(1).optional(),
+    stocking: z.array(stockingRecordSchema).min(1).optional(),
+    stocking_note: z.string().min(1).optional(),
+    attractors: z.array(attractorSchema).min(1).optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (!v.geo && !v.access_points && !v.stocking && !v.attractors) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "map entry needs geo, access_points, stocking, or attractors",
+      });
+    }
+  });
+
+export const waterbodyMapFileSchema = z
+  .object({
+    state: stateCode,
+    waterbodies: z.array(waterbodyMapEntrySchema).min(1),
+  })
+  .strict();
+
+export const TOP_LAKE_TIERS = ["A", "B"] as const;
+export const topLakeTier = z.enum(TOP_LAKE_TIERS);
+
+export const topLakeSchema = z
+  .object({
+    id: z.string().min(1),
+    tier: topLakeTier,
+    rationale: z.string().min(1),
+    lake_name: z.string().min(1),
+    ramp_names: z.array(z.string().min(1)).min(1),
+    habitat_names: z.array(z.string().min(1)).optional(),
+  })
+  .strict();
+
+export const topLakesFileSchema = z
+  .object({
+    state: stateCode,
+    version: z.number().int().min(1),
+    selected_at: isoDate,
+    waterbodies: z.array(topLakeSchema).min(1),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    const seen = new Set<string>();
+    v.waterbodies.forEach((entry, index) => {
+      if (seen.has(entry.id)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `duplicate top-lake id ${entry.id}`,
+          path: ["waterbodies", index, "id"],
+        });
+      }
+      seen.add(entry.id);
+    });
+  });
 
 export const speciesSchema = z
   .object({
@@ -561,6 +625,10 @@ export type StockingRecord = z.infer<typeof stockingRecordSchema>;
 export type AttractorKind = z.infer<typeof attractorKind>;
 export type Attractor = z.infer<typeof attractorSchema>;
 export type WaterbodyMeta = z.infer<typeof waterbodyMetaSchema>;
+export type WaterbodyMapEntry = z.infer<typeof waterbodyMapEntrySchema>;
+export type WaterbodyMapFile = z.infer<typeof waterbodyMapFileSchema>;
+export type TopLake = z.infer<typeof topLakeSchema>;
+export type TopLakesFile = z.infer<typeof topLakesFileSchema>;
 export type PageNote = z.infer<typeof pageNoteSchema>;
 export type Species = z.infer<typeof speciesSchema>;
 export type State = z.infer<typeof stateSchema>;

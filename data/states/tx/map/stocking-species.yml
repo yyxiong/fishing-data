@@ -1,0 +1,87 @@
+species:
+  - tpwd: "Bass, Largemouth"
+    species_id: largemouth-bass
+  - tpwd: "Bass, Kemp's Largemouth"
+    species_id: largemouth-bass
+  - tpwd: "Bass, Mixed Largemouth"
+    species_id: largemouth-bass
+  - tpwd: "Bass, Florida Largemouth"
+    species_id: largemouth-bass
+  - tpwd: "Bass, Lone Star"
+    species_id: largemouth-bass
+  - tpwd: "Bass, ShareLunker largemouth"
+    species_id: largemouth-bass
+  - tpwd: "Bass, Palmetto"
+    species_id: hybrid-striped-bass
+  - tpwd: "Bass, Northern Largemouth"
+    species_id: largemouth-bass
+  - tpwd: "Bass, Smallmouth"
+    species_id: smallmouth-bass
+  - tpwd: "Bass, Spotted"
+    species_id: spotted-bass
+  - tpwd: "Bass, Guadalupe"
+    species_id: guadalupe-bass
+  - tpwd: "Bass, Alabama"
+    species_id: alabama-bass
+  - tpwd: "Bass, Striped"
+    species_id: striped-bass
+  - tpwd: "Bass, Hybrid Striped"
+    species_id: hybrid-striped-bass
+  - tpwd: "Bass, Sunshine"
+    species_id: hybrid-striped-bass
+  - tpwd: "Bass, White"
+    species_id: white-bass
+  - tpwd: "Bass, Yellow"
+    species_id: yellow-bass
+  - tpwd: "Catfish, Channel"
+    species_id: catfish-channel
+  - tpwd: "Catfish, Blue"
+    species_id: catfish-blue
+  - tpwd: "Catfish, Flathead"
+    species_id: catfish-flathead
+  - tpwd: "Crappie, Black"
+    species_id: crappie
+  - tpwd: "Crappie, White"
+    species_id: crappie
+  - tpwd: "Crappie, Blacknose"
+    species_id: crappie
+  - tpwd: "Black crappie x White crappie"
+    species_id: crappie
+  - tpwd: "Walleye"
+    species_id: walleye
+  - tpwd: "Saugeye"
+    species_id: saugeye
+  - tpwd: "Trout, Rainbow"
+    species_id: trout
+  - tpwd: "Trout, Brown"
+    species_id: trout
+  - tpwd: "Sunfish, Bluegill"
+    species_id: sunfish
+  - tpwd: "Sunfish, Redear"
+    species_id: sunfish
+  - tpwd: "Sunfish, Green"
+    species_id: sunfish
+  - tpwd: "Sunfish, Longear"
+    species_id: sunfish
+  - tpwd: "Sunfish, Warmouth"
+    species_id: sunfish
+  - tpwd: "Sunfish, Green x Redear"
+    species_id: sunfish
+  - tpwd: "Bluegill, Coppernose"
+    species_id: sunfish
+  - tpwd: "Sunfishes, Other"
+    species_id: sunfish
+  - tpwd: "Gar, Alligator"
+    species_id: gar-alligator
+  - tpwd: "Paddlefish"
+    species_id: paddlefish
+  - tpwd: "Shad, Threadfin"
+    species_id: shad
+  - tpwd: "Shad, Gizzard"
+    species_id: shad
+  - tpwd: "Carp, Common"
+    species_id: common-carp
+  - tpwd: "Red Drum"
+    species_id: red-drum
+  - tpwd: "Drum, Red"
+    species_id: red-drum
