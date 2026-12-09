@@ -1,0 +1,7 @@
+entries:
+  - id: 2026-12-09-tx-map-data
+    date: "2026-12-09"
+    state: TX
+    type: structure
+    summary: "Published sourced map metadata for 30 Texas waterbodies: TPWD lake geometry, 429 public boat-ramp access points, 257 fish habitat structures, and 1,519 yearly stocking records, each block carrying its source and verification date. Eight lakes note incomplete stocking history (three archived snapshots have no stocking table, five omit TPWD labels with no catalog species); no regulation sets or limits changed."
+    status: published
