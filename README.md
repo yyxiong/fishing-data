@@ -2,7 +2,7 @@
 
 Normalized, source-linked US fishing regulations data, built to be consumed by static sites and client-side tools (regulation finder, keeper checker, printable cards).
 
-**Status: Texas only. 1,340 records are published for the 2026-09-01 to 2027-08-31 season: 16 statewide sets plus 1,324 local sets across 101 waterbodies (ten originally curated waters plus 91 standalone waterbodies promoted after a full evidence and keeper review on 2026-12-04). The Southeast Texas group page and the two State Parks pages remain index-only, and any species not covered by a published statewide or local set keeps failing closed.** Nothing here is legal advice or an official publication. Always defer to the state agency.
+**Status: three states, 1,453 published sets. Texas publishes 1,348 sets for 2026-09-01 to 2027-08-31 (16 statewide plus 1,332 local across 101 waterbodies); Minnesota publishes 17 statewide plus 17 waterbody sets for the 2026-03-01 to 2027-02-28 license year; Michigan publishes 71 waterbody sets across 10 inland trout and salmon lakes for 2026-04-01 to 2027-03-31. The Southeast Texas group page and the two State Parks pages remain index-only, and any species not covered by a published statewide or local set keeps failing closed.** Nothing here is legal advice or an official publication. Always defer to the state agency.
 
 ## Why this repo exists
 

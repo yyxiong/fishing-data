@@ -492,7 +492,7 @@ sets:
             quote: For striped bass and hybrid striped bass, no MLL, daily bag = 10 and possession limit = 20, and only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
             locator: Texoma > Striped bass and their Hybrids > dd
           - field_path: variants[0].bag.note
-            quote: Only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+            quote: only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
             locator: Texoma > Striped bass and their Hybrids > dd
           - field_path: variants[0].notes
             quote: Culling of striped bass and hybrid striped bass is prohibited.
@@ -529,7 +529,7 @@ sets:
             quote: For striped bass and hybrid striped bass, no MLL, daily bag = 10 and possession limit = 20, and only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
             locator: Texoma > Striped bass and their Hybrids > dd
           - field_path: variants[0].bag.note
-            quote: Only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
+            quote: only 2 striped or hybrid striped bass, 20 inches or greater, may be retained each day.
             locator: Texoma > Striped bass and their Hybrids > dd
           - field_path: variants[0].notes
             quote: Culling of striped bass and hybrid striped bass is prohibited.

@@ -13,6 +13,9 @@ sets:
 - id: tx-sabine-river-largemouth-bass
   species_id: largemouth-bass
   species_group: black_bass
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -24,6 +27,7 @@ sets:
   - id: tx-sabine-river-largemouth-bass:default
     conditions:
       date_window: year_round
+      note: Upstream of Toledo Bend/LA state line
     bag:
       daily: 5
       combination_key: black_bass
@@ -33,17 +37,55 @@ sets:
     evidence:
     - field_path: variants[0].size
       quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
-      locator: Sabine River > Black bass > dd
+      locator: Sabine River > Black bass > Upstream of Toledo Bend/LA state line > dd
     - field_path: variants[0].bag.daily
       quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
-      locator: Sabine River > Black bass > dd
+      locator: Sabine River > Black bass > Upstream of Toledo Bend/LA state line > dd
   status: published
   verified: &id002
-    at: '2026-12-03'
+    at: '2026-12-10'
     by: source-crosscheck
+- id: tx-sabine-river-largemouth-bass-downstream
+  species_id: largemouth-bass
+  species_group: black_bass
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-largemouth-bass-downstream:default
+    conditions:
+      date_window: year_round
+      note: Toledo Bend Dam to Sabine Pass
+    bag:
+      daily: 8
+      possession: 10
+      combination_key: black_bass
+    size:
+      min: 12
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: For largemouth bass, minimum length limit = 12 inches.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
+    - field_path: variants[0].bag.daily
+      quote: Daily bag for all black bass species is 8 bass in any combination.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
+    - field_path: variants[0].bag.possession
+      quote: Possession limit = 10.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
+  status: published
+  verified: *id002
 - id: tx-sabine-river-smallmouth-bass
   species_id: smallmouth-bass
   species_group: black_bass
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -53,6 +95,7 @@ sets:
   - id: tx-sabine-river-smallmouth-bass:default
     conditions:
       date_window: year_round
+      note: Upstream of Toledo Bend/LA state line
     bag:
       daily: 5
       combination_key: black_bass
@@ -62,10 +105,46 @@ sets:
     evidence:
     - field_path: variants[0].size
       quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
-      locator: Sabine River > Black bass > dd
+      locator: Sabine River > Black bass > Upstream of Toledo Bend/LA state line > dd
     - field_path: variants[0].bag.daily
       quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
-      locator: Sabine River > Black bass > dd
+      locator: Sabine River > Black bass > Upstream of Toledo Bend/LA state line > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-smallmouth-bass-downstream
+  species_id: smallmouth-bass
+  species_group: black_bass
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-smallmouth-bass-downstream:default
+    conditions:
+      date_window: year_round
+      note: Toledo Bend Dam to Sabine Pass
+    bag:
+      daily: 8
+      possession: 10
+      combination_key: black_bass
+    size:
+      min: 14
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: 'Minimum Length: 14 inches'
+      locator: Smallmouth bass > dl
+      source_id: tx-tpwd-freshwater-bag-length-limits
+    - field_path: variants[0].bag.daily
+      quote: Daily bag for all black bass species is 8 bass in any combination.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
+    - field_path: variants[0].bag.possession
+      quote: Possession limit = 10.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
   status: published
   verified: *id002
 - id: tx-sabine-river-spotted-bass
@@ -74,6 +153,9 @@ sets:
   covers_species_ids:
   - guadalupe-bass
   - alabama-bass
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -83,6 +165,7 @@ sets:
   - id: tx-sabine-river-spotted-bass:default
     conditions:
       date_window: year_round
+      note: Upstream of Toledo Bend/LA state line
     bag:
       daily: 5
       combination_key: black_bass
@@ -92,10 +175,49 @@ sets:
     evidence:
     - field_path: variants[0].size
       quote: No minimum length limit for Alabama, Guadalupe, and spotted bass.
-      locator: Sabine River > Black bass > dd
+      locator: Sabine River > Black bass > Upstream of Toledo Bend/LA state line > dd
     - field_path: variants[0].bag.daily
       quote: For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination.
-      locator: Sabine River > Black bass > dd
+      locator: Sabine River > Black bass > Upstream of Toledo Bend/LA state line > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-spotted-bass-downstream
+  species_id: spotted-bass
+  species_group: black_bass
+  covers_species_ids:
+  - guadalupe-bass
+  - alabama-bass
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-spotted-bass-downstream:default
+    conditions:
+      date_window: year_round
+      note: Toledo Bend Dam to Sabine Pass
+    bag:
+      daily: 8
+      possession: 10
+      combination_key: black_bass
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].size
+      quote: 'Minimum Length: None'
+      locator: Spotted, Guadalupe & Alabama bass > dl
+      source_id: tx-tpwd-freshwater-bag-length-limits
+    - field_path: variants[0].bag.daily
+      quote: Daily bag for all black bass species is 8 bass in any combination.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
+    - field_path: variants[0].bag.possession
+      quote: Possession limit = 10.
+      locator: Sabine River > Black bass > Toledo Bend Dam to Sabine Pass > dd
   status: published
   verified: *id002
 - id: tx-sabine-river-carp
@@ -127,6 +249,9 @@ sets:
   species_group: catfish
   covers_species_ids:
   - catfish-blue
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -136,6 +261,7 @@ sets:
   - id: tx-sabine-river-catfish-channel:default
     conditions:
       date_window: year_round
+      note: Upstream of Toledo Bend/LA state line
     bag:
       daily: 25
       combination_key: channel_catfish
@@ -146,15 +272,56 @@ sets:
     evidence:
     - field_path: variants[0].bag.daily
       quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
-      locator: Sabine River > Catfish > dd
+      locator: Sabine River > Catfish > Upstream of Toledo Bend/LA state line > dd
     - field_path: variants[0].size
       quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
-      locator: Sabine River > Catfish > dd
+      locator: Sabine River > Catfish > Upstream of Toledo Bend/LA state line > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-catfish-channel-downstream
+  species_id: catfish-channel
+  species_group: catfish
+  covers_species_ids:
+  - catfish-blue
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-catfish-channel-downstream:default
+    conditions:
+      date_window: year_round
+      note: Toledo Bend Dam to I.H. 10 bridge
+    bag:
+      daily: 50
+      possession: 50
+      combination_key: channel_catfish
+      note: No more than 5 may be 30 inches or greater.
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+      locator: Sabine River > Catfish > Toledo Bend Dam to I.H. 10 bridge > dd
+    - field_path: variants[0].bag.possession
+      quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+      locator: Sabine River > Catfish > Toledo Bend Dam to I.H. 10 bridge > dd
+    - field_path: variants[0].size
+      quote: For blue and channel catfish, no minimum length limit; daily bag and possession limit = 50 in any combination, of which no more than 5 may be 30 inches or greater in length.
+      locator: Sabine River > Catfish > Toledo Bend Dam to I.H. 10 bridge > dd
   status: published
   verified: *id002
 - id: tx-sabine-river-catfish-flathead
   species_id: catfish-flathead
   species_group: catfish
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -164,6 +331,7 @@ sets:
   - id: tx-sabine-river-catfish-flathead:default
     conditions:
       date_window: year_round
+      note: Upstream of Toledo Bend/LA state line
     bag:
       daily: 5
     size:
@@ -172,12 +340,43 @@ sets:
     evidence:
     - field_path: variants[0]
       quote: For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5.
-      locator: Sabine River > Catfish > dd
+      locator: Sabine River > Catfish > Upstream of Toledo Bend/LA state line > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-catfish-flathead-downstream
+  species_id: catfish-flathead
+  species_group: catfish
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-catfish-flathead-downstream:default
+    conditions:
+      date_window: year_round
+      note: Toledo Bend Dam to I.H. 10 bridge
+    bag:
+      daily: 10
+      possession: 10
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For flathead catfish, minimum length limit = 18 inches; daily bag and possession limit = 10.
+      locator: Sabine River > Catfish > Toledo Bend Dam to I.H. 10 bridge > dd
   status: published
   verified: *id002
 - id: tx-sabine-river-crappie
   species_id: crappie
   species_group: crappie
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -187,6 +386,7 @@ sets:
   - id: tx-sabine-river-crappie:default
     conditions:
       date_window: year_round
+      note: Upstream of Toledo Bend/LA state line
     bag:
       daily: 25
       combination_key: crappie
@@ -196,7 +396,35 @@ sets:
     evidence:
     - field_path: variants[0]
       quote: For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination.
-      locator: Sabine River > Crappie > dd
+      locator: Sabine River > Crappie > Upstream of Toledo Bend/LA state line > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-crappie-downstream
+  species_id: crappie
+  species_group: crappie
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-waterbody
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-crappie-downstream:default
+    conditions:
+      date_window: year_round
+      note: Toledo Bend Dam to I.H. 10 bridge
+    bag:
+      daily: 25
+      combination_key: crappie
+    size:
+      min: null
+      unit: in
+    evidence:
+    - field_path: variants[0]
+      quote: For black and white crappie there is no MLL and daily bag = 25 crappie in combination.
+      locator: Sabine River > Crappie > Toledo Bend Dam to I.H. 10 bridge > dd
   status: published
   verified: *id002
 - id: tx-sabine-river-gar-alligator
@@ -278,9 +506,42 @@ sets:
       locator: Sabine River > Trout > dd
   status: published
   verified: *id002
+- id: tx-sabine-river-white-bass-upstream
+  species_id: white-bass
+  species_group: temperate_bass
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-freshwater-bag-length-limits
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-white-bass-upstream:default
+    conditions:
+      date_window: year_round
+      note: Statewide rule; no upstream exception on the Sabine River page
+    bag:
+      daily: 25
+    size:
+      min: 10
+      unit: in
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: 'Daily Bag: 25'
+      locator: White bass > dl
+    - field_path: variants[0].size
+      quote: 'Minimum Length: 10 inches'
+      locator: White bass > dl
+  status: published
+  verified: *id002
 - id: tx-sabine-river-white-bass
   species_id: white-bass
   species_group: temperate_bass
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -290,6 +551,7 @@ sets:
   - id: tx-sabine-river-white-bass:default
     conditions:
       date_window: year_round
+      note: Toledo Bend Dam to I.H. 10 bridge
     bag:
       daily: 25
     size:
@@ -298,7 +560,40 @@ sets:
     evidence:
     - field_path: variants[0]
       quote: For white bass, no MLL and daily bag = 25.
-      locator: Sabine River > White bass > dd
+      locator: Sabine River > White bass > Toledo Bend Dam to I.H. 10 bridge > dd
+  status: published
+  verified: *id002
+- id: tx-sabine-river-striped-bass-upstream
+  species_id: striped-bass
+  species_group: temperate_bass
+  covers_species_ids:
+  - hybrid-striped-bass
+  zone:
+    key: upstream
+    label: Upstream of Toledo Bend/LA state line
+  state: TX
+  scope: waterbody
+  waterbody_id: tx-sabine-river
+  source_id: tx-tpwd-freshwater-bag-length-limits
+  effective: *id001
+  variants:
+  - id: tx-sabine-river-striped-bass-upstream:default
+    conditions:
+      date_window: year_round
+      note: Statewide rule; no upstream exception on the Sabine River page
+    bag:
+      daily: 5
+      combination_key: striped_bass
+    size:
+      min: 18
+      unit: in
+    evidence:
+    - field_path: variants[0].bag.daily
+      quote: 'Daily Bag: 5 in any combination'
+      locator: Striped & Hybrid Striped bass > dl
+    - field_path: variants[0].size
+      quote: 'Minimum Length: 18 inches'
+      locator: Striped & Hybrid Striped bass > dl
   status: published
   verified: *id002
 - id: tx-sabine-river-striped-bass
@@ -306,6 +601,9 @@ sets:
   species_group: temperate_bass
   covers_species_ids:
   - hybrid-striped-bass
+  zone:
+    key: downstream
+    label: Toledo Bend Dam to Sabine Pass / I.H. 10 bridge
   state: TX
   scope: waterbody
   waterbody_id: tx-sabine-river
@@ -315,6 +613,7 @@ sets:
   - id: tx-sabine-river-striped-bass:default
     conditions:
       date_window: year_round
+      note: Toledo Bend Dam to I.H. 10 bridge
     bag:
       daily: 5
       note: Only 2 striped bass 30 inches or greater may be retained each day.
@@ -324,6 +623,6 @@ sets:
     evidence:
     - field_path: variants[0]
       quote: For striped bass, no MLL, daily bag = 5, and only 2 striped bass, 30 inches or greater, may be retained each day.
-      locator: Sabine River > Striped bass and their Hybrids > dd
+      locator: Sabine River > Striped bass and their Hybrids > Toledo Bend Dam to I.H. 10 bridge > dd
   status: published
   verified: *id002

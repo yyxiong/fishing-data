@@ -1,0 +1,12 @@
+code: MI
+slug: michigan
+name: Michigan
+agency: Michigan Department of Natural Resources
+agency_url: https://www.michigan.gov/dnr/things-to-do/fishing/license-info
+effective:
+  from: "2026-04-01"
+  to: "2027-03-31"
+possession_multiplier: 1
+source_ids:
+  - mi-dnr-trout-lake-regs
+  - mi-dnr-license-info

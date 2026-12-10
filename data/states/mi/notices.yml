@@ -1,0 +1,5 @@
+# Michigan v1 models only codified inland trout and salmon lake rules from the
+# official DNR ArcGIS layer. In-season orders and spawning closures are not
+# modeled unless a selected lake record carries a non-empty SpawningClosure.
+state: MI
+notices: []

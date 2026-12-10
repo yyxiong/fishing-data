@@ -52,6 +52,28 @@ describe("numericClaims", () => {
       ]),
     );
   });
+
+  it("extracts Michigan DPL, trout, salmon, and species-code rows", () => {
+    const claims = numericClaims(
+      "One (1) trout, 15 in or greater. Three (3) trout in any combination. 5 fish in any combination. No more than 3 trout 15 in or greater. No more than 5 fish of any one species. Up to 5 salmon. No more than 1 Lake Trout. BKT:10 BNT:12",
+    );
+    expect(claims).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ dimension: "bag", field: "daily", value: 1 }),
+        expect.objectContaining({ dimension: "bag", field: "note", value: 3 }),
+        expect.objectContaining({ dimension: "bag", field: "note", value: 5 }),
+        expect.objectContaining({ dimension: "bag", field: "note", value: 15 }),
+        expect.objectContaining({ dimension: "bag", field: "daily", value: 5 }),
+        expect.objectContaining({ dimension: "size", field: "min", value: 10 }),
+        expect.objectContaining({ dimension: "size", field: "min", value: 12 }),
+      ]),
+    );
+    expect(
+      claims.filter(
+        (claim) => claim.dimension === "size" && claim.field === "min",
+      ),
+    ).toHaveLength(2);
+  });
 });
 
 describe("auditNumericClaims", () => {
@@ -130,6 +152,23 @@ describe("auditNumericClaims", () => {
       [namakan],
     );
     expect(result.unexplained).toEqual([]);
+  });
+
+  it("accepts an aggregate daily quote when a source-backed possession exception lowers possession", () => {
+    const milleLacs = {
+      bag: { daily: 6, possession: 1, possession_exception: true },
+    };
+    const quote = "A. Largemouth and smallmouth bass. 6 in aggregate.";
+    expect(auditNumericClaims(milleLacs, quote, [milleLacs]).unexplained).toEqual(
+      [],
+    );
+    expect(
+      auditNumericClaims(
+        { bag: { daily: 6, possession: 1 } },
+        quote,
+        [{ bag: { daily: 6, possession: 1 } }],
+      ).unexplained.map((claim) => claim.field),
+    ).toEqual(["possession"]);
   });
 
   it("reads numeric fields and ignores null", () => {

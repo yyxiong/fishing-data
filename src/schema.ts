@@ -56,6 +56,7 @@ export const SPECIES_GROUP = [
   "catfish",
   "crappie",
   "trout",
+  "salmon",
   "walleye",
   "saugeye",
   "pike",
@@ -242,9 +243,25 @@ export const bagSchema = z
     combination_key: z.string().min(1).optional(),
     must_retain: z.boolean().optional(),
     possession_exception: z.boolean().optional(),
+    undetermined: z.boolean().optional(),
     note: z.string().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((v, ctx) => {
+    if (!v.undetermined) return;
+    if (v.note == null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "undetermined bag requires a note pointing to the source rule",
+      });
+    }
+    if (v.daily !== undefined || v.possession !== undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "undetermined bag cannot carry daily or possession values",
+      });
+    }
+  });
 
 export const CONDITION_IMPACT = ["advisory", "blocking"] as const;
 export const conditionImpact = z.enum(CONDITION_IMPACT);

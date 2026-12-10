@@ -1,0 +1,10 @@
+sources:
+  - id: mi-dnr-trout-lake-regs
+    publisher: Michigan Department of Natural Resources
+    url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+IN+%28%27L26608%27%2C%27L25688%27%2C%27L40101%27%2C%27L5051%27%2C%27L9685%27%2C%27L42876%27%2C%27L7611%27%2C%27L17513%27%2C%27L14969%27%2C%27L45631%27%29+AND+isActive%3D1&outFields=*&orderByFields=MDNRID&returnGeometry=false&f=html"
+    url_pattern: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+%3D+%27{water_id}%27+AND+isActive%3D1&outFields=*&returnGeometry=false&f=html"
+    title: "Michigan DNR Trout and Salmon Inland Lake Regulations (Types A–F and Special)"
+  - id: mi-dnr-license-info
+    publisher: Michigan Department of Natural Resources
+    url: https://www.michigan.gov/dnr/things-to-do/fishing/license-info
+    title: "Michigan fishing license information"

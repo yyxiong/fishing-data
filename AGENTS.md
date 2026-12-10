@@ -42,7 +42,7 @@
 1. `npm run typecheck`
 2. `npm test`（含 `map-parse`、`waterbody-map-schema`）
 3. `npm run validate`：0 errors / 0 warnings
-4. `npm run verify:data`：证据引文、数字与快照哈希全部通过；多州改动可先加 `-- --state mn`
+4. `npm run verify:data`：证据引文、数字与快照哈希全部通过；多州改动可先加 `-- --state mn`；修改 Michigan 时还必须运行 `npm run verify:mi`
 5. `npm run map:build` 连续运行两次，`map.yml` sha256 相同（确定性）
 6. `npm run map:report`：确认无未解释的 issue；核对 `stocking_note` 数量 = `missing` + `unmapped-species` 湖数
 7. 站点：`npm run sync:data:published` → `npm run check` → `npm test` → `PUBLIC_INDEXABLE=true npm run build` → `npm run verify:indexing` → `npx playwright test`
@@ -66,7 +66,19 @@ Wayback 抓取说明：`web.archive.org` 对 undici/fetch 可能返回 429，使
 - MN v1 不写地图、坐标、放养、入口、栖息地、照片或执照费用；湖泊页隐藏对应区块。
 - 证据验证使用 `npm run verify:data -- --state mn`；`raw/` 仍然不入库。
 
-## 8. 流程与安全
+## 8. 多州与 Michigan 数据
+
+- Michigan 只使用官方 DNR ArcGIS `DNRFisheriesTroutRegsOPENDATA` 图层作为自动来源；`michigan.gov` 的 HTML/PDF 对自动请求返回 403，不得绕过，法规页/PDF 仅作人工外链，执照页只做外链。
+- MI 执照年 `2026-04-01..2027-03-31`；Type A/D/Special 开渔期为 4 月最后一个周六，2026 年为 `2026-04-25`，结束 `2026-10-31`；Type E/F 记为 `year_round`。日期推导必须写入验证记录。
+- 共享 ArcGIS 快照包含 10 个湖泊；证据引文必须通过 `npm run verify:mi` 限定在对应 MDNRID 的 feature table 内，不能只证明它出现在共享页面的任意位置。
+- `isActive=1` 必须保留；Manistee 的 inactive 重复记录不得进入数据。
+- Michigan 发布的是 daily possession limit（DPL），`possession_multiplier` 为 1，`daily` 与 `possession` 使用同一数字，不得再乘 2。
+- 只建模 DPL 明确点名的物种：Type E 只含五种鳟鱼 + Atlantic salmon，不因存在尺寸字段而推断 Chinook/coho/pink 的袋数；跨鱼种总量和尺寸子限额写入 `bag.note`。
+- 不猜温水鱼、未列湖泊、五大湖或河流规则；MI v1 的 `statewide.yml` 为空，keeper 必须 fail closed 到 “Choose the waterbody / Check the official rule”。
+- MI v1 不写地图、坐标、放养、入口、栖息地、照片或执照费用；湖泊页隐藏对应区块。
+- 修改 MI 数据后依次运行 `npm run fetch:mi`（需要刷新时）、`npm run verify:data`、`npm run verify:mi`、`npm run validate`、`npm test`、`npm run build`；`raw/` 仍然不入库。
+
+## 9. 流程与安全
 
 - 不得打印 `.env`、API token 或任何密钥。
 - 未经明确授权，不 commit、不 push、不部署。

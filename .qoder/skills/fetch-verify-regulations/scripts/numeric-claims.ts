@@ -9,6 +9,7 @@ export interface NumericSize {
 export interface NumericBag {
   daily?: number | null;
   possession?: number | null;
+  possession_exception?: boolean;
   note?: string;
 }
 
@@ -167,6 +168,31 @@ export function numericClaims(quote: string): NumericClaim[] {
   for (const match of quote.matchAll(/possession limit\s*(?:=|is|of)\s*([\d,]+)/gi)) {
     add("bag", "possession", toNumber(match[1]), "possession limit");
   }
+  // Michigan ArcGIS DPL and species-minimum rows.
+  for (const match of quote.matchAll(
+    /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s*\(\s*(\d+)\s*\)\s*trout/gi,
+  )) {
+    add("bag", "daily", toNumber(match[1] || match[2]), "daily bag");
+  }
+  for (const match of quote.matchAll(/(\d+)\s*fish(?:,| in any combination)/gi)) {
+    add("bag", "note", toNumber(match[1]), "total fish sublimit");
+  }
+  for (const match of quote.matchAll(/no more than\s+(\d+)\s+trout\s+(\d+)[^.]*?or greater/gi)) {
+    add("bag", "note", toNumber(match[1]), "trout sublimit");
+    add("bag", "note", toNumber(match[2]), "trout size sublimit");
+  }
+  for (const match of quote.matchAll(/no more than\s+(\d+)\s+fish of any one species/gi)) {
+    add("bag", "daily", toNumber(match[1]), "per-species daily bag");
+  }
+  for (const match of quote.matchAll(/up to\s+(\d+)\s+salmon/gi)) {
+    add("bag", "daily", toNumber(match[1]), "salmon daily bag");
+  }
+  for (const match of quote.matchAll(/no more than\s+(\d+)\s+Lake Trout/gi)) {
+    add("bag", "daily", toNumber(match[1]), "lake trout daily bag");
+  }
+  for (const match of quote.matchAll(/\b(BKT|BNT|RBT|SPL|LKT|CHS|CNS|PKS|ALS):\s*(\d+)/g)) {
+    add("size", "min", toNumber(match[2]), "minimum length");
+  }
   return [...claims.values()];
 }
 
@@ -184,6 +210,15 @@ function claimMatches(variant: NumericVariant, claim: NumericClaim): boolean {
       .filter(Boolean)
       .join(" ");
     return new RegExp(`(^|\\D)${claim.value}(\\D|$)`).test(notes);
+  }
+  if (
+    claim.field === "possession" &&
+    variant.bag?.possession_exception === true &&
+    claim.value === variant.bag.daily
+  ) {
+    // An aggregate daily-limit quote also implies a matching possession limit.
+    // A source-backed local possession exception overrides only that implication.
+    return true;
   }
   const fields = claim.accept ?? [claim.field];
   return fields.some((field) => fieldValue(variant, field) === claim.value);

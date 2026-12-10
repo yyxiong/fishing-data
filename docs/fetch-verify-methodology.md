@@ -90,9 +90,12 @@ npm run fetch:tx
 
 # Minnesota Revisor rule pages (6262.0200, 6264.0300, 6264.0400, 97A.411)
 npm run fetch:mn
+
+# Michigan DNR ArcGIS trout and salmon feature table (10 MDNRIDs)
+npm run fetch:mi
 ```
 
-`fetch` writes hashed HTML and metadata under `raw/<state>/`. These files are local working material and are gitignored. Record the URL, fetch time, and sha256 from the `.meta.json`. For states without a dedicated parse/fetch pipeline, fetch only the source URLs already listed in `data/sources/`; do not add a scraper just to work around an unavailable agency page.
+`fetch` writes hashed HTML and metadata under `raw/<state>/`. These files are local working material and are gitignored. Record the URL, fetch time, and sha256 from the `.meta.json`. For states without a dedicated parse/fetch pipeline, fetch only the source URLs already listed in `data/sources/`; do not add a scraper just to work around an unavailable agency page. Michigan's `michigan.gov` regulation page and PDF return `403` to automated requests; do not bypass that gate. The official ArcGIS feature layer is the machine-readable source, and the license page is link-only.
 
 ### 2. Read the source by section
 
@@ -142,6 +145,14 @@ npm run verify:data -- --state mn
 - warns when a re-fetch changed the hash (use `-- --strict-snapshot` when the YAML must be byte-for-byte tied to the raw file).
 
 Texas keeps its legacy mapping (`tx-tpwd-waterbody` to the waterbody snapshot, `tx-tpwd-freshwater-bag-length-limits` to the statewide snapshot). Other states read `raw/<state-dir>/<source_id>.html` and fail with the expected fetch command when the file is absent.
+
+Michigan uses one shared ArcGIS HTML snapshot for all 10 lakes. The generic verifier proves that a quote appears somewhere on that page, which is not enough when several lakes publish the same field row. Run the Michigan-specific verifier after the generic gate:
+
+```sh
+npm run verify:mi
+```
+
+It parses the shared snapshot per feature table, matches each waterbody's `official_water_id` to exactly one active record, and rejects a quote unless it appears inside that lake's own table. It also checks the lake type, season window, modeled species set, per-species minimum, daily/possession mapping, and tackle note.
 
 This is a local gate: `raw/` is gitignored, so it requires a fresh local fetch and should not be added to CI without a snapshot artifact.
 
@@ -199,6 +210,9 @@ Do not commit, push, merge, or deploy unless the owner explicitly asks.
 | Relative season | `MM-DD..MM-DD` or `MM-DD..MM-last` for recurring calendar dates |
 | Computed season | Absolute `YYYY-MM-DD..YYYY-MM-DD` computed from a holiday or license year (e.g. Minnesota’s Saturday two weeks before Memorial Day); record the conversion in the verification note |
 | Statewide zone | A `statewide` set may carry `zone: { key, label }`; the keeper asks the user to choose instead of assigning a waterbody to a zone automatically |
+| Empty statewide | A state may publish `statewide.yml` with `sets: []`; the verifier skips its missing snapshot and still verifies every waterbody. Michigan v1 uses this shape |
+| Daily possession limit | When the source publishes one DPL figure for daily and possession, store it in both fields and set `possession_multiplier: 1`; do not double it |
+| Named-species limit | Model only species the limit text names. A minimum-length field for an unnamed species is not evidence of a bag limit |
 | Numeric sublimit | Keep the base daily/possession number; put the sublimit in `bag.note` |
 | Combined section | One set with `covers_species_ids`; also give coverage its own exact set or leave fallback visible |
 | Combined bag | `combination_key` is display context only; the keeper does not sum mixed catches |

@@ -88,6 +88,8 @@ Coverage audits are planning artifacts, not verification records. They classify 
 
 | Record | Scope |
 | --- | --- |
+| [`2026-12-10-mi.md`](./2026-12-10-mi.md) | MI 10 inland trout and salmon lakes (71 sets), 2026-04-01 to 2027-03-31; empty statewide file, official ArcGIS feature source, last-Saturday-April window, per-lake evidence scoping |
+| [`2026-12-10-tx-sabine-river-zones.md`](./2026-12-10-tx-sabine-river-zones.md) | Sabine River (20 sets); splits upstream and Toledo Bend downstream rules, adds zone selectors, inherits statewide minimums only where the local page is silent |
 | [`2026-12-10-mn.md`](./2026-12-10-mn.md) | MN statewide (17 sets) + 11 waterbodies (17 sets), 2026-03-01 to 2027-02-28; absolute season windows, statewide zones, inclusive slots, mixed-source evidence |
 | [`2026-12-03-tx.md`](./2026-12-03-tx.md) | TX statewide (16) + Lake Fork (12), 2026-09-01 to 2027-08-31 |
 | [`2026-12-03-tx-toledo-bend.md`](./2026-12-03-tx-toledo-bend.md) | Toledo Bend (12) |

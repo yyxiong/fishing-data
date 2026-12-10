@@ -22,14 +22,17 @@
     "diff": "tsx src/cli.ts diff",
     "source:sections": "tsx .qoder/skills/fetch-verify-regulations/scripts/show-source-sections.ts",
     "verify:evidence": "tsx .qoder/skills/fetch-verify-regulations/scripts/verify-evidence.ts --include-draft",
-    "verify:data": "npm run validate && npm run verify:evidence",
+    "verify:data": "npm run validate && npm run verify:evidence && npm run verify:mi",
     "audit:coverage": "tsx src/audit/cli.ts",
     "audit:curated": "tsx src/audit/cli.ts --curated",
     "map:fetch": "tsx src/map/cli.ts fetch",
     "map:stocking": "tsx src/map/cli.ts stocking",
     "map:build": "tsx src/map/cli.ts build",
     "map:report": "tsx src/map/cli.ts report",
-    "map:refresh": "tsx src/map/cli.ts refresh"
+    "map:refresh": "tsx src/map/cli.ts refresh",
+    "fetch:mi": "tsx scripts/fetch-mi.ts",
+    "verify:mi": "tsx scripts/verify-mi.ts",
+    "refresh:mi": "npm run fetch:mi && npm run verify:mi"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

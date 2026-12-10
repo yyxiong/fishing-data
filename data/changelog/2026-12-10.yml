@@ -5,3 +5,33 @@ entries:
     type: import
     summary: "Added Minnesota for the 2026-27 license year: 17 statewide species sets (bass zones, three pike zones, walleye/sauger, muskie, panfish, catfish) and 17 local sets across 11 curated lakes (Mille Lacs, Leech, Winnibigoshish, Vermilion, Gull, Big Sandy, Kabetogama, Namakan, Waconia, Green, Cedar). Seasons are stored as absolute windows computed from Memorial Day and the first Saturday in June; boundaries use inclusive slot flags where the rule releases the endpoints. Mille Lacs walleye fails closed on the tribal-declaration clause, and Mille Lacs pike bag points to the zone table instead of guessing. No maps, stocking, access, habitat, photos, or license fees were added; the DNR license page is link-only."
     status: published
+  - id: 2026-12-10-mi-import
+    date: "2026-12-10"
+    state: MI
+    type: import
+    summary: "Added Michigan v1 for the 2026-27 license year: 10 inland trout and salmon lakes (Moon, Deer, Crystal, Elk, Torch, Glen, Higgins, Portage, Manistee, Whitefish) and 71 waterbody sets across 9 species. The official Michigan DNR ArcGIS feature layer is the only automatic source; michigan.gov HTML/PDF returned 403 and was not bypassed, and the DNR license page is link-only. Type A/D/Special harvest uses the absolute 2026-04-25..2026-10-31 window (last Saturday in April); Type E/F are year-round. Type E models only the five trout plus Atlantic salmon named by the DPL, and Type F per-species caps stay in bag.note. Statewide sets are empty; no maps, coordinates, stocking, access, habitat, photos, or license fees were added."
+    status: published
+  - id: 2026-12-10-tx-sabine-zones
+    date: "2026-12-10"
+    state: TX
+    type: correction
+    summary: "Split the Sabine River page into its two published reaches. The page states upstream and Toledo Bend downstream rules, but the model had applied the upstream black bass, catfish, flathead, and crappie values to the whole river and exposed downstream-only white bass and striped bass rules upstream. Added zone selectors and eight sets (20 total); downstream black bass is 8 daily with possession 10 and a 12-inch largemouth minimum; downstream catfish is 50 daily and possession, flathead 10, crappie 25 with no minimum, white bass 25 with no minimum, and striped bass 5 with no minimum and the two-over-30 sublimit. Upstream white bass and striped bass use the separate statewide source. Published total is now 1,453."
+    status: published
+  - id: 2026-12-10-tx-evidence-aliases
+    date: "2026-12-10"
+    state: TX
+    type: correction
+    summary: "Made the two Lake Texoma striped/hybrid bass evidence quotes verbatim lowercase and moved the Palmetto/Sunshine aliases from striped bass to hybrid striped bass in both the species catalog and the statewide TX set, matching the explicit TPWD stocking label mapping."
+    status: published
+  - id: 2026-12-10-mn-mille-lacs-smallmouth
+    date: "2026-12-10"
+    state: MN
+    type: correction
+    summary: "Mille Lacs smallmouth now keeps the local possession limit of one and inherits the statewide six-fish aggregate daily bag from 6262.0200 A, with separate evidence from that source and possession_exception true. The previous daily one was an unstated conservative reading."
+    status: published
+  - id: 2026-12-10-mn-mille-lacs-pike-bag
+    date: "2026-12-10"
+    state: MN
+    type: correction
+    summary: "Marked the Mille Lacs northern pike bag as undetermined: true and kept its note pointing to the 6262.0200 pike zone table. The record still states the 24-36 inch inclusive release slot and the one-over-36 sublimit, but no daily number is invented. The site keeper now fails closed for a size-legal pike instead of returning keep."
+    status: published

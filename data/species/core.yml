@@ -22,11 +22,11 @@ species:
   - id: striped-bass
     common: Striped Bass
     scientific: Morone saxatilis
-    aliases: [Palmetto bass, Sunshine bass]
     group: temperate_bass
   - id: hybrid-striped-bass
     common: Hybrid Striped Bass
     scientific: Morone saxatilis x M. chrysops
+    aliases: [Palmetto bass, Sunshine bass]
     group: temperate_bass
   - id: white-bass
     common: White Bass
@@ -58,6 +58,42 @@ species:
     scientific: Oncorhynchus mykiss / Salmo trutta
     aliases: [Rainbow trout, Brown trout]
     group: trout
+  - id: brook-trout
+    common: Brook Trout
+    scientific: Salvelinus fontinalis
+    group: trout
+  - id: brown-trout
+    common: Brown Trout
+    scientific: Salmo trutta
+    group: trout
+  - id: rainbow-trout
+    common: Rainbow Trout
+    scientific: Oncorhynchus mykiss
+    group: trout
+  - id: splake
+    common: Splake
+    scientific: Salvelinus fontinalis x S. namaycush
+    group: trout
+  - id: lake-trout
+    common: Lake Trout
+    scientific: Salvelinus namaycush
+    group: trout
+  - id: coho-salmon
+    common: Coho Salmon
+    scientific: Oncorhynchus kisutch
+    group: salmon
+  - id: chinook-salmon
+    common: Chinook Salmon
+    scientific: Oncorhynchus tshawytscha
+    group: salmon
+  - id: pink-salmon
+    common: Pink Salmon
+    scientific: Oncorhynchus gorbuscha
+    group: salmon
+  - id: atlantic-salmon
+    common: Atlantic Salmon
+    scientific: Salmo salar
+    group: salmon
   - id: walleye
     common: Walleye
     scientific: Sander vitreus

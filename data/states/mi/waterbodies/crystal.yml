@@ -1,0 +1,260 @@
+waterbody:
+  id: mi-crystal-lake
+  state: MI
+  name: Crystal Lake
+  official_water_id: L40101
+  type: lake
+  url: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+%3D+%27L40101%27+AND+isActive%3D1&outFields=*&returnGeometry=false&f=html
+snapshot:
+  url: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+IN+%28%27L26608%27%2C%27L25688%27%2C%27L40101%27%2C%27L5051%27%2C%27L9685%27%2C%27L42876%27%2C%27L7611%27%2C%27L17513%27%2C%27L14969%27%2C%27L45631%27%29+AND+isActive%3D1&outFields=*&orderByFields=MDNRID&returnGeometry=false&f=html
+  fetched_at: 2026-12-10T09:55:52Z
+  sha256: 49050706461e6c8f28ac1f1fdef9e330e6592c3a35900376a12b758ac01f23ca
+sets:
+  - id: mi-crystal-lake-brook-trout
+    species_id: brook-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-crystal-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: &a1
+      from: 2026-04-01
+      to: 2027-03-31
+    variants:
+      - id: mi-crystal-lake-brook-trout:year-round
+        conditions:
+          date_window: year_round
+          note: All types of natural bait and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 3
+          note: Three trout and Atlantic salmon, combined.
+          possession: 3
+        evidence:
+          - field_path: variants[0].size
+            quote: "BKT:15"
+            locator: ArcGIS L40101 field BKT
+          - field_path: variants[0].bag.daily
+            quote: Three (3) trout and Atlantic salmon, combined and zero (0) Arctic Grayling.
+            locator: ArcGIS L40101 field DPL
+          - field_path: variants[0].conditions.note
+            quote: All types of natural bait and artificial lures may be used.
+            locator: ArcGIS L40101 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:January 1st"
+            locator: ArcGIS L40101 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:December 31st"
+            locator: ArcGIS L40101 field FSeasonEnd
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-crystal-lake-brown-trout
+    species_id: brown-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-crystal-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-crystal-lake-brown-trout:year-round
+        conditions:
+          date_window: year_round
+          note: All types of natural bait and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 3
+          note: Three trout and Atlantic salmon, combined.
+          possession: 3
+        evidence:
+          - field_path: variants[0].size
+            quote: "BNT:15"
+            locator: ArcGIS L40101 field BNT
+          - field_path: variants[0].bag.daily
+            quote: Three (3) trout and Atlantic salmon, combined and zero (0) Arctic Grayling.
+            locator: ArcGIS L40101 field DPL
+          - field_path: variants[0].conditions.note
+            quote: All types of natural bait and artificial lures may be used.
+            locator: ArcGIS L40101 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:January 1st"
+            locator: ArcGIS L40101 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:December 31st"
+            locator: ArcGIS L40101 field FSeasonEnd
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-crystal-lake-rainbow-trout
+    species_id: rainbow-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-crystal-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-crystal-lake-rainbow-trout:year-round
+        conditions:
+          date_window: year_round
+          note: All types of natural bait and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 3
+          note: Three trout and Atlantic salmon, combined.
+          possession: 3
+        evidence:
+          - field_path: variants[0].size
+            quote: "RBT:15"
+            locator: ArcGIS L40101 field RBT
+          - field_path: variants[0].bag.daily
+            quote: Three (3) trout and Atlantic salmon, combined and zero (0) Arctic Grayling.
+            locator: ArcGIS L40101 field DPL
+          - field_path: variants[0].conditions.note
+            quote: All types of natural bait and artificial lures may be used.
+            locator: ArcGIS L40101 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:January 1st"
+            locator: ArcGIS L40101 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:December 31st"
+            locator: ArcGIS L40101 field FSeasonEnd
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-crystal-lake-splake
+    species_id: splake
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-crystal-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-crystal-lake-splake:year-round
+        conditions:
+          date_window: year_round
+          note: All types of natural bait and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 3
+          note: Three trout and Atlantic salmon, combined.
+          possession: 3
+        evidence:
+          - field_path: variants[0].size
+            quote: "SPL:15"
+            locator: ArcGIS L40101 field SPL
+          - field_path: variants[0].bag.daily
+            quote: Three (3) trout and Atlantic salmon, combined and zero (0) Arctic Grayling.
+            locator: ArcGIS L40101 field DPL
+          - field_path: variants[0].conditions.note
+            quote: All types of natural bait and artificial lures may be used.
+            locator: ArcGIS L40101 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:January 1st"
+            locator: ArcGIS L40101 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:December 31st"
+            locator: ArcGIS L40101 field FSeasonEnd
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-crystal-lake-lake-trout
+    species_id: lake-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-crystal-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-crystal-lake-lake-trout:year-round
+        conditions:
+          date_window: year_round
+          note: All types of natural bait and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 3
+          note: Three trout and Atlantic salmon, combined.
+          possession: 3
+        evidence:
+          - field_path: variants[0].size
+            quote: "LKT:15"
+            locator: ArcGIS L40101 field LKT
+          - field_path: variants[0].bag.daily
+            quote: Three (3) trout and Atlantic salmon, combined and zero (0) Arctic Grayling.
+            locator: ArcGIS L40101 field DPL
+          - field_path: variants[0].conditions.note
+            quote: All types of natural bait and artificial lures may be used.
+            locator: ArcGIS L40101 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:January 1st"
+            locator: ArcGIS L40101 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:December 31st"
+            locator: ArcGIS L40101 field FSeasonEnd
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-crystal-lake-atlantic-salmon
+    species_id: atlantic-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-crystal-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-crystal-lake-atlantic-salmon:year-round
+        conditions:
+          date_window: year_round
+          note: All types of natural bait and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 3
+          note: Three trout and Atlantic salmon, combined.
+          possession: 3
+        evidence:
+          - field_path: variants[0].size
+            quote: "ALS:15"
+            locator: ArcGIS L40101 field ALS
+          - field_path: variants[0].bag.daily
+            quote: Three (3) trout and Atlantic salmon, combined and zero (0) Arctic Grayling.
+            locator: ArcGIS L40101 field DPL
+          - field_path: variants[0].conditions.note
+            quote: All types of natural bait and artificial lures may be used.
+            locator: ArcGIS L40101 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:January 1st"
+            locator: ArcGIS L40101 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:December 31st"
+            locator: ArcGIS L40101 field FSeasonEnd
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

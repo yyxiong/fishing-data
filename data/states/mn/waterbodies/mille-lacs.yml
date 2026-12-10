@@ -30,6 +30,7 @@ sets:
         conditions:
           date_window: 2026-05-09..2027-02-28
         bag:
+          undetermined: true
           note: "The northern pike bag depends on the management zone; see 6262.0200 subpart 1 E."
         size:
           slot_min: 24
@@ -80,13 +81,19 @@ sets:
         conditions:
           date_window: 2026-05-23..2026-09-13
         bag:
-          daily: 1
+          daily: 6
           possession: 1
+          possession_exception: true
+          combination_key: black_bass
         size:
           min: 21
           unit: in
-        notes: "The source states a possession limit of one; the daily limit is treated as one. Mille Lacs is in the bass zone that opens the Saturday of Memorial Day weekend; see 6262.0200 subpart 1 A(2)."
+        notes: "The local rule states only a possession limit of one; the statewide daily bag of six largemouth and smallmouth bass in aggregate is inherited. Mille Lacs is in the bass zone that opens the Saturday of Memorial Day weekend; see 6262.0200 subpart 1 A(2)."
         evidence:
+          - field_path: variants[0].bag.daily
+            quote: "A. Largemouth and smallmouth bass. 6 in aggregate."
+            locator: 6262.0200 subp. 1 A
+            source_id: mn-revisor-6262-0200
           - field_path: variants[0].bag.possession
             quote: "The possession limit for smallmouth bass is one."
             locator: 6264.0400 subp. 4 B

@@ -105,9 +105,6 @@ sets:
     effective:
       from: 2026-09-01
       to: 2027-08-31
-    aliases:
-      - Palmetto
-      - Sunshine bass
     variants:
       - id: tx-statewide-striped-bass:default
         conditions:

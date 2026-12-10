@@ -7,7 +7,7 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 | Path | Contents |
 | --- | --- |
 | `data/states/<code>/state.yml` | State meta: agency, URL slug, effective window, possession multiplier, source ids |
-| `data/states/<code>/statewide.yml` | Statewide regulation sets + source snapshot |
+| `data/states/<code>/statewide.yml` | Statewide regulation sets + source snapshot; `sets` may be empty when a state publishes only waterbody rules (Michigan v1) |
 | `data/states/<code>/waterbodies/index.yml` | Official waterbody ids from the exceptions list (index-only entries) |
 | `data/states/<code>/waterbodies/<slug>.yml` | Curated waterbody regulation sets + source snapshot |
 | `data/states/<code>/notices.yml` | Dated temporary closures, emergency orders, and restrictions |
@@ -17,11 +17,11 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 
 ## State meta
 
-`state.yml` carries the state code, a URL `slug` (`texas`, `minnesota`), agency name and URL, the license-year effective window, the possession multiplier, and the list of sources the state may cite. Slugs must be unique across states and use lowercase letters, digits, and dashes; the site uses them for `/<slug>/...` routes instead of deriving a path from the display name.
+`state.yml` carries the state code, a URL `slug` (`texas`, `minnesota`, `michigan`), agency name and URL, the license-year effective window, the possession multiplier, and the list of sources the state may cite. Slugs must be unique across states and use lowercase letters, digits, and dashes; the site uses them for `/<slug>/...` routes instead of deriving a path from the display name. A state may list a link-only source such as a license page in `source_ids`; that source is display evidence and cannot back a regulation set.
 
 ## Waterbody names
 
-`name` is the waterbody's TPWD detail-page H1 (for example, "Tucker"). `aliases` holds the label from the TPWD exceptions index when it differs (for example, "Tucker Lake"). Keep scope sentences out of `name`; store them in `page_notes` or rule notes instead. The site displays the longest of `name` and `aliases`, so the fuller list label stays visible while the canonical H1 remains the stable id source.
+`name` is the waterbody's official detail-page H1 (for example, "Tucker"). `aliases` holds the label from the official exceptions index when it differs (for example, "Tucker Lake"). Keep scope sentences out of `name`; store them in `page_notes` or rule notes instead. The site displays the longest of `name` and `aliases`, so the fuller list label stays visible while the canonical H1 remains the stable id source. For Michigan, `name` is the lake name published by the DNR ArcGIS feature layer and `official_water_id` is the MDNRID (for example, `L26608`).
 
 ### Waterbody location metadata
 
@@ -58,7 +58,7 @@ A set is one species (or group) x scope x effective window. Units of publication
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| `id` | yes | Globally unique, stable. Convention: `tx-<water-or-statewide>-<species>` |
+| `id` | yes | Globally unique, stable. Convention: `<state>-<water-or-statewide>-<species>` (for example, `tx-lake-fork-largemouth-bass` or `mi-moon-lake-brook-trout`) |
 | `state` | yes | Two-letter code; must exist in `data/states/` |
 | `scope` | yes | `statewide` or `waterbody` |
 | `waterbody_id` | waterbody only | Must match a waterbody entry and belong to the same state |
@@ -100,7 +100,7 @@ A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `note
 - `MM-DD..MM-DD` matches by month and day; the year is ignored.
 - `MM-DD..MM-last` is an inclusive window ending on the last day of the end month.
 - If the start sorts after the end, the window wraps the year boundary (e.g. `12-01..02-last`).
-- `YYYY-MM-DD..YYYY-MM-DD` is an inclusive absolute window. Both dates must be real calendar dates and the start must not be after the end. Use this instead of month/day windows when a season is tied to a computed holiday or a license year, as Minnesota does.
+- `YYYY-MM-DD..YYYY-MM-DD` is an inclusive absolute window. Both dates must be real calendar dates and the start must not be after the end. Use this instead of month/day windows when a season is tied to a computed holiday or a license year, as Minnesota and Michigan do.
 - Seasonal rules are modeled as multiple variants on one set, not duplicated sets. The keeper evaluates every variant and uses the ones whose window matches the selected date. A finite window takes precedence over a matching `year_round` variant, so a `year_round` bag of 0 represents the closed or catch-and-release remainder of the year.
 
 ### Size semantics
@@ -116,9 +116,11 @@ A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `note
 
 - `daily`: integer or null. `0` means harvest is closed. `null` means no numeric daily limit is listed.
 - `possession`: explicit possession limit when the source states one.
+- Michigan publishes a daily possession limit (DPL). Michigan sets store that figure as both `daily` and `possession`, and `state.yml` sets `possession_multiplier: 1` so the site does not double it. Cross-species totals and size sublimits stay in `bag.note`; the keeper evaluates one fish at a time. Species not named by a lake's DPL are not modeled, even when the feature carries a minimum-length field for them.
 - `combination_key`: marks limits shared across species (e.g. `black_bass`). Display and review only; the checker does not sum mixed catches.
 - `must_retain`: all caught fish in this window must be kept.
 - `possession_exception`: permits `possession < daily` when the source explicitly allows it.
+- `undetermined: true`: the source does not yield one bag number, for example when the limit depends on a management zone that the record does not select. It requires `note`, forbids `daily` and `possession`, and makes the keeper fail closed instead of returning “keep”.
 - `note`: verbatim caveats such as "only 10 may be 20 inches or larger".
 
 When `possession` is omitted, the site derives `daily x state.possession_multiplier` (default multiplier 2). These are display values, not a substitute for a source-stated possession limit.
@@ -177,6 +179,7 @@ Errors block `npm run build`. Warnings are reported but do not block.
 | Effective window outside the state window | warning |
 | Duplicate variant id within a set | error |
 | `possession < daily` without `possession_exception` | error |
+| `bag.undetermined` without a `note` or with `daily`/`possession` | error |
 | Published variant without evidence | error |
 | Draft variant without evidence | warning |
 | Published set without `verified` | error |

@@ -1,0 +1,527 @@
+waterbody:
+  id: mi-moon-lake
+  state: MI
+  name: Moon Lake
+  official_water_id: L26608
+  type: lake
+  url: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+%3D+%27L26608%27+AND+isActive%3D1&outFields=*&returnGeometry=false&f=html
+snapshot:
+  url: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+IN+%28%27L26608%27%2C%27L25688%27%2C%27L40101%27%2C%27L5051%27%2C%27L9685%27%2C%27L42876%27%2C%27L7611%27%2C%27L17513%27%2C%27L14969%27%2C%27L45631%27%29+AND+isActive%3D1&outFields=*&orderByFields=MDNRID&returnGeometry=false&f=html
+  fetched_at: 2026-12-10T09:55:52Z
+  sha256: 49050706461e6c8f28ac1f1fdef9e330e6592c3a35900376a12b758ac01f23ca
+sets:
+  - id: mi-moon-lake-brook-trout
+    species_id: brook-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: &a1
+      from: 2026-04-01
+      to: 2027-03-31
+    variants:
+      - id: mi-moon-lake-brook-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "BKT:10"
+            locator: ArcGIS L26608 field BKT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-brook-trout:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-brown-trout
+    species_id: brown-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-brown-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 12
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "BNT:12"
+            locator: ArcGIS L26608 field BNT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-brown-trout:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-rainbow-trout
+    species_id: rainbow-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-rainbow-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 12
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "RBT:12"
+            locator: ArcGIS L26608 field RBT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-rainbow-trout:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-splake
+    species_id: splake
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-splake:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 12
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "SPL:12"
+            locator: ArcGIS L26608 field SPL
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-splake:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-lake-trout
+    species_id: lake-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-lake-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "LKT:15"
+            locator: ArcGIS L26608 field LKT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-lake-trout:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-coho-salmon
+    species_id: coho-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-coho-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "CHS:10"
+            locator: ArcGIS L26608 field CHS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-coho-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-chinook-salmon
+    species_id: chinook-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-chinook-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "CNS:10"
+            locator: ArcGIS L26608 field CNS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-chinook-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-pink-salmon
+    species_id: pink-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-pink-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 10
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "PKS:10"
+            locator: ArcGIS L26608 field PKS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-pink-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-moon-lake-atlantic-salmon
+    species_id: atlantic-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-moon-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-moon-lake-atlantic-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        size:
+          min: 15
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "ALS:15"
+            locator: ArcGIS L26608 field ALS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater. Zero (0) Arctic Grayling.
+            locator: ArcGIS L26608 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L26608 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+      - id: mi-moon-lake-atlantic-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Natural baits except minnows (dead or alive) and artificial lures may be used.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L26608 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Natural baits except minnows (dead or alive) and artificial lures may be used.
+            locator: ArcGIS L26608 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

@@ -45,12 +45,13 @@ describe("dataset", () => {
     expect(result.files).toEqual([
       "changelog.json",
       "index.json",
+      "states/mi.json",
       "states/mn.json",
       "states/tx.json",
     ]);
 
     const index = JSON.parse(fs.readFileSync(path.join(first, "index.json"), "utf8"));
-    expect(index.counts.states).toBe(2);
+    expect(index.counts.states).toBe(3);
     expect(index.counts.sets).toBe(ds.setEntries.length);
     const txIndex = index.states.find((state: { code: string }) => state.code === "TX");
     expect(txIndex.published).toBe(

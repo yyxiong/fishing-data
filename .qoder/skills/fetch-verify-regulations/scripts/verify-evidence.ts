@@ -227,14 +227,19 @@ function verifyState(dir: string, code: string): void {
   const RAW = path.join(ROOT, "raw", dir);
   const fetchScript = `npm run fetch:${dir}`;
   const statewideFile = path.join(DATA, "statewide.yml");
-  if (!fs.existsSync(statewideFile)) {
-    warnings.push(`${dir}: missing ${path.relative(ROOT, statewideFile)}; skipped`);
-    return;
+  const hasStatewideFile = fs.existsSync(statewideFile);
+  const statewide = hasStatewideFile
+    ? (readYamlFile(statewideFile) as StatewideFile)
+    : undefined;
+  if (!hasStatewideFile) {
+    warnings.push(
+      `${dir}: missing ${path.relative(ROOT, statewideFile)}; checking waterbodies only`,
+    );
   }
 
-  const statewide = readYamlFile(statewideFile) as StatewideFile;
+  const statewideSets = statewide?.sets ?? [];
   const statewideSource =
-    statewide.sets?.[0]?.source_id ??
+    statewideSets[0]?.source_id ??
     (code === "TX" ? "tx-tpwd-freshwater-bag-length-limits" : undefined);
   const statewideRaw =
     code === "TX"
@@ -243,25 +248,32 @@ function verifyState(dir: string, code: string): void {
         ? path.join(RAW, `${statewideSource}.html`)
         : path.join(RAW, "statewide.html");
 
-  filesChecked += 1;
-  checkSnapshot(
-    path.relative(ROOT, statewideFile),
-    statewideRaw,
-    statewide.snapshot,
-    fetchScript,
-  );
+  if (statewide && statewideSets.length > 0) {
+    filesChecked += 1;
+    checkSnapshot(
+      path.relative(ROOT, statewideFile),
+      statewideRaw,
+      statewide.snapshot,
+      fetchScript,
+    );
 
-  const resolve = (sourceId: string | undefined): string | undefined => {
-    if (!sourceId) return undefined;
-    if (code === "TX") {
-      if (sourceId === "tx-tpwd-freshwater-bag-length-limits") return statewideRaw;
-      return undefined;
-    }
-    const candidate = path.join(RAW, `${sourceId}.html`);
-    return fs.existsSync(candidate) ? candidate : undefined;
-  };
+    const resolve = (sourceId: string | undefined): string | undefined => {
+      if (!sourceId) return undefined;
+      if (code === "TX") {
+        if (sourceId === "tx-tpwd-freshwater-bag-length-limits") return statewideRaw;
+        return undefined;
+      }
+      const candidate = path.join(RAW, `${sourceId}.html`);
+      return fs.existsSync(candidate) ? candidate : undefined;
+    };
 
-  checkSets(path.relative(ROOT, statewideFile), statewide.sets ?? [], resolve, fetchScript);
+    checkSets(
+      path.relative(ROOT, statewideFile),
+      statewideSets,
+      resolve,
+      fetchScript,
+    );
+  }
 
   for (const file of listWaterbodyFiles(dir)) {
     const doc = readYamlFile(file) as WaterbodyFile;

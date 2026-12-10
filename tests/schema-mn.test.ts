@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  bagSchema,
   conditionsSchema,
   dateWindow,
   regulationSetSchema,
@@ -36,6 +37,23 @@ describe("Minnesota schema support", () => {
     expect(sizeSchema.safeParse({ slot_min: 18, slot_max: 26, slot_min_inclusive: true, unit: "in" }).success).toBe(true);
     expect(sizeSchema.safeParse({ slot_min_inclusive: true, unit: "in" }).success).toBe(false);
     expect(sizeSchema.safeParse({ slot_max_inclusive: true, unit: "in" }).success).toBe(false);
+  });
+
+  it("requires an undetermined bag to carry a note and no numeric limits", () => {
+    expect(
+      bagSchema.safeParse({
+        undetermined: true,
+        note: "The bag depends on the management zone.",
+      }).success,
+    ).toBe(true);
+    expect(bagSchema.safeParse({ undetermined: true }).success).toBe(false);
+    expect(
+      bagSchema.safeParse({
+        undetermined: true,
+        note: "The bag depends on the management zone.",
+        daily: 6,
+      }).success,
+    ).toBe(false);
   });
 
   it("allows a blocking condition backed by a note only", () => {

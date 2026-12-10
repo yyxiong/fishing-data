@@ -1,0 +1,527 @@
+waterbody:
+  id: mi-whitefish-lake
+  state: MI
+  name: Whitefish Lake
+  official_water_id: L45631
+  type: lake
+  url: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+%3D+%27L45631%27+AND+isActive%3D1&outFields=*&returnGeometry=false&f=html
+snapshot:
+  url: https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2/query?where=MDNRID+IN+%28%27L26608%27%2C%27L25688%27%2C%27L40101%27%2C%27L5051%27%2C%27L9685%27%2C%27L42876%27%2C%27L7611%27%2C%27L17513%27%2C%27L14969%27%2C%27L45631%27%29+AND+isActive%3D1&outFields=*&orderByFields=MDNRID&returnGeometry=false&f=html
+  fetched_at: 2026-12-10T09:55:52Z
+  sha256: 49050706461e6c8f28ac1f1fdef9e330e6592c3a35900376a12b758ac01f23ca
+sets:
+  - id: mi-whitefish-lake-brook-trout
+    species_id: brook-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: &a1
+      from: 2026-04-01
+      to: 2027-03-31
+    variants:
+      - id: mi-whitefish-lake-brook-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "BKT:8"
+            locator: ArcGIS L45631 field BKT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-brook-trout:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-brown-trout
+    species_id: brown-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-brown-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "BNT:8"
+            locator: ArcGIS L45631 field BNT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-brown-trout:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-rainbow-trout
+    species_id: rainbow-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-rainbow-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "RBT:8"
+            locator: ArcGIS L45631 field RBT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-rainbow-trout:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-splake
+    species_id: splake
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-splake:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "SPL:8"
+            locator: ArcGIS L45631 field SPL
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-splake:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-lake-trout
+    species_id: lake-trout
+    species_group: trout
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-lake-trout:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 30
+          unit: in
+        bag:
+          daily: 1
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 1
+        evidence:
+          - field_path: variants[0].size
+            quote: "LKT:30"
+            locator: ArcGIS L45631 field LKT
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-lake-trout:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-coho-salmon
+    species_id: coho-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-coho-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "CHS:8"
+            locator: ArcGIS L45631 field CHS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-coho-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-chinook-salmon
+    species_id: chinook-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-chinook-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "CNS:8"
+            locator: ArcGIS L45631 field CNS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-chinook-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-pink-salmon
+    species_id: pink-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-pink-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "PKS:8"
+            locator: ArcGIS L45631 field PKS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-pink-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mi-whitefish-lake-atlantic-salmon
+    species_id: atlantic-salmon
+    species_group: salmon
+    state: MI
+    scope: waterbody
+    waterbody_id: mi-whitefish-lake
+    source_id: mi-dnr-trout-lake-regs
+    effective: *a1
+    variants:
+      - id: mi-whitefish-lake-atlantic-salmon:harvest
+        conditions:
+          date_window: 2026-04-25..2026-10-31
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        size:
+          min: 8
+          unit: in
+        bag:
+          daily: 5
+          note: 5 fish total; no more than 3 trout 15 in or greater; no more than 1 Lake Trout.
+          possession: 5
+        evidence:
+          - field_path: variants[0].size
+            quote: "ALS:8"
+            locator: ArcGIS L45631 field ALS
+          - field_path: variants[0].bag.daily
+            quote: 5 fish, with no more than 3 trout 15“ or greater and no more than 1 Lake Trout. Zero (0) Arctic Grayling.
+            locator: ArcGIS L45631 field DPL
+          - field_path: variants[0].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonStart:Last Saturday in April"
+            locator: ArcGIS L45631 field FSeasonStart
+          - field_path: variants[0].conditions.date_window
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+      - id: mi-whitefish-lake-atlantic-salmon:closed
+        conditions:
+          date_window: year_round
+          note: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+          decision_impact: advisory
+        bag:
+          daily: 0
+          possession: 0
+        notes: Outside the open season; check the official rule before fishing.
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "FSeasonEnd:October 31st"
+            locator: ArcGIS L45631 field FSeasonEnd
+          - field_path: variants[1].conditions.note
+            quote: Hook-and-line fishing only. Only artificial lures with barbless hooks may be used for fishing. Live bait, dead or preserved bait, and organic or processed food may not be used or possessed at any time on the waters or shore.
+            locator: ArcGIS L45631 field Tackle
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
