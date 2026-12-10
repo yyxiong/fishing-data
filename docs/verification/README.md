@@ -88,6 +88,7 @@ Coverage audits are planning artifacts, not verification records. They classify 
 
 | Record | Scope |
 | --- | --- |
+| [`2026-12-10-mn.md`](./2026-12-10-mn.md) | MN statewide (17 sets) + 11 waterbodies (17 sets), 2026-03-01 to 2027-02-28; absolute season windows, statewide zones, inclusive slots, mixed-source evidence |
 | [`2026-12-03-tx.md`](./2026-12-03-tx.md) | TX statewide (16) + Lake Fork (12), 2026-09-01 to 2027-08-31 |
 | [`2026-12-03-tx-toledo-bend.md`](./2026-12-03-tx-toledo-bend.md) | Toledo Bend (12) |
 | [`2026-12-03-tx-sam-rayburn.md`](./2026-12-03-tx-sam-rayburn.md) | Sam Rayburn (12) |

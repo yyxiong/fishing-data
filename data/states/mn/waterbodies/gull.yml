@@ -1,0 +1,68 @@
+waterbody:
+  id: mn-gull-lake
+  state: MN
+  name: Gull Lake
+  official_water_id: "6264.0300-91"
+  type: lake
+  url: https://www.revisor.mn.gov/rules/6264.0300/
+  county: Cass, Crow Wing
+snapshot:
+  url: https://www.revisor.mn.gov/rules/6264.0300/
+  fetched_at: 2026-12-10T02:06:29Z
+  sha256: 0b3639d1228321597a56dbe434152ed73ca0ed123be2e3d20ff5e39b2b1eca77
+page_notes:
+  - heading: Connected waters
+    category: coverage
+    text: "The Gull Chain rule also applies to Upper Gull, Margaret, Ray (Bass), Love, Nisswa, Roy, and Round Lakes."
+sets:
+  - id: mn-gull-lake-northern-pike
+    species_id: northern-pike
+    species_group: pike
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-gull-lake
+    source_id: mn-revisor-6264-0300
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-gull-lake-northern-pike:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 2
+          possession: 2
+          note: "The limit may not include more than one northern pike over 40 inches."
+        size:
+          slot_min: 30
+          slot_max: 40
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: "While a person is on or fishing in the following waters, all northern pike in possession must be less than 30 inches in length or greater than 40 inches in length. All northern pike that are 30 to 40 inches in length, inclusive, must be immediately returned to the water."
+            locator: 6264.0300 subp. 91
+          - field_path: variants[0].bag.daily
+            quote: "A person's daily and possession limit is two and may not include more than one northern pike over 40 inches in length."
+            locator: 6264.0300 subp. 91
+          - field_path: variants[0].conditions.date_window
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 E
+            source_id: mn-revisor-6262-0200
+      - id: mn-gull-lake-northern-pike:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Northern pike may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 E
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

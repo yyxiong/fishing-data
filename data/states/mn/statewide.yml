@@ -1,0 +1,652 @@
+state: MN
+snapshot:
+  url: https://www.revisor.mn.gov/rules/6262.0200/
+  fetched_at: 2026-12-10T02:06:28Z
+  sha256: addb31d265a20e63e4774998a417e893126ab6cb5cc09586dceb1719453c4daa
+sets:
+  - id: mn-statewide-largemouth-bass-northeast
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: MN
+    scope: statewide
+    zone:
+      key: bass-northeast
+      label: East and north of U.S. Highway 53 from Duluth to International Falls and Pelican and Ash Lakes, St. Louis County
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-largemouth-bass-northeast:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "A. Largemouth and smallmouth bass. 6 in aggregate."
+            locator: Subpart 1 A
+          - field_path: variants[0].conditions.date_window
+            quote: "The Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February is the harvest season."
+            locator: Subpart 1 A(1)
+      - id: mn-statewide-largemouth-bass-northeast:catch-and-release
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Outside the harvest window, bass angling is catch and release only."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "From the Monday following the last Sunday in February through 11:59 p.m. the Friday two weeks before the Friday of Memorial Day weekend, angling for bass is limited to catch and release only."
+            locator: Subpart 1 A(1)
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-smallmouth-bass-northeast
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: MN
+    scope: statewide
+    zone:
+      key: bass-northeast
+      label: East and north of U.S. Highway 53 from Duluth to International Falls and Pelican and Ash Lakes, St. Louis County
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-smallmouth-bass-northeast:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "A. Largemouth and smallmouth bass. 6 in aggregate."
+            locator: Subpart 1 A
+          - field_path: variants[0].conditions.date_window
+            quote: "The Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February is the harvest season."
+            locator: Subpart 1 A(1)
+      - id: mn-statewide-smallmouth-bass-northeast:catch-and-release
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Outside the harvest window, bass angling is catch and release only."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "From the Monday following the last Sunday in February through 11:59 p.m. the Friday two weeks before the Friday of Memorial Day weekend, angling for bass is limited to catch and release only."
+            locator: Subpart 1 A(1)
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-largemouth-bass-other
+    species_id: largemouth-bass
+    species_group: black_bass
+    state: MN
+    scope: statewide
+    zone:
+      key: bass-other
+      label: All other waters
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-largemouth-bass-other:harvest
+        conditions:
+          date_window: 2026-05-23..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "A. Largemouth and smallmouth bass. 6 in aggregate."
+            locator: Subpart 1 A
+          - field_path: variants[0].conditions.date_window
+            quote: "The Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February is the harvest season for largemouth bass."
+            locator: Subpart 1 A(2)
+      - id: mn-statewide-largemouth-bass-other:catch-and-release
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Outside the harvest window, bass angling is catch and release only."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "From the Monday following the last Sunday in February through 11:59 p.m. the Friday before Memorial Day, angling for bass is limited to catch and release only."
+            locator: Subpart 1 A(2)
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-smallmouth-bass-other
+    species_id: smallmouth-bass
+    species_group: black_bass
+    state: MN
+    scope: statewide
+    zone:
+      key: bass-other
+      label: All other waters
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-smallmouth-bass-other:harvest
+        conditions:
+          date_window: 2026-05-23..2026-09-13
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: black_bass
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "A. Largemouth and smallmouth bass. 6 in aggregate."
+            locator: Subpart 1 A
+          - field_path: variants[0].conditions.date_window
+            quote: "The Saturday of Memorial Day weekend through 11:59 p.m. the second Sunday in September is the harvest season for smallmouth bass."
+            locator: Subpart 1 A(2)
+      - id: mn-statewide-smallmouth-bass-other:catch-and-release
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Smallmouth bass are catch and release only outside the harvest window."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "From the second Monday in September through 11:59 p.m. the last Sunday in February, angling for smallmouth bass is limited to catch and release only."
+            locator: Subpart 1 A(2)
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-walleye-sauger
+    species_id: walleye
+    species_group: walleye
+    covers_species_ids: [sauger]
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-walleye-sauger:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: walleye_sauger
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "D. Walleye and sauger. 6 in aggregate."
+            locator: Subpart 1 D
+          - field_path: variants[0].conditions.date_window
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 D
+      - id: mn-statewide-walleye-sauger:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Walleye and sauger may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 D
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-northern-pike-northeast
+    species_id: northern-pike
+    species_group: pike
+    state: MN
+    scope: statewide
+    zone:
+      key: pike-northeast
+      label: Northeastern management zone
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-northern-pike-northeast:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 2
+          possession: 2
+          note: "Only 1 northern pike over 40 inches may be in possession."
+        size:
+          slot_min: 30
+          slot_max: 40
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        notes: "Checker assumes hook-and-line angling; dark house spearing has different limits. Boundary waters are regulated separately and are not evaluated."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Northeastern management zone. 2"
+            locator: Subpart 1 E(1)
+          - field_path: variants[0].size
+            quote: "When taking northern pike by angling, only 1 over 40 inches in length may be in possession; all northern pike from 30 to 40 inches in length must be immediately returned to the water."
+            locator: Subpart 1 E(1)
+          - field_path: variants[0].conditions.date_window
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 E
+          - field_path: variants[0].notes
+            quote: "The restrictions in this item do not apply to boundary waters, which are regulated under parts 6266.0100 to 6266.0700."
+            locator: Subpart 1 E
+      - id: mn-statewide-northern-pike-northeast:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Northern pike may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 E
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-northern-pike-north-central
+    species_id: northern-pike
+    species_group: pike
+    state: MN
+    scope: statewide
+    zone:
+      key: pike-north-central
+      label: North-central management zone
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-northern-pike-north-central:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 10
+          possession: 10
+          note: "Only 2 northern pike over 26 inches may be in possession."
+        size:
+          slot_min: 22
+          slot_max: 26
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        notes: "Checker assumes hook-and-line angling; dark house spearing has different limits. Boundary waters are regulated separately and are not evaluated."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "North-central management zone. 10"
+            locator: Subpart 1 E(2)
+          - field_path: variants[0].size
+            quote: "When taking northern pike by angling, only 2 over 26 inches in length may be in possession; all northern pike from 22 to 26 inches must be immediately returned to the water."
+            locator: Subpart 1 E(2)
+          - field_path: variants[0].conditions.date_window
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 E
+          - field_path: variants[0].notes
+            quote: "The north-central management zone does not include waters of the Minnesota or Mississippi Rivers where those waters create the southern boundary of the zone."
+            locator: Subpart 1 E(2)
+      - id: mn-statewide-northern-pike-north-central:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Northern pike may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 E
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-northern-pike-south
+    species_id: northern-pike
+    species_group: pike
+    state: MN
+    scope: statewide
+    zone:
+      key: pike-south
+      label: Southern management zone
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-northern-pike-south:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 2
+          possession: 2
+        size:
+          min: 24
+          unit: in
+        notes: "Checker assumes hook-and-line angling; dark house spearing has different limits. Boundary waters are regulated separately and are not evaluated."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Southern management zone. 2"
+            locator: Subpart 1 E(3)
+          - field_path: variants[0].size
+            quote: "The minimum size is 24 inches in length, and includes northern pike taken by angling or dark house spearing."
+            locator: Subpart 1 E(3)
+          - field_path: variants[0].conditions.date_window
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 E
+      - id: mn-statewide-northern-pike-south:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Northern pike may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: Subpart 1 E
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-muskellunge
+    species_id: muskellunge
+    species_group: muskellunge
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-muskellunge:harvest
+        conditions:
+          date_window: 2026-06-06..2026-11-30
+        bag:
+          daily: 1
+          possession: 1
+        size:
+          min: 54
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "F. Muskellunge. 1."
+            locator: Subpart 1 F
+          - field_path: variants[0].size
+            quote: "The minimum size limit is 54 inches in length."
+            locator: Subpart 1 F
+          - field_path: variants[0].conditions.date_window
+            quote: "The first Saturday in June through 11:59 p.m. November 30."
+            locator: Subpart 1 F
+      - id: mn-statewide-muskellunge:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Muskellunge may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "The first Saturday in June through 11:59 p.m. November 30."
+            locator: Subpart 1 F
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-tiger-muskellunge
+    species_id: tiger-muskellunge
+    species_group: muskellunge
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-tiger-muskellunge:harvest
+        conditions:
+          date_window: 2026-06-06..2026-11-30
+        bag:
+          daily: 1
+          possession: 1
+        size:
+          min: 40
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "G. Tiger muskellunge (northern pike-muskellunge hybrid). 1."
+            locator: Subpart 1 G
+          - field_path: variants[0].size
+            quote: "The minimum size limit is 40 inches in length."
+            locator: Subpart 1 G
+          - field_path: variants[0].conditions.date_window
+            quote: "First Saturday in June through 11:59 p.m. November 30."
+            locator: Subpart 1 G
+      - id: mn-statewide-tiger-muskellunge:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Tiger muskellunge may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "First Saturday in June through 11:59 p.m. November 30."
+            locator: Subpart 1 G
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-rock-bass
+    species_id: rock-bass
+    species_group: sunfish
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-rock-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 30
+          possession: 30
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "H. Rock bass. 30 Continuous."
+            locator: Subpart 1 H
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-white-yellow-bass
+    species_id: white-bass
+    species_group: temperate_bass
+    covers_species_ids: [yellow-bass]
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-white-yellow-bass:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 30
+          possession: 30
+          combination_key: white_yellow_bass
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "I. White and yellow bass. 30 in aggregate. Continuous."
+            locator: Subpart 1 I
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-crappie
+    species_id: crappie
+    species_group: crappie
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-crappie:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 10
+          possession: 10
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "J. Crappies. 10 Continuous."
+            locator: Subpart 1 J
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-sunfish
+    species_id: sunfish
+    species_group: sunfish
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-sunfish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 20
+          possession: 20
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "K. Sunfish, as defined in Minnesota Statutes, section 97A.015, subdivision 46. 20 Continuous."
+            locator: Subpart 1 K
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-yellow-perch
+    species_id: yellow-perch
+    species_group: perch
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-yellow-perch:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 20
+          possession: 40
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "N. Perch. 20 daily; 40 in possession. Continuous."
+            locator: Subpart 1 N
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-channel-catfish
+    species_id: catfish-channel
+    species_group: catfish
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-channel-catfish:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+          possession: 5
+          note: "Only one channel catfish over 24 inches may be in possession."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Continuous. 5. Only one over 24 inches may be in possession."
+            locator: Subpart 1 M
+          - field_path: variants[0].bag.note
+            quote: "Only one over 24 inches may be in possession."
+            locator: Subpart 1 M
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-statewide-flathead-catfish
+    species_id: catfish-flathead
+    species_group: catfish
+    state: MN
+    scope: statewide
+    source_id: mn-revisor-6262-0200
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-statewide-flathead-catfish:harvest
+        conditions:
+          date_window: 2026-04-01..2026-11-30
+        bag:
+          daily: 2
+          possession: 2
+          note: "Only one flathead catfish over 24 inches may be in possession."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "L. Flathead catfish. April 1 through 11:59 p.m. November 30. 2."
+            locator: Subpart 1 L
+          - field_path: variants[0].bag.note
+            quote: "Only one over 24 inches may be in possession."
+            locator: Subpart 1 L
+          - field_path: variants[0].conditions.date_window
+            quote: "April 1 through 11:59 p.m. November 30."
+            locator: Subpart 1 L
+      - id: mn-statewide-flathead-catfish:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Flathead catfish may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "April 1 through 11:59 p.m. November 30."
+            locator: Subpart 1 L
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

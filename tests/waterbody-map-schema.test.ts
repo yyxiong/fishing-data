@@ -31,6 +31,7 @@ function makeDataset(options: {
   });
   writeYaml(path.join(dir, "states", "tx", "state.yml"), {
     code: "TX",
+    slug: "texas",
     name: "Texas",
     agency: "TPWD",
     agency_url: "https://tpwd.texas.gov",

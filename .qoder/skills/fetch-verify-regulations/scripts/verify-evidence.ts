@@ -9,6 +9,7 @@ interface Evidence {
   field_path?: string;
   quote?: string;
   locator?: string;
+  source_id?: string;
 }
 
 interface Variant extends NumericVariant {
@@ -19,6 +20,7 @@ interface Variant extends NumericVariant {
 interface RegulationSet {
   id?: string;
   status?: string;
+  source_id?: string;
   verified?: unknown;
   variants?: Variant[];
 }
@@ -42,13 +44,25 @@ interface WaterbodyFile extends StatewideFile {
 }
 
 const ROOT = process.cwd();
-const STATE = "tx";
-const STATEWIDE_SOURCE = "tx-tpwd-freshwater-bag-length-limits";
-const WATERBODY_SOURCE = "tx-tpwd-waterbody";
-const DATA = path.join(ROOT, "data", "states", STATE);
-const RAW = path.join(ROOT, "raw", STATE);
+const DATA_ROOT = path.join(ROOT, "data", "states");
 const strictSnapshot = process.argv.includes("--strict-snapshot");
 const includeDraft = process.argv.includes("--include-draft");
+const stateArg = (() => {
+  const index = process.argv.indexOf("--state");
+  return index >= 0 ? process.argv[index + 1] : undefined;
+})();
+
+const failures: string[] = [];
+const warnings: string[] = [];
+let filesChecked = 0;
+let publishedSets = 0;
+let draftSets = 0;
+let quotesChecked = 0;
+let quotesMissing = 0;
+let numericClaimsChecked = 0;
+let numericClaimsUnexplained = 0;
+
+const textCache = new Map<string, string>();
 
 function sha256(value: string): string {
   return crypto.createHash("sha256").update(value).digest("hex");
@@ -75,32 +89,35 @@ function readYamlFile(file: string): unknown {
   return parseYaml(fs.readFileSync(file, "utf8"));
 }
 
-function listWaterbodyFiles(): string[] {
-  const dir = path.join(DATA, "waterbodies");
+function stateDirs(): { dir: string; code: string }[] {
+  const dirs = fs
+    .readdirSync(DATA_ROOT)
+    .filter((name) => fs.statSync(path.join(DATA_ROOT, name)).isDirectory())
+    .filter((name) => fs.existsSync(path.join(DATA_ROOT, name, "state.yml")))
+    .sort();
+  const found = dirs.map((dir) => {
+    const state = readYamlFile(path.join(DATA_ROOT, dir, "state.yml")) as { code: string };
+    return { dir, code: state.code };
+  });
+  if (!stateArg) return found;
+  const match = found.filter(
+    (entry) => entry.dir === stateArg || entry.code.toLowerCase() === stateArg.toLowerCase(),
+  );
+  if (match.length === 0) {
+    failures.push(`--state ${stateArg}: no data/states directory with a state.yml matches`);
+  }
+  return match;
+}
+
+function listWaterbodyFiles(stateDir: string): string[] {
+  const dir = path.join(DATA_ROOT, stateDir, "waterbodies");
+  if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((name) => name.endsWith(".yml") && name !== "index.yml")
+    .filter((name) => name.endsWith(".yml") && name !== "index.yml" && name !== "map.yml")
     .sort()
     .map((name) => path.join(dir, name));
 }
-
-function evidenceOf(set: RegulationSet): { variant: Variant; evidence: Evidence }[] {
-  return (set.variants ?? []).flatMap((variant) =>
-    (variant.evidence ?? []).map((evidence) => ({ variant, evidence })),
-  );
-}
-
-const failures: string[] = [];
-const warnings: string[] = [];
-let filesChecked = 0;
-let publishedSets = 0;
-let draftSets = 0;
-let quotesChecked = 0;
-let quotesMissing = 0;
-let numericClaimsChecked = 0;
-let numericClaimsUnexplained = 0;
-
-const textCache = new Map<string, string>();
 
 function sourceText(rawFile: string): string | undefined {
   if (!fs.existsSync(rawFile)) return undefined;
@@ -115,13 +132,16 @@ function checkSnapshot(
   label: string,
   rawFile: string,
   snapshot: Snapshot | undefined,
+  fetchScript: string,
 ): void {
   if (!snapshot?.sha256) {
     failures.push(`${label}: missing snapshot.sha256`);
     return;
   }
   if (!fs.existsSync(rawFile)) {
-    failures.push(`${label}: missing ${path.relative(ROOT, rawFile)}; run npm run fetch:tx`);
+    failures.push(
+      `${label}: missing ${path.relative(ROOT, rawFile)}; run ${fetchScript}`,
+    );
     return;
   }
   const actual = sha256(fs.readFileSync(rawFile, "utf8"));
@@ -136,6 +156,7 @@ function checkSets(
   label: string,
   sets: RegulationSet[],
   rawForSource: (sourceId: string | undefined) => string | undefined,
+  fetchScript: string,
 ): void {
   const fileVariants = sets.flatMap((entry) => entry.variants ?? []);
   for (const set of sets) {
@@ -149,21 +170,9 @@ function checkSets(
     if (set.status === "published" && !set.verified) {
       warnings.push(`${label} > ${set.id ?? "<set>"}: published without verified metadata`);
     }
-    const rawFile = rawForSource((set as RegulationSet & { source_id?: string }).source_id);
-    if (!rawFile) {
-      failures.push(
-        `${label} > ${set.id ?? "<set>"}: no raw snapshot mapping for source_id`,
-      );
-      continue;
-    }
-    const text = sourceText(rawFile);
-    if (text === undefined) {
-      failures.push(
-        `${label} > ${set.id ?? "<set>"}: missing ${path.relative(ROOT, rawFile)}; run npm run fetch:tx`,
-      );
-      continue;
-    }
-    const allEvidence = evidenceOf(set);
+    const allEvidence = (set.variants ?? []).flatMap((variant) =>
+      (variant.evidence ?? []).map((evidence) => ({ variant, evidence })),
+    );
     if (allEvidence.length === 0) {
       failures.push(
         `${label} > ${set.id ?? "<set>"}: ${set.status ?? "unknown"} set without evidence quotes`,
@@ -175,6 +184,21 @@ function checkSets(
       if (!quote) {
         failures.push(
           `${label} > ${set.id ?? "<set>"} > ${variant.id ?? "<variant>"}: empty evidence quote`,
+        );
+        continue;
+      }
+      const sourceId = evidence.source_id ?? set.source_id;
+      const rawFile = rawForSource(sourceId);
+      if (!rawFile) {
+        failures.push(
+          `${label} > ${set.id ?? "<set>"} > ${variant.id ?? "<variant>"}: no raw snapshot mapping for source_id ${sourceId ?? "<missing>"}`,
+        );
+        continue;
+      }
+      const text = sourceText(rawFile);
+      if (text === undefined) {
+        failures.push(
+          `${label} > ${set.id ?? "<set>"} > ${variant.id ?? "<variant>"}: missing ${path.relative(ROOT, rawFile)}; run ${fetchScript}`,
         );
         continue;
       }
@@ -198,54 +222,90 @@ function checkSets(
   }
 }
 
-function main(): void {
-  if (!fs.existsSync(DATA)) {
-    console.error(
-      `Run this script from the fishing-data repository root. Missing ${path.relative(ROOT, DATA)}.`,
-    );
-    process.exit(2);
-  }
-
+function verifyState(dir: string, code: string): void {
+  const DATA = path.join(DATA_ROOT, dir);
+  const RAW = path.join(ROOT, "raw", dir);
+  const fetchScript = `npm run fetch:${dir}`;
   const statewideFile = path.join(DATA, "statewide.yml");
   if (!fs.existsSync(statewideFile)) {
-    console.error("Missing data/states/tx/statewide.yml");
-    process.exit(2);
+    warnings.push(`${dir}: missing ${path.relative(ROOT, statewideFile)}; skipped`);
+    return;
   }
-  const statewideRaw = path.join(RAW, "statewide.html");
+
   const statewide = readYamlFile(statewideFile) as StatewideFile;
+  const statewideSource =
+    statewide.sets?.[0]?.source_id ??
+    (code === "TX" ? "tx-tpwd-freshwater-bag-length-limits" : undefined);
+  const statewideRaw =
+    code === "TX"
+      ? path.join(RAW, "statewide.html")
+      : statewideSource
+        ? path.join(RAW, `${statewideSource}.html`)
+        : path.join(RAW, "statewide.html");
+
   filesChecked += 1;
   checkSnapshot(
     path.relative(ROOT, statewideFile),
     statewideRaw,
     statewide.snapshot,
-  );
-  checkSets(
-    path.relative(ROOT, statewideFile),
-    statewide.sets ?? [],
-    (sourceId) => (sourceId === STATEWIDE_SOURCE ? statewideRaw : undefined),
+    fetchScript,
   );
 
-  for (const file of listWaterbodyFiles()) {
+  const resolve = (sourceId: string | undefined): string | undefined => {
+    if (!sourceId) return undefined;
+    if (code === "TX") {
+      if (sourceId === "tx-tpwd-freshwater-bag-length-limits") return statewideRaw;
+      return undefined;
+    }
+    const candidate = path.join(RAW, `${sourceId}.html`);
+    return fs.existsSync(candidate) ? candidate : undefined;
+  };
+
+  checkSets(path.relative(ROOT, statewideFile), statewide.sets ?? [], resolve, fetchScript);
+
+  for (const file of listWaterbodyFiles(dir)) {
     const doc = readYamlFile(file) as WaterbodyFile;
     const waterId = doc.waterbody?.official_water_id;
     if (!waterId) {
       failures.push(`${path.relative(ROOT, file)}: missing waterbody.official_water_id`);
       continue;
     }
-    const waterbodyRaw = path.join(RAW, "waterbodies", `${waterId}.html`);
+    const waterbodySource = doc.sets?.[0]?.source_id;
+    const waterbodyRaw =
+      code === "TX"
+        ? path.join(RAW, "waterbodies", `${waterId}.html`)
+        : waterbodySource
+          ? path.join(RAW, `${waterbodySource}.html`)
+          : path.join(RAW, "statewide.html");
+
     filesChecked += 1;
-    checkSnapshot(path.relative(ROOT, file), waterbodyRaw, doc.snapshot);
-    checkSets(
-      path.relative(ROOT, file),
-      doc.sets ?? [],
-      (sourceId) =>
-        sourceId === WATERBODY_SOURCE
-          ? waterbodyRaw
-          : sourceId === STATEWIDE_SOURCE
-            ? statewideRaw
-            : undefined,
-    );
+    checkSnapshot(path.relative(ROOT, file), waterbodyRaw, doc.snapshot, fetchScript);
+
+    const resolveWaterbody = (sourceId: string | undefined): string | undefined => {
+      if (!sourceId) return undefined;
+      if (code === "TX") {
+        if (sourceId === "tx-tpwd-waterbody") return waterbodyRaw;
+        if (sourceId === "tx-tpwd-freshwater-bag-length-limits") return statewideRaw;
+        return undefined;
+      }
+      if (sourceId === waterbodySource) return waterbodyRaw;
+      const candidate = path.join(RAW, `${sourceId}.html`);
+      return fs.existsSync(candidate) ? candidate : undefined;
+    };
+
+    checkSets(path.relative(ROOT, file), doc.sets ?? [], resolveWaterbody, fetchScript);
   }
+}
+
+function main(): void {
+  if (!fs.existsSync(DATA_ROOT)) {
+    console.error(
+      `Run this script from the fishing-data repository root. Missing ${path.relative(ROOT, DATA_ROOT)}.`,
+    );
+    process.exit(2);
+  }
+
+  for (const { dir, code } of stateDirs()) verifyState(dir, code);
 
   for (const warning of warnings) console.warn(`warning: ${warning}`);
 

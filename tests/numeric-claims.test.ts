@@ -36,6 +36,22 @@ describe("numericClaims", () => {
       ]),
     );
   });
+
+  it("extracts Minnesota slot-release, aggregate, and one-over wording", () => {
+    const claims = numericClaims(
+      "All walleye in possession or under control must be less than 18 inches in length or greater than 26 inches in length. All walleye that are 18 to 26 inches in length, inclusive, must be immediately returned to the water. A person's possession and daily limit for walleye and sauger is six in the aggregate, of which not more than four may be walleye and not more than one walleye may be over 26 inches in length.",
+    );
+    expect(claims).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ dimension: "size", field: "slot_min", value: 18 }),
+        expect.objectContaining({ dimension: "size", field: "slot_max", value: 26 }),
+        expect.objectContaining({ dimension: "bag", field: "daily", value: 6 }),
+        expect.objectContaining({ dimension: "bag", field: "possession", value: 6 }),
+        expect.objectContaining({ dimension: "bag", field: "note", value: 4 }),
+        expect.objectContaining({ dimension: "bag", field: "note", value: 26 }),
+      ]),
+    );
+  });
 });
 
 describe("auditNumericClaims", () => {
@@ -82,6 +98,38 @@ describe("auditNumericClaims", () => {
     expect(result.unexplained).toEqual([
       { dimension: "size", field: "min", value: 20, label: "minimum length" },
     ]);
+  });
+
+  it("accepts a Big Sandy minimum-plus-slot variant against its source quote", () => {
+    const bigSandy = {
+      size: {
+        min: 14,
+        slot_min: 18,
+        slot_max: 26,
+        slot_min_inclusive: false,
+        slot_max_inclusive: true,
+      },
+      bag: { daily: 6, possession: 6, note: "The limit may include one walleye over 26 inches." },
+    };
+    const result = auditNumericClaims(
+      bigSandy,
+      "All walleye in possession must be 14 to 18 inches in length, inclusive. All walleye that are less than 14 inches in length or greater than 18 inches in length must be immediately returned to the water, except a person's daily and possession limit may include one walleye over 26 inches in length.",
+      [bigSandy],
+    );
+    expect(result.unexplained).toEqual([]);
+  });
+
+  it("accepts an inclusive Minnesota slot and aggregate bag against their quotes", () => {
+    const namakan = {
+      size: { slot_min: 18, slot_max: 26, slot_min_inclusive: true, slot_max_inclusive: true },
+      bag: { daily: 6, possession: 6, note: "Not more than 4 may be walleye." },
+    };
+    const result = auditNumericClaims(
+      namakan,
+      "All walleye in possession or under control must be less than 18 inches in length or greater than 26 inches in length. A person's possession and daily limit for walleye and sauger is six in the aggregate, of which not more than four may be walleye.",
+      [namakan],
+    );
+    expect(result.unexplained).toEqual([]);
   });
 
   it("reads numeric fields and ignores null", () => {

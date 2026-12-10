@@ -112,6 +112,15 @@ export function validateDataset(ds: Dataset): Issue[] {
       if (set.status === "draft" && (!variant.evidence || variant.evidence.length === 0)) {
         warn(`${where}.${variant.id}.evidence`, "draft variant has no evidence quote", origin);
       }
+      for (const evidence of variant.evidence ?? []) {
+        if (evidence.source_id && !ds.sources.has(evidence.source_id)) {
+          error(
+            `${where}.${variant.id}.evidence[${evidence.field_path}].source_id`,
+            `unknown source ${evidence.source_id}`,
+            origin,
+          );
+        }
+      }
     }
 
     if (set.status === "published" && !set.verified) {
@@ -190,6 +199,32 @@ export function validateDataset(ds: Dataset): Issue[] {
       if (!ds.sources.has(sourceId)) {
         error(`${state.code}.source_ids`, `unknown source ${sourceId}`);
       }
+    }
+  }
+
+  const seenSlugs = new Map<string, string>();
+  for (const state of ds.states.values()) {
+    const existing = seenSlugs.get(state.slug);
+    if (existing) {
+      error(`${state.code}.slug`, `state slug ${state.slug} is also used by ${existing}`);
+    } else {
+      seenSlugs.set(state.slug, state.code);
+    }
+  }
+
+  const zoneScopes = new Map<string, string>();
+  for (const { set, origin } of ds.setEntries) {
+    if (!set.zone) continue;
+    const key = `${set.state}|${set.scope}|${set.waterbody_id ?? ""}|${set.species_id ?? set.species_group ?? ""}|${set.zone.key}`;
+    const existing = zoneScopes.get(key);
+    if (existing) {
+      error(
+        `${set.id}.zone.key`,
+        `zone ${set.zone.key} already used by set ${existing} at the same scope`,
+        origin,
+      );
+    } else {
+      zoneScopes.set(key, set.id);
     }
   }
 
@@ -329,10 +364,15 @@ export function validateDataset(ds: Dataset): Issue[] {
   for (const [state, list] of ds.waterbodyIndex) {
     const officialIds = new Set<string>();
     const names = new Set<string>();
+    const ids = new Set<string>();
     for (const waterbody of list) {
       if (waterbody.state !== state) {
         error(`${state}.waterbodies`, `${waterbody.id} belongs to ${waterbody.state}`);
       }
+      if (ids.has(waterbody.id)) {
+        error(`${state}.waterbodies`, `duplicate waterbody id ${waterbody.id} in index`);
+      }
+      ids.add(waterbody.id);
       if (officialIds.has(waterbody.official_water_id)) {
         error(
           `${state}.waterbodies`,

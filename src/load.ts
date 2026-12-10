@@ -117,6 +117,9 @@ export function loadDataset(dataDir: string = DATA_DIR): Dataset {
     for (const file of listFiles(waterbodyDir, ".yml")) {
       if (file === indexFile || file === mapFile) continue;
       const parsed = readYaml(file, waterbodyFileSchema);
+      if (waterbodyFiles.has(parsed.waterbody.id)) {
+        throw new Error(`Duplicate waterbody id ${parsed.waterbody.id} in ${file}`);
+      }
       waterbodyFiles.set(parsed.waterbody.id, parsed);
       waterbodies.set(parsed.waterbody.id, parsed.waterbody);
       for (const set of parsed.sets) {

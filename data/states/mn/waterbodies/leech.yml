@@ -1,0 +1,58 @@
+waterbody:
+  id: mn-leech-lake
+  state: MN
+  name: Leech Lake
+  official_water_id: "6264.0400-51"
+  type: lake
+  url: https://www.revisor.mn.gov/rules/6264.0400/
+  county: Cass and Hubbard
+snapshot:
+  url: https://www.revisor.mn.gov/rules/6264.0400/
+  fetched_at: 2026-12-10T02:06:33Z
+  sha256: 2fbb9a08150453f9ba507a2c866e000917630bd4129d717ee6ec6c64406b96ed
+sets:
+  - id: mn-leech-lake-walleye
+    species_id: walleye
+    species_group: walleye
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-leech-lake
+    source_id: mn-revisor-6264-0400
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-leech-lake-walleye:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 4
+          possession: 4
+          note: "The limit may not include more than one walleye over 20 inches."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "While on or angling in the following waters, a person's possession and daily limit for walleye is four fish."
+            locator: 6264.0400 subp. 51
+          - field_path: variants[0].bag.note
+            quote: "The possession and daily limit may not include more than one walleye over 20 inches in length."
+            locator: 6264.0400 subp. 51
+          - field_path: variants[0].conditions.date_window
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+      - id: mn-leech-lake-walleye:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Walleye may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

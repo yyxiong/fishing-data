@@ -62,10 +62,34 @@ species:
     common: Walleye
     scientific: Sander vitreus
     group: walleye
+  - id: sauger
+    common: Sauger
+    scientific: Sander canadensis
+    group: walleye
   - id: saugeye
     common: Saugeye
     scientific: Sander vitreus x S. canadensis
     group: saugeye
+  - id: northern-pike
+    common: Northern Pike
+    scientific: Esox lucius
+    group: pike
+  - id: muskellunge
+    common: Muskellunge
+    scientific: Esox masquinongy
+    group: muskellunge
+  - id: tiger-muskellunge
+    common: Tiger Muskellunge
+    scientific: Esox masquinongy x E. lucius
+    group: muskellunge
+  - id: yellow-perch
+    common: Yellow Perch
+    scientific: Perca flavescens
+    group: perch
+  - id: rock-bass
+    common: Rock Bass
+    scientific: Ambloplites rupestris
+    group: sunfish
   - id: gar-alligator
     common: Alligator Gar
     scientific: Atractosteus spatula

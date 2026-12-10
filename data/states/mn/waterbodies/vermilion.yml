@@ -1,0 +1,123 @@
+waterbody:
+  id: mn-vermilion-lake
+  state: MN
+  name: Lake Vermilion
+  official_water_id: "6264.0400-54"
+  type: lake
+  url: https://www.revisor.mn.gov/rules/6264.0400/
+  county: St. Louis
+snapshot:
+  url: https://www.revisor.mn.gov/rules/6264.0400/
+  fetched_at: 2026-12-10T02:06:33Z
+  sha256: 2fbb9a08150453f9ba507a2c866e000917630bd4129d717ee6ec6c64406b96ed
+sets:
+  - id: mn-vermilion-lake-walleye
+    species_id: walleye
+    species_group: walleye
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-vermilion-lake
+    source_id: mn-revisor-6264-0400
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-vermilion-lake-walleye:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 4
+          possession: 4
+          note: "The limit must not include more than one walleye over 26 inches."
+        size:
+          slot_min: 20
+          slot_max: 26
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: "While a person is on or angling in the following waters, all walleye in possession must be less than 20 inches or greater than 26 inches in length. All walleye that are 20 to 26 inches in length, inclusive, must be immediately returned to the water."
+            locator: 6264.0400 subp. 54
+          - field_path: variants[0].bag.daily
+            quote: "A person's walleye possession and daily limit taken from, while on, or angling in the following waters, including those taken from other waters, is four, and must not include more than one walleye over 26 inches in length."
+            locator: 6264.0400 subp. 54
+          - field_path: variants[0].conditions.date_window
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+      - id: mn-vermilion-lake-walleye:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Walleye may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-vermilion-lake-northern-pike
+    species_id: northern-pike
+    species_group: pike
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-vermilion-lake
+    zone:
+      key: pike-northeast
+      label: Northeastern management zone
+    source_id: mn-revisor-6264-0400
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-vermilion-lake-northern-pike:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 2
+          possession: 2
+          note: "Only 1 northern pike over 40 inches may be in possession."
+        size:
+          slot_min: 30
+          slot_max: 40
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Notwithstanding the possession limits provided by part 6262.0200, subpart 1, item G, subitem (4), while a person is on or fishing in the following waters, the possession limits for northern pike provided by part 6262.0200, subpart 1, item G, subitem (1), apply."
+            locator: 6264.0400 subp. 54
+          - field_path: variants[0].bag.daily
+            quote: "Northeastern management zone. 2"
+            locator: 6262.0200 subp. 1 E(1)
+            source_id: mn-revisor-6262-0200
+          - field_path: variants[0].size
+            quote: "When taking northern pike by angling, only 1 over 40 inches in length may be in possession; all northern pike from 30 to 40 inches in length must be immediately returned to the water."
+            locator: 6262.0200 subp. 1 E(1)
+            source_id: mn-revisor-6262-0200
+          - field_path: variants[0].conditions.date_window
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 E
+            source_id: mn-revisor-6262-0200
+      - id: mn-vermilion-lake-northern-pike:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Northern pike may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "E. Northern pike. Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 E
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

@@ -1,0 +1,72 @@
+waterbody:
+  id: mn-winnibigoshish
+  state: MN
+  name: Lake Winnibigoshish
+  official_water_id: "6264.0400-101"
+  type: lake
+  url: https://www.revisor.mn.gov/rules/6264.0400/
+  county: Cass, Itasca
+snapshot:
+  url: https://www.revisor.mn.gov/rules/6264.0400/
+  fetched_at: 2026-12-10T02:06:33Z
+  sha256: 2fbb9a08150453f9ba507a2c866e000917630bd4129d717ee6ec6c64406b96ed
+page_notes:
+  - heading: Connected waters
+    category: coverage
+    text: "The regulation also applies to Cut Foot Sioux, Dixon, Egg, First River, Little Cut Foot, Rabbits, Ravens Flowage, Ravens, Sugar, and Third River Flowage lakes, and to the listed reaches of the Mississippi and Pigeon Rivers."
+sets:
+  - id: mn-winnibigoshish-walleye
+    species_id: walleye
+    species_group: walleye
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-winnibigoshish
+    source_id: mn-revisor-6264-0400
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-winnibigoshish-walleye:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          note: "The possession limit may not include more than one walleye over 23 inches."
+        size:
+          slot_min: 18
+          slot_max: 23
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: "While a person is on or fishing in the following waters, all walleye in possession must be less than 18 inches in length or greater than 23 inches in length. All walleye that are 18 to 23 inches in length, inclusive, must be immediately returned to the water."
+            locator: 6264.0400 subp. 101
+          - field_path: variants[0].bag.daily
+            quote: "D. Walleye and sauger. 6 in aggregate."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+          - field_path: variants[0].bag.note
+            quote: "A person's possession limit may not include more than one walleye over 23 inches."
+            locator: 6264.0400 subp. 101
+          - field_path: variants[0].conditions.date_window
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+      - id: mn-winnibigoshish-walleye:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Walleye may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

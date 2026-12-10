@@ -87,9 +87,12 @@ npm run fetch:tx -- --water 0128
 
 # Statewide and exceptions index only
 npm run fetch:tx
+
+# Minnesota Revisor rule pages (6262.0200, 6264.0300, 6264.0400, 97A.411)
+npm run fetch:mn
 ```
 
-`fetch` writes hashed HTML and metadata under `raw/<state>/`. These files are local working material and are gitignored. Record the URL, fetch time, and sha256 from the `.meta.json`.
+`fetch` writes hashed HTML and metadata under `raw/<state>/`. These files are local working material and are gitignored. Record the URL, fetch time, and sha256 from the `.meta.json`. For states without a dedicated parse/fetch pipeline, fetch only the source URLs already listed in `data/sources/`; do not add a scraper just to work around an unavailable agency page.
 
 ### 2. Read the source by section
 
@@ -126,14 +129,19 @@ Use the existing YAML patterns in `data/states/tx/waterbodies/` and the field co
 
 ```sh
 npm run verify:data
+npm run verify:data -- --state mn
 ```
 
 `verify:evidence` checks every published and draft set against the raw snapshot selected by `source_id` (`verify:data` passes `--include-draft`):
 
+- without `--state`, it discovers every directory under `data/states/` that has a `state.yml`; `--state mn` limits the run while a new state is being curated;
+- resolves each evidence quote through `evidence.source_id ?? set.source_id`, so a waterbody set can cite its local 6264 page for one field and the statewide 6262 page for an inherited value;
 - confirms that each evidence quote appears in the current raw page after whitespace/typography normalization;
 - extracts numeric claims from each quote (minimum/maximum length, slot bounds, daily bag, possession limit) and fails when neither the cited variant nor any other variant in the same YAML file carries that value;
 - confirms each data file's recorded `snapshot.sha256` matches its raw snapshot;
 - warns when a re-fetch changed the hash (use `-- --strict-snapshot` when the YAML must be byte-for-byte tied to the raw file).
+
+Texas keeps its legacy mapping (`tx-tpwd-waterbody` to the waterbody snapshot, `tx-tpwd-freshwater-bag-length-limits` to the statewide snapshot). Other states read `raw/<state-dir>/<source_id>.html` and fail with the expected fetch command when the file is absent.
 
 This is a local gate: `raw/` is gitignored, so it requires a fresh local fetch and should not be added to CI without a snapshot artifact.
 
@@ -185,7 +193,12 @@ Do not commit, push, merge, or deploy unless the owner explicitly asks.
 | --- | --- |
 | Inclusive bound | `min` / `max`; a fish exactly at the bound is retainable |
 | Strict maximum | `max` + `max_exclusive: true`; exactly at `max` is released |
-| Protected slot | `slot_min` / `slot_max`; interior releases, both boundaries retainable |
+| Protected slot | `slot_min` / `slot_max`; interior releases, both boundaries retainable unless a boundary is marked inclusive |
+| Inclusive slot endpoints | `slot_min_inclusive: true` / `slot_max_inclusive: true`; that endpoint joins the release slot, as in Minnesota’s “20 to 26 inches, inclusive” |
+| Minimum plus slot | `min` may coexist with `slot_*`; `max` may not. Use for “keep from 14 inches, release 18–26, one over 26 allowed” |
+| Relative season | `MM-DD..MM-DD` or `MM-DD..MM-last` for recurring calendar dates |
+| Computed season | Absolute `YYYY-MM-DD..YYYY-MM-DD` computed from a holiday or license year (e.g. Minnesota’s Saturday two weeks before Memorial Day); record the conversion in the verification note |
+| Statewide zone | A `statewide` set may carry `zone: { key, label }`; the keeper asks the user to choose instead of assigning a waterbody to a zone automatically |
 | Numeric sublimit | Keep the base daily/possession number; put the sublimit in `bag.note` |
 | Combined section | One set with `covers_species_ids`; also give coverage its own exact set or leave fallback visible |
 | Combined bag | `combination_key` is display context only; the keeper does not sum mixed catches |

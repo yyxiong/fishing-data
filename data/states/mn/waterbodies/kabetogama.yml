@@ -1,0 +1,112 @@
+waterbody:
+  id: mn-kabetogama-lake
+  state: MN
+  name: Kabetogama Lake
+  official_water_id: "6264.0300-56A"
+  type: lake
+  url: https://www.revisor.mn.gov/rules/6264.0300/
+  county: St. Louis, Koochiching
+snapshot:
+  url: https://www.revisor.mn.gov/rules/6264.0300/
+  fetched_at: 2026-12-10T02:06:29Z
+  sha256: 0b3639d1228321597a56dbe434152ed73ca0ed123be2e3d20ff5e39b2b1eca77
+page_notes:
+  - heading: Connected waters
+    category: coverage
+    text: "The Namakan Reservoir rule also applies to Namakan, Sand Point, Little Vermilion, and Crane Lakes. Kabetogama includes Sullivan Bay and the Ash River to Ash River Falls."
+sets:
+  - id: mn-kabetogama-lake-walleye
+    species_id: walleye
+    species_group: walleye
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-kabetogama-lake
+    source_id: mn-revisor-6264-0300
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-kabetogama-lake-walleye:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: walleye_sauger
+          note: "Not more than 4 may be walleye and not more than 1 walleye may be over 26 inches."
+        size:
+          slot_min: 18
+          slot_max: 26
+          slot_min_inclusive: true
+          slot_max_inclusive: true
+          unit: in
+        evidence:
+          - field_path: variants[0].size
+            quote: "While a person is on or angling in the following waters, all walleye in possession or under control must be less than 18 inches in length or greater than 26 inches in length. All walleye that are 18 to 26 inches in length, inclusive, must be immediately returned to the water."
+            locator: 6264.0300 subp. 56
+          - field_path: variants[0].bag.daily
+            quote: "A person's possession and daily limit for walleye and sauger is six in the aggregate, of which not more than four may be walleye and not more than one walleye may be over 26 inches in length."
+            locator: 6264.0300 subp. 56
+          - field_path: variants[0].conditions.date_window
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+      - id: mn-kabetogama-lake-walleye:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Walleye may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck
+  - id: mn-kabetogama-lake-sauger
+    species_id: sauger
+    species_group: walleye
+    state: MN
+    scope: waterbody
+    waterbody_id: mn-kabetogama-lake
+    source_id: mn-revisor-6264-0300
+    effective:
+      from: 2026-03-01
+      to: 2027-02-28
+    variants:
+      - id: mn-kabetogama-lake-sauger:harvest
+        conditions:
+          date_window: 2026-05-09..2027-02-28
+        bag:
+          daily: 6
+          possession: 6
+          combination_key: walleye_sauger
+          note: "Walleye and sauger share a six-fish aggregate limit; not more than 4 may be walleye."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "A person's possession and daily limit for walleye and sauger is six in the aggregate, of which not more than four may be walleye and not more than one walleye may be over 26 inches in length."
+            locator: 6264.0300 subp. 56
+          - field_path: variants[0].conditions.date_window
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+      - id: mn-kabetogama-lake-sauger:closed
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 0
+          possession: 0
+        notes: "Sauger may not be harvested outside the open season."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Saturday two weeks before the Saturday of Memorial Day weekend through 11:59 p.m. the last Sunday in February."
+            locator: 6262.0200 subp. 1 D
+            source_id: mn-revisor-6262-0200
+    status: published
+    verified:
+      at: 2026-12-10
+      by: source-crosscheck

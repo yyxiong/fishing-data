@@ -35,6 +35,14 @@ npm run fetch:tx -- --water <official_water_id>
 
 For statewide and exceptions-index refreshes only, omit `--water`. Raw HTML and `.meta.json` files land under `raw/tx/` and are gitignored.
 
+Minnesota uses the Revisor pages, not the DNR HTML/PDF:
+
+```sh
+npm run fetch:mn
+```
+
+This writes `raw/mn/<source_id>.html` for 6262.0200, 6264.0300, 6264.0400, and 97A.411. Do not bypass a 403 or substitute a third-party mirror; keep `mn-dnr-licenses` as a link-only source.
+
 ### 2. Read the sections
 
 ```sh
@@ -57,17 +65,23 @@ Read every warning. Do not use `--write` until the section model and numeric val
 - Use `covers_species_ids` only for species explicitly named by the source section.
 - Do not infer coverage from aliases.
 - Use `max_exclusive: true` for "less than N" rules; plain `max` is inclusive.
+- Use `slot_min_inclusive` / `slot_max_inclusive` when the source says the endpoints must be released; otherwise slot endpoints are retainable.
+- `min` may coexist with `slot_*`; `max` may not.
+- Use absolute `YYYY-MM-DD..YYYY-MM-DD` windows for seasons derived from holidays or a license year, and record the conversion in the verification note.
+- `statewide` sets may carry a `zone`; require the user to choose a zone instead of inferring a waterbody's zone.
 - Keep numeric sublimits in `bag.note`; the checker evaluates one fish at a time.
 - Store gear/bait/angler restrictions in `conditions`. Mark `decision_impact: blocking` when the condition can change whether harvest is allowed; leave other conditions advisory.
+- Cite inherited statewide values with `evidence.source_id`, even inside a waterbody file; do not attribute a 6262 number to a 6264 page.
 - If the source does not state a rule for a species, leave it uncovered and document the fallback.
 
 ### 5. Verify evidence and snapshots
 
 ```sh
 npm run verify:data
+npm run verify:data -- --state mn
 ```
 
-The bundled verifier checks every included set's evidence quote against the raw snapshot selected by its `source_id`, and compares each YAML snapshot hash with the raw file. It also extracts numeric claims from quotes (minimum/maximum length, slot bounds, daily bag, possession) and fails when neither the cited variant nor another variant in the same file has that value. `verify:data` runs it with `--include-draft`, so both published and draft sets are gated; a draft cannot be committed without evidence quotes. Add `--include-draft` when running `verify:evidence` directly.
+The bundled verifier checks every included set's evidence quote against the raw snapshot selected by `evidence.source_id ?? set.source_id`, and compares each YAML snapshot hash with the raw file. Without `--state` it walks every `data/states/*/state.yml`; use `--state` while curating one state. It also extracts numeric claims from quotes (minimum/maximum length, slot bounds, daily bag, possession, one-over notes) and fails when neither the cited variant nor another variant in the same file has that value. `verify:data` runs it with `--include-draft`, so both published and draft sets are gated; a draft cannot be committed without evidence quotes. Add `--include-draft` when running `verify:evidence` directly.
 
 ```sh
 npm run verify:evidence -- --strict-snapshot
@@ -114,7 +128,7 @@ Do not commit, push, merge, or deploy unless the owner explicitly requests it.
 | `scripts/numeric-claims.ts` | Pure claim extraction/comparison used by the verifier and its unit tests |
 | `npm run audit:coverage` | Read-only index-only coverage audit and template clustering |
 
-The verifier maps `tx-tpwd-waterbody` to the waterbody snapshot and `tx-tpwd-freshwater-bag-length-limits` to the statewide snapshot. Add a mapping if a new source id is introduced.
+The verifier maps `tx-tpwd-waterbody` to the waterbody snapshot and `tx-tpwd-freshwater-bag-length-limits` to the statewide snapshot. Other states read `raw/<state-dir>/<source_id>.html`; add a mapping only when a state's fetch layout differs from that convention.
 
 ## Hard rules
 

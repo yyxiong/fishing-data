@@ -42,9 +42,10 @@
 1. `npm run typecheck`
 2. `npm test`（含 `map-parse`、`waterbody-map-schema`）
 3. `npm run validate`：0 errors / 0 warnings
-4. `npm run map:build` 连续运行两次，`map.yml` sha256 相同（确定性）
-5. `npm run map:report`：确认无未解释的 issue；核对 `stocking_note` 数量 = `missing` + `unmapped-species` 湖数
-6. 站点：`npm run sync:data:published` → `npm run check` → `npm test` → `PUBLIC_INDEXABLE=true npm run build` → `npm run verify:indexing` → `npx playwright test`
+4. `npm run verify:data`：证据引文、数字与快照哈希全部通过；多州改动可先加 `-- --state mn`
+5. `npm run map:build` 连续运行两次，`map.yml` sha256 相同（确定性）
+6. `npm run map:report`：确认无未解释的 issue；核对 `stocking_note` 数量 = `missing` + `unmapped-species` 湖数
+7. 站点：`npm run sync:data:published` → `npm run check` → `npm test` → `PUBLIC_INDEXABLE=true npm run build` → `npm run verify:indexing` → `npx playwright test`
 
 Wayback 抓取说明：`web.archive.org` 对 undici/fetch 可能返回 429，使用 `node:https` 下载；保持 8 秒间隔与 429 退避，不伪造 User-Agent。
 
@@ -55,7 +56,17 @@ Wayback 抓取说明：`web.archive.org` 对 undici/fetch 可能返回 429，使
 - 确认 Palmetto 湖泊（Victor Braunig、Casa Blanca、Conroe、Walter E. Long、Falcon、Lewisville、Grapevine、Hubbard Creek、O' the Pines、Lavon、Nasworthy、Palestine、Richland-Chambers、Sam Rayburn、Tawakoni、Waco）的 `hybrid-striped-bass` 记录与原始聚合一致；不得再出现 Palmetto 计入 `largemouth-bass`。
 - 线上资源与本地构建一致（页面数、sitemap、hreflang、deployment 版本）。
 
-## 7. 流程与安全
+## 7. 多州与 Minnesota 数据
+
+- Minnesota 只使用 Revisor 官方规则页（6262.0200、6264.0300、6264.0400）与 Minn. Stat. 97A.411；DNR HTML/PDF 返回 403 时不得绕过，执照页只做外链。
+- MN 季节按 2026–27 license year 计算（`2026-03-01..2027-02-28`）；跨年或依赖节日的窗口写绝对日期，并在验证记录中保留换算过程。
+- 州级 bass/pike 的分区规则使用 `zone`，不得根据湖泊名称、地图或常识自动把水域映射到某个 zone；只有规则原文明确写出归属时才写死（如 Vermilion pike）。
+- 本地 set 必须补齐 keeper 要评估的尺寸、袋数、季节；继承州级数值时复制数字，并用 `evidence.source_id` 单独引用州级条文，不得把 6262 的数字写成 6264 的引文。
+- 无法确定的袋数或规则用 `notes`、`conditions.note` 或 blocking 条件指向官方来源，不得省略后让 keeper 误用州级值。
+- MN v1 不写地图、坐标、放养、入口、栖息地、照片或执照费用；湖泊页隐藏对应区块。
+- 证据验证使用 `npm run verify:data -- --state mn`；`raw/` 仍然不入库。
+
+## 8. 流程与安全
 
 - 不得打印 `.env`、API token 或任何密钥。
 - 未经明确授权，不 commit、不 push、不部署。

@@ -1,0 +1,15 @@
+code: MN
+slug: minnesota
+name: Minnesota
+agency: Minnesota Department of Natural Resources
+agency_url: https://www.dnr.state.mn.us
+effective:
+  from: "2026-03-01"
+  to: "2027-02-28"
+possession_multiplier: 1
+source_ids:
+  - mn-revisor-6262-0200
+  - mn-revisor-6264-0300
+  - mn-revisor-6264-0400
+  - mn-revisor-statutes-97a-411
+  - mn-dnr-licenses

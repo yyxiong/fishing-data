@@ -42,13 +42,21 @@ describe("dataset", () => {
     const result = buildDataset(ds, { includeDraft: true, outDir: first });
     buildDataset(ds, { includeDraft: true, outDir: second });
 
-    expect(result.files).toEqual(["changelog.json", "index.json", "states/tx.json"]);
+    expect(result.files).toEqual([
+      "changelog.json",
+      "index.json",
+      "states/mn.json",
+      "states/tx.json",
+    ]);
 
     const index = JSON.parse(fs.readFileSync(path.join(first, "index.json"), "utf8"));
-    expect(index.counts.states).toBe(1);
+    expect(index.counts.states).toBe(2);
     expect(index.counts.sets).toBe(ds.setEntries.length);
-    expect(index.states[0].published).toBe(
-      ds.setEntries.filter((entry) => entry.set.status === "published").length,
+    const txIndex = index.states.find((state: { code: string }) => state.code === "TX");
+    expect(txIndex.published).toBe(
+      ds.setEntries.filter(
+        (entry) => entry.set.state === "TX" && entry.set.status === "published",
+      ).length,
     );
 
     const state = JSON.parse(fs.readFileSync(path.join(first, "states/tx.json"), "utf8"));

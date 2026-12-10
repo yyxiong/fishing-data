@@ -1,0 +1,7 @@
+entries:
+  - id: 2026-12-10-mn-import
+    date: "2026-12-10"
+    state: MN
+    type: import
+    summary: "Added Minnesota for the 2026-27 license year: 17 statewide species sets (bass zones, three pike zones, walleye/sauger, muskie, panfish, catfish) and 17 local sets across 11 curated lakes (Mille Lacs, Leech, Winnibigoshish, Vermilion, Gull, Big Sandy, Kabetogama, Namakan, Waconia, Green, Cedar). Seasons are stored as absolute windows computed from Memorial Day and the first Saturday in June; boundaries use inclusive slot flags where the rule releases the endpoints. Mille Lacs walleye fails closed on the tribal-declaration clause, and Mille Lacs pike bag points to the zone table instead of guessing. No maps, stocking, access, habitat, photos, or license fees were added; the DNR license page is link-only."
+    status: published

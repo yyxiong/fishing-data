@@ -1,0 +1,7 @@
+# Dated temporary closures and emergency orders. The keeper fails closed when a
+# published notice matches the selected water, species, and date.
+# Minnesota v1 does not model the annual emergency orders or in-season closures;
+# only codified 6262/6264/97A rules are represented. Add a notice only after
+# checking the current MN DNR orders and quoting the official page.
+state: MN
+notices: []

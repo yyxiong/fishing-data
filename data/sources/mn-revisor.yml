@@ -1,0 +1,17 @@
+sources:
+  - id: mn-revisor-6262-0200
+    publisher: Minnesota Office of the Revisor of Statutes
+    url: https://www.revisor.mn.gov/rules/6262.0200/
+    title: "MN Rules 6262.0200 — Fishing Regulations for Inland Waters"
+  - id: mn-revisor-6264-0300
+    publisher: Minnesota Office of the Revisor of Statutes
+    url: https://www.revisor.mn.gov/rules/6264.0300/
+    title: "MN Rules 6264.0300 — Experimental Waters"
+  - id: mn-revisor-6264-0400
+    publisher: Minnesota Office of the Revisor of Statutes
+    url: https://www.revisor.mn.gov/rules/6264.0400/
+    title: "MN Rules 6264.0400 — Special Management Waters"
+  - id: mn-revisor-statutes-97a-411
+    publisher: Minnesota Office of the Revisor of Statutes
+    url: https://www.revisor.mn.gov/statutes/cite/97A.411
+    title: "Minn. Stat. 97A.411 — License Year"

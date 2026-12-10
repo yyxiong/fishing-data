@@ -25,13 +25,14 @@ A set may be `published` only when all of the following are true:
 
 | Item | Value |
 | --- | --- |
-| State | TX |
-| Season | 2026-09-01 to 2027-08-31 |
-| Published sets | 1,340 (16 statewide + 1,324 local across 101 waterbodies) |
-| Verified | 2026-12-03 statewide/curated baseline; 2026-12-04 batch waterbody promotion, both `source-crosscheck` |
-| Records | `docs/verification/2026-12-03-tx*.md`, `docs/verification/2026-12-04-tx-batch-waterbodies*.md`, and `docs/verification/2026-12-04-tx-curated-coverage-gaps.md` |
-| Waterbodies with local rules | 101 |
-| Index-only waterbodies | 3 (Southeast Texas group, State Parks, Sections of Rivers within State Parks) |
+| States | TX (primary), MN |
+| TX season | 2026-09-01 to 2027-08-31 |
+| MN season | 2026-03-01 to 2027-02-28 (license year under Minn. Stat. 97A.411) |
+| Published sets | TX: 1,340 (16 statewide + 1,324 local across 101 waterbodies); MN: 17 statewide + 11 waterbody pages |
+| Verified | TX 2026-12-03 statewide/curated baseline and 2026-12-04 batch promotion; MN 2026-12-10, both `source-crosscheck` |
+| Records | `docs/verification/2026-12-03-tx*.md`, `docs/verification/2026-12-04-tx-batch-waterbodies*.md`, `docs/verification/2026-12-04-tx-curated-coverage-gaps.md`, `docs/verification/2026-12-10-mn.md` |
+| Waterbodies with local rules | TX: 101; MN: 11 |
+| Index-only waterbodies | TX: 3 (Southeast Texas group, State Parks, Sections of Rivers within State Parks); MN: 0 in v1 |
 
 ## Season review schedule
 
@@ -47,7 +48,9 @@ Before the window closes:
 
 Do not let the site run past 2027-08-31 on stale rules without re-verifying the effective window.
 
-Some waterbody sets also carry an optional `zone: { key, label }` block when the official page gives different rules for different reaches of the same waterbody. Zone metadata is valid only on waterbody sets. When a species has more than one zone, the keeper checker requires the user to pick a zone instead of merging conflicting rules; sets without a zone apply to the whole waterbody.
+The Minnesota license year runs **2026-03-01 through 2027-02-28**, with seasons computed from the 2026 Memorial Day and the first Saturday in June. Review is due **2027-01-31**. Re-fetch `npm run fetch:mn`, confirm the Revisor pages still publish the same subparts, recompute the next license-year windows, and recalculate strike dates before extending `effective.to`.
+
+Some sets also carry an optional `zone: { key, label }` block when the official rule gives different limits for different management zones or reaches. Zones were originally waterbody-only; statewide zones are now allowed for states such as Minnesota whose bass and northern pike rules are defined by zone. When a species has more than one zone and no waterbody-specific set narrows it down, the keeper checker requires the user to pick a zone instead of merging conflicting rules. Never infer a waterbody-to-zone assignment that the source does not state.
 
 ## Procedure
 

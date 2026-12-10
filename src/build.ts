@@ -32,6 +32,38 @@ function visibleNotices(notices: Notice[], includeDraft: boolean): Notice[] {
     .sort((a, b) => a.effective.from.localeCompare(b.effective.from) || a.id.localeCompare(b.id));
 }
 
+function stateSourceIds(
+  declared: string[] | undefined,
+  sets: RegulationSet[],
+  waterbodies: WaterbodyOutput[],
+  notices: Notice[],
+): Set<string> {
+  const ids = new Set(declared ?? []);
+  const add = (id: string | undefined) => {
+    if (id) ids.add(id);
+  };
+  const addSet = (set: RegulationSet) => {
+    add(set.source_id);
+    for (const variant of set.variants) {
+      for (const evidence of variant.evidence ?? []) add(evidence.source_id);
+    }
+  };
+
+  for (const set of sets) addSet(set);
+  for (const entry of waterbodies) {
+    for (const set of entry.sets) addSet(set);
+    add(entry.waterbody.geo?.source_id);
+    for (const point of entry.waterbody.access_points ?? []) add(point.source_id);
+    for (const record of entry.waterbody.stocking ?? []) add(record.source_id);
+    for (const attractor of entry.waterbody.attractors ?? []) add(attractor.source_id);
+  }
+  for (const notice of notices) {
+    add(notice.source_id);
+    add(notice.evidence.source_id);
+  }
+  return ids;
+}
+
 export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResult {
   const includeDraft = options.includeDraft ?? false;
   const outDir = options.outDir ?? distDataDir();
@@ -76,11 +108,20 @@ export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResu
     const statePublished =
       allSets.filter((set) => set.state === code && set.status === "published").length;
 
+    const sourceIds = stateSourceIds(
+      state.source_ids,
+      statewideSets,
+      waterbodies,
+      stateNotices,
+    );
     const output = {
       schema_version: SCHEMA_VERSION,
       state,
       species: [...ds.species.values()],
-      sources: [...ds.sources.values()],
+      sources: [...sourceIds].flatMap((id) => {
+        const source = ds.sources.get(id);
+        return source ? [source] : [];
+      }),
       statewide: statewideSets,
       waterbodies,
       notices: stateNotices,
@@ -92,6 +133,7 @@ export function buildDataset(ds: Dataset, options: BuildOptions = {}): BuildResu
 
     indexStates.push({
       code: state.code,
+      slug: state.slug,
       name: state.name,
       agency: state.agency,
       effective: state.effective,

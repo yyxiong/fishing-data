@@ -6,7 +6,7 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 
 | Path | Contents |
 | --- | --- |
-| `data/states/<code>/state.yml` | State meta: agency, effective window, possession multiplier, source ids |
+| `data/states/<code>/state.yml` | State meta: agency, URL slug, effective window, possession multiplier, source ids |
 | `data/states/<code>/statewide.yml` | Statewide regulation sets + source snapshot |
 | `data/states/<code>/waterbodies/index.yml` | Official waterbody ids from the exceptions list (index-only entries) |
 | `data/states/<code>/waterbodies/<slug>.yml` | Curated waterbody regulation sets + source snapshot |
@@ -14,6 +14,10 @@ Reference for the YAML files under `data/`. `src/schema.ts` is the executable co
 | `data/species/core.yml` | Species catalog: id, common name, scientific name, aliases, group |
 | `data/sources/<id>.yml` | Source registry: publisher, URL or URL pattern, snapshot hash |
 | `data/changelog/YYYY-MM-DD.yml` | User-facing changelog entries |
+
+## State meta
+
+`state.yml` carries the state code, a URL `slug` (`texas`, `minnesota`), agency name and URL, the license-year effective window, the possession multiplier, and the list of sources the state may cite. Slugs must be unique across states and use lowercase letters, digits, and dashes; the site uses them for `/<slug>/...` routes instead of deriving a path from the display name.
 
 ## Waterbody names
 
@@ -58,6 +62,7 @@ A set is one species (or group) x scope x effective window. Units of publication
 | `state` | yes | Two-letter code; must exist in `data/states/` |
 | `scope` | yes | `statewide` or `waterbody` |
 | `waterbody_id` | waterbody only | Must match a waterbody entry and belong to the same state |
+| `zone` | no | `key` + `label` for a rule that applies only in a named statewide management zone. Statewide and waterbody sets may both carry zones; keys must be unique per state + species + scope. The keeper asks for a zone instead of guessing. |
 | `water_type` | no | Mirrors waterbody meta; mismatch is a warning |
 | `species_id` | one of species | Must exist in the species catalog |
 | `species_group` | one of group | Used when the source states a group rule (e.g. "all black bass") |
@@ -77,9 +82,9 @@ A set must define at least one of `species_id` or `species_group`. A `statewide`
 | Field | Notes |
 | --- | --- |
 | `id` | Unique inside the set. Convention: `<set-id>:default` or `<set-id>:<season>` |
-| `conditions.date_window` | `year_round`, `MM-DD..MM-DD`, or `MM-DD..MM-last` |
+| `conditions.date_window` | `year_round`, `MM-DD..MM-DD`, `MM-DD..MM-last`, or an absolute `YYYY-MM-DD..YYYY-MM-DD` window |
 | `conditions.gear` / `.bait` / `.angler_type` | Gear, bait, or angler restrictions. Displayed on rule pages; assessed by the keeper only through `decision_impact`. |
-| `conditions.decision_impact` | Optional `advisory` (default) or `blocking`. `blocking` means the condition can change whether harvest is allowed, so the keeper returns “check the source” when a passing fish depends on it. Requires at least one of `gear`, `bait`, or `angler_type`. |
+| `conditions.decision_impact` | Optional `advisory` (default) or `blocking`. `blocking` means the condition can change whether harvest is allowed, so the keeper returns “check the source” when a passing fish depends on it. Requires at least one of `gear`, `bait`, `angler_type`, or `note`. |
 | `size` | See size semantics below |
 | `bag` | See bag semantics below |
 | `season` | Free-form type + dates, for display when a date window is not modeled |
@@ -87,7 +92,7 @@ A set must define at least one of `species_id` or `species_group`. A `statewide`
 | `notes` | Source-derived caveats that do not fit a numeric field |
 | `evidence` | `field_path` + verbatim `quote` + `locator`; at least one per variant when published |
 
-A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `notes`.
+A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `notes`, or `conditions` (a date window alone counts as a rule field).
 
 ### Date windows
 
@@ -95,14 +100,16 @@ A variant must carry at least one of `size`, `bag`, `season`, `reporting`, `note
 - `MM-DD..MM-DD` matches by month and day; the year is ignored.
 - `MM-DD..MM-last` is an inclusive window ending on the last day of the end month.
 - If the start sorts after the end, the window wraps the year boundary (e.g. `12-01..02-last`).
-- Seasonal rules are modeled as multiple variants on one set, not duplicated sets. The keeper evaluates every variant and uses the ones whose window matches the selected date.
+- `YYYY-MM-DD..YYYY-MM-DD` is an inclusive absolute window. Both dates must be real calendar dates and the start must not be after the end. Use this instead of month/day windows when a season is tied to a computed holiday or a license year, as Minnesota does.
+- Seasonal rules are modeled as multiple variants on one set, not duplicated sets. The keeper evaluates every variant and uses the ones whose window matches the selected date. A finite window takes precedence over a matching `year_round` variant, so a `year_round` bag of 0 represents the closed or catch-and-release remainder of the year.
 
 ### Size semantics
 
 - `min` / `max`: one-sided bounds, inclusive. A fish exactly at the bound is retainable.
 - `max_exclusive: true` (requires `max`): the maximum is exclusive, so a fish exactly at `max` must be released. Use for source language such as "less than 48 inches".
-- `slot_min` / `slot_max`: a protected slot. The **interior** (`slot_min < length < slot_max`) must be released; both boundaries are retainable.
-- `slot_*` and `min`/`max` are mutually exclusive.
+- `slot_min` / `slot_max`: a protected slot. By default the **interior** (`slot_min < length < slot_max`) must be released and both boundaries are retainable.
+- `slot_min_inclusive: true` / `slot_max_inclusive: true` move that boundary inside the release slot. Minnesota uses this for wording such as “20 to 26 inches in length, inclusive, must be immediately returned”. A flag is only valid when its endpoint is present.
+- `min` may coexist with `slot_*` to describe a minimum keep size outside the slot (for example, keep from 14 inches, release 18 through 26, keep one over 26). `max` and `max_exclusive` remain mutually exclusive with `slot_*`.
 - `unit` is `in` or `cm`; `note` carries source caveats (e.g. "only one fish 24 in or larger").
 
 ### Bag semantics

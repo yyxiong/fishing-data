@@ -1,8 +1,20 @@
 import { z } from "zod";
 
-export const isoDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD");
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isIsoDate(value: string): boolean {
+  if (!ISO_DATE_RE.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  if (month < 1 || month > 12 || day < 1) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
+export const isoDate = z.string().refine(isIsoDate, "expected a real YYYY-MM-DD date");
 
 export const stateCode = z.string().regex(/^[A-Z]{2}$/, "expected a 2-letter state code");
 
@@ -46,6 +58,9 @@ export const SPECIES_GROUP = [
   "trout",
   "walleye",
   "saugeye",
+  "pike",
+  "muskellunge",
+  "perch",
   "gar",
   "sunfish",
   "shad",
@@ -54,14 +69,12 @@ export const SPECIES_GROUP = [
 ] as const;
 export const speciesGroup = z.enum(SPECIES_GROUP);
 
-export const dateWindow = z
-  .string()
-  .refine(
-    (v) =>
-      v === "year_round" ||
-      /^(0[1-9]|1[0-2])-([0-2]\d|3[01])\.\.(0[1-9]|1[0-2])-(([0-2]\d|3[01])|last)$/.test(v),
-    "expected 'year_round' or 'MM-DD..MM-DD' / 'MM-DD..MM-last'",
-  );
+export const dateWindow = z.string().refine((v) => {
+  if (v === "year_round") return true;
+  const absolute = v.match(/^(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})$/);
+  if (absolute) return isIsoDate(absolute[1]) && isIsoDate(absolute[2]) && absolute[1] <= absolute[2];
+  return /^(0[1-9]|1[0-2])-([0-2]\d|3[01])\.\.(0[1-9]|1[0-2])-(([0-2]\d|3[01])|last)$/.test(v);
+}, "expected 'year_round', 'MM-DD..MM-DD' / 'MM-DD..MM-last', or 'YYYY-MM-DD..YYYY-MM-DD'");
 
 export const effectiveSchema = z
   .object({
@@ -107,6 +120,7 @@ export const evidenceSchema = z
     field_path: z.string().min(1),
     quote: z.string().min(1),
     locator: z.string().min(1),
+    source_id: z.string().min(1).optional(),
   })
   .strict();
 
@@ -181,17 +195,18 @@ export const sizeSchema = z
     max_exclusive: z.boolean().optional(),
     slot_min: z.number().min(0).max(100).nullable().optional(),
     slot_max: z.number().min(0).max(100).nullable().optional(),
+    slot_min_inclusive: z.boolean().optional(),
+    slot_max_inclusive: z.boolean().optional(),
     unit,
     note: z.string().optional(),
   })
   .strict()
   .superRefine((v, ctx) => {
     const hasSlot = v.slot_min != null || v.slot_max != null;
-    const hasMinMax = v.min != null || v.max != null;
-    if (hasSlot && hasMinMax) {
+    if (hasSlot && v.max != null) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "size cannot mix slot_* with min/max",
+        message: "size cannot mix slot_* with max",
       });
     }
     if (v.slot_min != null && v.slot_max != null && v.slot_min >= v.slot_max) {
@@ -204,6 +219,18 @@ export const sizeSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "max_exclusive requires max",
+      });
+    }
+    if (v.slot_min_inclusive && v.slot_min == null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "slot_min_inclusive requires slot_min",
+      });
+    }
+    if (v.slot_max_inclusive && v.slot_max == null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "slot_max_inclusive requires slot_max",
       });
     }
   });
@@ -237,11 +264,12 @@ export const conditionsSchema = z
       v.decision_impact &&
       !v.gear &&
       !v.bait &&
-      !v.angler_type
+      !v.angler_type &&
+      !v.note
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "decision_impact requires gear, bait, or angler_type",
+        message: "decision_impact requires gear, bait, angler_type, or note",
       });
     }
   });
@@ -266,7 +294,14 @@ export const variantSchema = z
   })
   .strict()
   .superRefine((v, ctx) => {
-    if (!v.size && !v.bag && !v.season && !v.reporting && !v.notes) {
+    const hasCondition =
+      v.conditions.date_window != null ||
+      v.conditions.gear != null ||
+      v.conditions.bait != null ||
+      v.conditions.angler_type != null ||
+      v.conditions.decision_impact != null ||
+      v.conditions.note != null;
+    if (!v.size && !v.bag && !v.season && !v.reporting && !v.notes && !hasCondition) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "variant must carry at least one rule field",
@@ -318,9 +353,6 @@ export const regulationSetSchema = z
     }
     if (v.scope === "waterbody" && !v.waterbody_id) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "waterbody set needs waterbody_id" });
-    }
-    if (v.zone && v.scope !== "waterbody") {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "zone is only valid on waterbody sets" });
     }
     if (!v.species_id && !v.species_group) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "set needs species_id or species_group" });
@@ -519,6 +551,7 @@ export const speciesSchema = z
 export const stateSchema = z
   .object({
     code: stateCode,
+    slug: z.string().regex(/^[a-z0-9-]+$/, "expected a lowercase url slug"),
     name: z.string().min(1),
     agency: z.string().min(1),
     agency_url: z.string().url(),
