@@ -148,6 +148,29 @@ species:
     scientific: Sciaenops ocellatus
     aliases: [Redfish]
     group: other
+  - id: black-drum
+    common: Black Drum
+    scientific: Pogonias cromis
+    group: other
+  - id: spotted-seatrout
+    common: Spotted Seatrout
+    scientific: Cynoscion nebulosus
+    aliases: [Speckled trout, Specks]
+    group: other
+  - id: flounder
+    common: Flounder
+    scientific: Paralichthys dentatus
+    aliases: [Southern flounder]
+    group: other
+  - id: cobia
+    common: Cobia
+    scientific: Rachycentron canadum
+    aliases: [Ling, Lemonfish]
+    group: other
+  - id: sheepshead
+    common: Sheepshead
+    scientific: Archosargus probatocephalus
+    group: other
   - id: sunfish
     common: Sunfish
     scientific: Lepomis spp.

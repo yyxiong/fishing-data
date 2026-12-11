@@ -495,3 +495,199 @@ sets:
     verified:
       at: 2026-12-04
       by: source-crosscheck
+  - id: tx-statewide-saltwater-red-drum
+    species_id: red-drum
+    species_group: other
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-saltwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saltwater-red-drum:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 3
+        size:
+          min: 20
+          max: 28
+          unit: in
+        notes: "During a license year, one red drum over 28\" may be retained with a properly completed Red Drum Tag, and one additional over 28\" with a Bonus Red Drum Tag. These are in addition to the daily bag limit."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 3"
+            locator: Red drum > dl
+          - field_path: variants[0].size
+            quote: "Min Length: 20 inches\nMax Length: 28 inches"
+            locator: Red drum > dl
+    status: published
+    verified:
+      at: 2026-12-11
+      by: source-crosscheck
+
+  - id: tx-statewide-saltwater-black-drum
+    species_id: black-drum
+    species_group: other
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-saltwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saltwater-black-drum:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+        size:
+          min: 14
+          max: 30
+          unit: in
+        notes: "No more than one black drum over 52\" may be retained per person per day and counts as part of the daily bag limit and possession limit."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5"
+            locator: Black drum > dl
+          - field_path: variants[0].size
+            quote: "Min Length: 14 inches\nMax Length: 30 inches"
+            locator: Black drum > dl
+    status: published
+    verified:
+      at: 2026-12-11
+      by: source-crosscheck
+
+  - id: tx-statewide-saltwater-spotted-seatrout
+    species_id: spotted-seatrout
+    species_group: other
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-saltwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saltwater-spotted-seatrout:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 3
+        size:
+          min: 15
+          max: 20
+          unit: in
+        notes: "During a license year, one spotted seatrout over 28\" may be retained with a properly completed Spotted Seatrout Tag, and one additional over 28\" with a Bonus Spotted Seatrout Tag. These are in addition to the daily bag limit."
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 3"
+            locator: Spotted seatrout > dl
+          - field_path: variants[0].size
+            quote: "Min Length: 15 inches\nMax Length: 20 inches"
+            locator: Spotted seatrout > dl
+    status: published
+    verified:
+      at: 2026-12-11
+      by: source-crosscheck
+
+  - id: tx-statewide-saltwater-flounder
+    species_id: flounder
+    species_group: other
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-saltwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saltwater-flounder:default
+        conditions:
+          date_window: "09-01..10-31"
+        bag:
+          daily: 5
+        size:
+          min: 15
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5"
+            locator: Flounder > dl
+          - field_path: variants[0].size.min
+            quote: "Min Length: 15 inches"
+            locator: Flounder > dl
+      - id: tx-statewide-saltwater-flounder:closed
+        conditions:
+          date_window: "11-01..12-14"
+        bag:
+          daily: 0
+        notes: "Flounder fishery closed November 1 through December 14. Possession limit equals daily bag."
+        evidence:
+          - field_path: variants[1].bag.daily
+            quote: "Daily bag is 5 fish except Nov 1 - Dec 14 (fishery closed; bag limit = 0)."
+            locator: Flounder > dl
+    status: published
+    verified:
+      at: 2026-12-11
+      by: source-crosscheck
+
+  - id: tx-statewide-saltwater-cobia
+    species_id: cobia
+    species_group: other
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-saltwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saltwater-cobia:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 1
+        size:
+          min: 40
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag:1"
+            locator: Cobia > dl
+          - field_path: variants[0].size.min
+            quote: "Min Length: 40 inches"
+            locator: Cobia > dl
+    status: published
+    verified:
+      at: 2026-12-11
+      by: source-crosscheck
+
+  - id: tx-statewide-saltwater-sheepshead
+    species_id: sheepshead
+    species_group: other
+    state: TX
+    scope: statewide
+    source_id: tx-tpwd-saltwater-bag-length-limits
+    effective:
+      from: 2026-09-01
+      to: 2027-08-31
+    variants:
+      - id: tx-statewide-saltwater-sheepshead:default
+        conditions:
+          date_window: year_round
+        bag:
+          daily: 5
+        size:
+          min: 15
+          unit: in
+        evidence:
+          - field_path: variants[0].bag.daily
+            quote: "Daily Bag: 5"
+            locator: Sheepshead > dl
+          - field_path: variants[0].size.min
+            quote: "Min Length: 15 inches"
+            locator: Sheepshead > dl
+    status: published
+    verified:
+      at: 2026-12-11
+      by: source-crosscheck
+

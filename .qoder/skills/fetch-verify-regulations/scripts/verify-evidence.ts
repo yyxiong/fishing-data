@@ -261,6 +261,10 @@ function verifyState(dir: string, code: string): void {
       if (!sourceId) return undefined;
       if (code === "TX") {
         if (sourceId === "tx-tpwd-freshwater-bag-length-limits") return statewideRaw;
+        if (sourceId === "tx-tpwd-saltwater-bag-length-limits") {
+          const saltwaterRaw = path.join(RAW, "tx-tpwd-saltwater-bag-length-limits.html");
+          return fs.existsSync(saltwaterRaw) ? saltwaterRaw : undefined;
+        }
         return undefined;
       }
       const candidate = path.join(RAW, `${sourceId}.html`);

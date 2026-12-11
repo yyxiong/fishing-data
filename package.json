@@ -14,6 +14,7 @@
     "validate": "tsx src/cli.ts validate",
     "build": "tsx src/cli.ts build",
     "fetch:tx": "tsx src/cli.ts fetch --state tx",
+    "fetch:tx-saltwater": "tsx scripts/fetch-tx-saltwater.ts",
     "fetch:mn": "tsx scripts/fetch-mn.ts",
     "parse:tx": "tsx src/cli.ts parse --state tx --write",
     "parse:complete": "tsx src/parse/complete-cli.ts",
