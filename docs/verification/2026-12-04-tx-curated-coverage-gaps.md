@@ -29,5 +29,5 @@ Evidence was checked against the raw snapshots fetched 2026-12-03 (Caddo `6d8264
 ## Keeper and site
 
 - New E2E cases: Caddo flathead 17 in releases and 18 in keeps with 10 per day / 10 possession; Toledo Bend hybrid striped bass resolves to the local striped rule.
-- The keeper now fails closed when the selected date is outside the matched rule's effective window (covered in `creelwise/docs/keeper-engine.md` and the E2E suite).
+- The keeper now fails closed when the selected date is outside the matched rule's effective window (covered in `creelwise/docs/reference/keeper-engine.md` and the E2E suite).
 - `creelwise` check, 58 unit tests, build, and 84 E2E tests pass; synced totals are 1,340 published / 0 draft.
